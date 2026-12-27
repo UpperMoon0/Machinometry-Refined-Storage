@@ -10,7 +10,16 @@ import java.util.WeakHashMap;
 
 /** A drive's recent net trend, never a transfer or guaranteed deadline. */
 final class DiskForecast {
-    private static final WeakHashMap<Object, DiskForecast[]> WATCHES = new WeakHashMap<>();
+    private static final WeakHashMap<Object, DriveHistory> WATCHES = new WeakHashMap<>();
+
+    private static final class DriveHistory {
+        final WeakReference<Object> owner;
+        final DiskForecast[] pair = new DiskForecast[2];
+
+        DriveHistory(Object drive) {
+            owner = new WeakReference<>(drive);
+        }
+    }
     private final WeakReference<Object> network;
     private final List<WeakReference<Object>> disks = new ArrayList<>();
     private final BigDecimal capacity;
@@ -41,12 +50,21 @@ final class DiskForecast {
 
     static synchronized Reading read(Object drive, Object grid, List<Object> media, long tick,
                                      boolean items, boolean empty, Reading snapshot) {
+        DriveHistory history = WATCHES.get(drive);
+        if (history != null && history.owner.get() != drive) {
+            // WeakHashMap uses equals. Replace the weak key too when the block changed.
+            WATCHES.remove(drive);
+            history = null;
+        }
         if (grid == null || media.isEmpty() || !snapshot.available() || snapshot.capacity().signum() <= 0) {
-            DiskForecast[] existing = WATCHES.get(drive);
-            if (existing != null) existing[items ? 0 : 1] = null;
+            if (history != null) history.pair[items ? 0 : 1] = null;
             return Reading.unavailable();
         }
-        DiskForecast[] pair = WATCHES.computeIfAbsent(drive, ignored -> new DiskForecast[2]);
+        if (history == null) {
+            history = new DriveHistory(drive);
+            WATCHES.put(drive, history);
+        }
+        DiskForecast[] pair = history.pair;
         int slot = items ? 0 : 1;
         if (pair[slot] == null || !pair[slot].matches(grid, media, snapshot))
             pair[slot] = new DiskForecast(grid, media, snapshot.capacity());
@@ -85,6 +103,7 @@ final class DiskForecast {
         long span = ticks[previous] - ticks[start];
         if (span < 200 || direction != (empty ? -1 : 1)) return Reading.unavailable();
         BigDecimal delta = used[previous].subtract(used[start]).abs();
+        if (delta.signum() == 0) return Reading.unavailable();
         return Reading.of(remaining.multiply(BigDecimal.valueOf(span))
                 .divide(delta.multiply(BigDecimal.valueOf(20)), 0, RoundingMode.CEILING));
     }

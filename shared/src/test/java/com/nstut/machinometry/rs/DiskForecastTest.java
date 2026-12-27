@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DiskForecastTest {
-    private final Object drive = new Object();
+    private Object drive = new String("2,64,10");
     private Object network = new Object();
     private Object disk = new Object();
 
@@ -30,6 +30,15 @@ public class DiskForecastTest {
             assertFalse(sample(tick, 1000 - tick, true).available());
         assertEquals(15, sample(700, 300, true).value().intValueExact());
         assertFalse(sample(700, 300, false).available());
+    }
+
+    @Test public void equalCoordinatesDoNotCarryHistoryIntoReplacementDrives() {
+        fill();
+        Object replacement = new String("2,64,10");
+        assertEquals(drive, replacement);
+        assertNotSame(drive, replacement);
+        drive = replacement;
+        assertFalse(sample(210, 210, false).available());
     }
 
     @Test public void replacementOrSameCapacitySwapResets() {
