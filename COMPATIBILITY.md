@@ -18,3 +18,17 @@ client, server, crafting and coexistence acceptance yet.
 Candidates use Machinometry 0.1.0. Forge reads existing network and node
 managers. NeoForge reads the graph, energy, storage and crafting components
 of a single network container. Network samples use weak identity keys.
+
+## Transfer observation
+
+The legacy hook wraps the individual storage calls inside
+[Network](https://github.com/refinedmods/refinedstorage/blob/v1.12.4/src/main/java/com/refinedmods/refinedstorage/apiimpl/network/Network.java).
+The network overwrites its offer after a partial insertion, so the hook
+accounts for each storage's accepted amount once. Extraction uses the
+final returned stack. Only PERFORM calls count.
+
+The modern hook reads the final return value of EXECUTE requests on
+[RootStorageImpl](https://github.com/refinedmods/refinedstorage2/blob/v2.0.13/refinedstorage-storage/src/main/java/com/refinedmods/refinedstorage/api/storage/root/RootStorageImpl.java).
+This includes intercepted inputs, as specified by the network API. The
+network owns one rolling buffer per requested direction and resource class.
+An expired subscription requires another complete observation interval.

@@ -11,5 +11,9 @@
   "block.machinometry_refined_storage.crafting_progress": "Crafting Progress",
   "block.machinometry_refined_storage.energy_demand": "Energy Demand",
   "block.machinometry_refined_storage.item_disk_capacity": "Item Disk Capacity",
-  "block.machinometry_refined_storage.fluid_disk_capacity": "Fluid Disk Capacity"
+  "block.machinometry_refined_storage.fluid_disk_capacity": "Fluid Disk Capacity",
+  "block.machinometry_refined_storage.item_insertion": "Item Insertion",
+  "block.machinometry_refined_storage.item_extraction": "Item Extraction",
+  "block.machinometry_refined_storage.fluid_insertion": "Fluid Insertion",
+  "block.machinometry_refined_storage.fluid_extraction": "Fluid Extraction"
 }

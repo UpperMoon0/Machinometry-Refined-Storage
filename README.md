@@ -1,12 +1,10 @@
 # Machinometry: Refined Storage
 
 Check how many crafting jobs are running, see when a drive fills up, and watch
-your network’s energy reserve from the factory floor. Thirteen physical instruments
+your network’s energy reserve from the factory floor. Seventeen physical instruments
 read existing Refined Storage machines without adding a cable or controller.
 
 [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
-
-![Three reserve gauges showing different controller charge levels on Forge 1.20.1](docs/reserve.png)
 
 ## Installation
 
@@ -41,18 +39,29 @@ only. The inspection view retains the full number.
 | Fluid Stock | Fluid visible in the network storage view | 256,000 mB |
 | Item Disk Capacity | Stored items in standard item disks in this drive | Sum of finite item capacities |
 | Fluid Disk Capacity | Stored fluid in standard fluid disks in this drive | Sum of finite fluid capacities |
+| Item Insertion | Items accepted into the network | 128 items/s |
+| Item Extraction | Items returned by the network | 128 items/s |
+| Fluid Insertion | Fluid accepted into the network | 16 buckets/s |
+| Fluid Extraction | Fluid returned by the network | 16 buckets/s |
 | Disk Occupancy | Installed disks in the adjacent drive | Drive slots |
 | Saturation Alarm | Disks reported full by the adjacent drive | Installed disks |
 | Crafting Monitor | Tasks reported by the crafting service | 8 |
 | Crafting Progress | Arithmetic mean of the task percentages, each job weighted equally | 100% |
 | Pattern Index | Entries in the network pattern collection | 128 |
 
+Transfer meters need 20 complete game ticks of observation before showing
+a rate. They measure successful network requests in each direction, including
+crafting and external storage traffic. Modern networks include intercepted
+inputs accepted by crafting listeners. A request for 64 items that returns
+12 contributes 12 to extraction. Simulations, rejected requests and storage
+changes outside those calls do not count. Each direction has its own meter.
+
 Capacity gauges hide the needle if no matching disk is present or a matching
 disk has unknown or unlimited capacity. Mixed drives keep item and fluid
 capacities separate. The modern gauges recognize the standard RS disk classes.
 
 On Fabric, fluid readings are in droplets (81,000 per bucket) and energy is in E.
-The dial spans the same 256 buckets on all three platforms.
+The Fluid Stock dial spans the same 256 buckets on all three platforms.
 
 Demand is a reported cost. Stock is a snapshot, including visible external
 storage. Neither measures committed transfers. Counts and capacity reflect

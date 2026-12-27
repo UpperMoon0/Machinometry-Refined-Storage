@@ -5,9 +5,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 mod = 'machinometry_refined_storage'
 assets = root / 'shared/src/main/resources/assets' / mod
-names = ['node_activity','device_counter','energy_reserve','item_stock','fluid_stock','crafting_monitor','pattern_index','disk_occupancy','saturation_alarm','crafting_progress','energy_demand','item_disk_capacity','fluid_disk_capacity']
-units = ['ON','NODES','FE','ITEMS','mB','JOBS','PAT','SLOTS','FULL','%','FE/t','ITEMS','mB']
-parts = ['redstone_torch','comparator','redstone_block','chest','bucket','crafting_table','book','hopper','redstone_lamp','clock','repeater','barrel','cauldron']
+names = ['node_activity','device_counter','energy_reserve','item_stock','fluid_stock','crafting_monitor','pattern_index','disk_occupancy','saturation_alarm','crafting_progress','energy_demand','item_disk_capacity','fluid_disk_capacity','item_insertion','item_extraction','fluid_insertion','fluid_extraction']
+parts = ['redstone_torch','comparator','redstone_block','chest','bucket','crafting_table','book','hopper','redstone_lamp','clock','repeater','barrel','cauldron','dropper','dispenser','glass_bottle','piston']
 labels = {}
 
 
