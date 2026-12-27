@@ -8,7 +8,7 @@ mod = 'machinometry_refined_storage'
 assets = root / 'shared/src/main/resources/assets' / mod
 dials = re.findall(r'^    ([A-Z_]+)\(', next((root/'shared/src/main').rglob('Dial.java')).read_text(), re.M)
 names = json.loads((assets / 'lang/en_us.json').read_text())
-assert len(dials) == 11
+assert len(dials) == 13
 for key in dials:
     name = key.lower()
     assert f'block.{mod}.{name}' in names
@@ -25,4 +25,4 @@ for key in dials:
         recipe = json.loads((data/mod/('recipe' if modern else 'recipes')/(name+'.json')).read_text())
         loot = json.loads((data/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json')).read_text())
         assert recipe['result']['id' if modern else 'item'] == loot['pools'][0]['entries'][0]['name'] == mod+':'+name
-print('All eleven dials, 132 variants, recipes and drops verified.')
+print('All thirteen dials, 156 variants, recipes and drops verified.')

@@ -1,6 +1,7 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.NetworkSamples;
+import com.refinedmods.refinedstorage.api.network.security.SecurityDecisionProvider;
 import com.nstut.machinometry.api.Reading;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
@@ -12,12 +13,20 @@ import com.refinedmods.refinedstorage.common.api.support.network.AbstractNetwork
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import java.math.BigInteger;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.storage.storagedisk.ItemStorageDiskItem;
+import com.refinedmods.refinedstorage.common.storage.storagedisk.FluidStorageDiskItem;
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
 import com.refinedmods.refinedstorage.api.storage.StorageState;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 final class Monitor {
+    // A public dial has no player identity. Fail closed, even for an inactive security device.
+    private static final NetworkSamples<Network, Boolean> PUBLIC = new NetworkSamples<>(1,
+            network -> network.getComponent(GraphNetworkComponent.class).getContainers().stream()
+                    .noneMatch(container -> container.getNode() instanceof SecurityDecisionProvider));
+
     private record Stock(BigInteger items, BigInteger fluid) {}
     private static final NetworkSamples<Network, Stock> STOCK = new NetworkSamples<>(20, network -> {
         BigInteger items = BigInteger.ZERO;
@@ -53,7 +62,7 @@ final class Monitor {
         if (containers.size() != 1) return Reading.unavailable();
         var node = containers.iterator().next().getNode();
         var network = node.getNetwork();
-        if (network == null) return Reading.unavailable();
+        if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
         return switch (dial) {
             case NODE_ACTIVITY -> node instanceof AbstractNetworkNode active
                     ? Reading.of(active.isActive() ? 1 : 0, 1) : Reading.unavailable();
@@ -69,6 +78,24 @@ final class Monitor {
             case CRAFTING_MONITOR -> Reading.of(JOBS.read(network, tick).count());
             case CRAFTING_PROGRESS -> JOBS.read(network, tick).progress();
             case ENERGY_DEMAND -> DEMAND.read(network, tick);
+            case ITEM_DISK_CAPACITY, FLUID_DISK_CAPACITY -> {
+                boolean items = dial == Dial.ITEM_DISK_CAPACITY;
+                var totals = new Dial.DiskTotals();
+                if (!(target instanceof AbstractDiskDriveBlockEntity drive) || target.getLevel() == null)
+                    yield Reading.unavailable();
+                var disks = drive.getDiskInventory();
+                var api = RefinedStorageApi.INSTANCE;
+                var repository = api.getStorageRepository(target.getLevel());
+                for (int i = 0; i < disks.getContainerSize(); i++) {
+                    var stack = disks.getItem(i);
+                    if (items ? !(stack.getItem() instanceof ItemStorageDiskItem)
+                              : !(stack.getItem() instanceof FluidStorageDiskItem)) continue;
+                    var info = api.getStorageContainerItemHelper().getInfo(repository, stack);
+                    if (info.isEmpty()) yield Reading.unavailable();
+                    totals.add(info.get().stored(), info.get().capacity());
+                }
+                yield totals.reading();
+            }
             case DISK_OCCUPANCY, SATURATION_ALARM -> {
                 if (!(target instanceof AbstractDiskDriveBlockEntity) || !(node instanceof StorageNetworkNode drive))
                     yield Reading.unavailable();

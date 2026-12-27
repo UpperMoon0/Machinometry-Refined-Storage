@@ -1,6 +1,7 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.NetworkSamples;
+import com.refinedmods.refinedstorage.api.network.security.ISecurityCardContainer;
 import com.nstut.machinometry.api.Reading;
 import com.refinedmods.refinedstorage.api.network.INetwork;
 import com.refinedmods.refinedstorage.apiimpl.API;
@@ -12,6 +13,10 @@ import com.refinedmods.refinedstorage.apiimpl.network.node.DiskState;
 import com.refinedmods.refinedstorage.apiimpl.network.node.diskdrive.DiskDriveNetworkNode;
 
 final class Monitor {
+    // A public dial has no player identity. Fail closed, even for an inactive security device.
+    private static final NetworkSamples<INetwork, Boolean> PUBLIC = new NetworkSamples<>(1,
+            network -> network.getNodeGraph().all().stream().noneMatch(ISecurityCardContainer.class::isInstance));
+
     private static final NetworkSamples<INetwork, Long> ITEMS = new NetworkSamples<>(20, network ->
             network.getItemStorageCache().getList().getStacks().stream().mapToLong(e -> e.getStack().getCount()).sum());
     private static final NetworkSamples<INetwork, Long> FLUID = new NetworkSamples<>(20, network ->
@@ -32,7 +37,7 @@ final class Monitor {
         var node = controller ? null : API.instance().getNetworkNodeManager(level).getNode(target.getBlockPos());
         var network = controller ? API.instance().getNetworkManager(level).getNetwork(target.getBlockPos())
                 : node == null ? null : node.getNetwork();
-        if (network == null) return Reading.unavailable();
+        if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
         return switch (dial) {
             case NODE_ACTIVITY -> Reading.of((controller ? network.canRun() : node.isActive()) ? 1 : 0, 1);
             case DEVICE_COUNTER -> Reading.of(network.getNodeGraph().all().size());
@@ -46,6 +51,15 @@ final class Monitor {
             case CRAFTING_MONITOR -> Reading.of(network.getCraftingManager().getTasks().size());
             case CRAFTING_PROGRESS -> PROGRESS.read(network, tick);
             case ENERGY_DEMAND -> Reading.of(network.getEnergyUsage());
+            case ITEM_DISK_CAPACITY, FLUID_DISK_CAPACITY -> {
+                boolean items = dial == Dial.ITEM_DISK_CAPACITY;
+                var totals = new Dial.DiskTotals();
+                if (!(node instanceof DiskDriveNetworkNode drive)) yield Reading.unavailable();
+                for (var disk : items ? drive.getItemDisks() : drive.getFluidDisks()) {
+                    if (disk != null) totals.add(disk.getStored(), disk.getCapacity());
+                }
+                yield totals.reading();
+            }
             case DISK_OCCUPANCY, SATURATION_ALARM -> {
                 if (!(node instanceof DiskDriveNetworkNode drive)) yield Reading.unavailable();
                 int used = 0, full = 0;

@@ -7,9 +7,17 @@ sourceSets {
     main.resources.srcDir '../../shared/src/main/resources'
     test.java.srcDir '../../shared/src/test/java'
 }
+ext.machinometryVersion = providers.gradleProperty('machinometryVersion').getOrElse('0.1.0')
 repositories {
-    mavenLocal { content { includeGroup 'com.nstut' } }
-    maven { url = uri(findProperty("machinometryRepository") ?: "https://nstut.cloud/maven"); content { includeGroup "com.nstut" } }
+    if (project.hasProperty('machinometryRepository')) {
+        maven {
+            url = uri(project.property('machinometryRepository'))
+            content { includeGroup 'com.nstut' }
+        }
+    } else {
+        mavenLocal { content { includeGroup 'com.nstut' } }
+        maven { url = 'https://nstut.cloud/maven'; content { includeGroup 'com.nstut' } }
+    }
     mavenCentral()
     maven { url = "https://api.modrinth.com/maven"; content { includeGroup "maven.modrinth" } }
 }
@@ -29,4 +37,8 @@ publishing {
             artifact(tasks.findByName('remapSourcesJar') ?: tasks.sourcesJar)
         }
     }
+}
+tasks.withType(Jar).configureEach {
+    exclude '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
+            '**/structures/bench.nbt', '**/structure/empty.nbt'
 }

@@ -1,6 +1,6 @@
 # Machinometry: Refined Storage
 
-Fit your storage room with eleven physical instruments. Mount a dial on a
+Fit your storage room with thirteen physical instruments. Mount a dial on a
 controller to monitor energy, compare item and fluid stocks across networks,
 or watch the progress of active crafting jobs. Drive indicators distinguish
 occupied slots from disks that have actually filled up.

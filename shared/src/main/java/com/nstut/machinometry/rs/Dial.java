@@ -17,7 +17,9 @@ enum Dial {
     SATURATION_ALARM("full disks", 8),
     CRAFTING_PROGRESS("%", 100),
     ENERGY_DEMAND(StorageInstruments.ENERGY_UNIT + "/t", 256),
-    PATTERN_INDEX("patterns", 128);
+    PATTERN_INDEX("patterns", 128),
+    ITEM_DISK_CAPACITY("items", 65536),
+    FLUID_DISK_CAPACITY(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256);
 
     static final String MOD = "machinometry_refined_storage";
     final Instrument instrument;
@@ -31,6 +33,25 @@ enum Dial {
     static Reading diskReading(Dial dial, int used, int full, int slots) {
         if (dial == DISK_OCCUPANCY) return Reading.of(used, slots);
         return used == 0 ? Reading.unavailable() : Reading.of(full, used);
+    }
+
+    static final class DiskTotals {
+        private java.math.BigInteger stored = java.math.BigInteger.ZERO;
+        private java.math.BigInteger capacity = java.math.BigInteger.ZERO;
+        private boolean finite = true;
+
+        void add(long count, long maximum) {
+            if (count < 0 || maximum <= 0 || maximum == Long.MAX_VALUE || count > maximum) {
+                finite = false;
+                return;
+            }
+            stored = stored.add(java.math.BigInteger.valueOf(count));
+            capacity = capacity.add(java.math.BigInteger.valueOf(maximum));
+        }
+
+        Reading reading() {
+            return finite && capacity.signum() > 0 ? Reading.of(stored, capacity) : Reading.unavailable();
+        }
     }
 
     ProbeBlock create() {

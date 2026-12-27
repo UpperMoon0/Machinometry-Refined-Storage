@@ -5,6 +5,16 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DialTest {
+    @Test void capacityPreservesPrecisionAndRejectsUnlimitedOrUnknown() {
+        var totals = new Dial.DiskTotals();
+        assertFalse(totals.reading().available());
+        for (int i = 0; i < 4; ++i) totals.add(1L << 61, 1L << 62);
+        assertEquals("18446744073709551616", totals.reading().capacity().toPlainString());
+        assertEquals(7, totals.reading().signal(Dial.ITEM_DISK_CAPACITY.instrument));
+        totals.add(200, -1);
+        assertFalse(totals.reading().available());
+    }
+
     @Test void emptyDriveHasAvailableOccupancyButNoSaturationRatio() {
         var occupancy = Dial.diskReading(Dial.DISK_OCCUPANCY, 0, 0, 8);
         assertTrue(occupancy.available());

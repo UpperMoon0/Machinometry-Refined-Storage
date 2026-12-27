@@ -42,3 +42,10 @@ if (providers.gradleProperty('visualTest').isPresent()) {
         args '--width', '1280', '--height', '800'
     }
 }
+if (providers.gradleProperty('gameTests').isPresent()) {
+    tasks.register('stageBench', Copy) {
+        from 'src/gametest/gameteststructures'
+        into 'run/gameteststructures'
+    }
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach { dependsOn 'stageBench' }
+}

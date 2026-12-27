@@ -9,5 +9,7 @@
   "block.machinometry_refined_storage.disk_occupancy": "Disk Occupancy",
   "block.machinometry_refined_storage.saturation_alarm": "Saturation Alarm",
   "block.machinometry_refined_storage.crafting_progress": "Crafting Progress",
-  "block.machinometry_refined_storage.energy_demand": "Energy Demand"
+  "block.machinometry_refined_storage.energy_demand": "Energy Demand",
+  "block.machinometry_refined_storage.item_disk_capacity": "Item Disk Capacity",
+  "block.machinometry_refined_storage.fluid_disk_capacity": "Fluid Disk Capacity"
 }
