@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "machinometry_refined_storage",
+  "version": "${version}",
+  "name": "Machinometry: Refined Storage",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["com.nstut.machinometry.rs.StorageInstruments"] },
+  "depends": {
+    "fabricloader": ">=0.16.10", "fabric-api": ">=0.116.0",
+    "minecraft": "1.21.1", "java": ">=21",
+    "machinometry": ">=0.1.0", "refinedstorage": ">=2.0.13"
+  }
+}

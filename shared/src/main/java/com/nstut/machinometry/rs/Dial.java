@@ -9,14 +9,14 @@ import java.util.Locale;
 enum Dial {
     NODE_ACTIVITY("active", 1),
     DEVICE_COUNTER("nodes", 64),
-    ENERGY_RESERVE("FE", 100000),
+    ENERGY_RESERVE(StorageInstruments.ENERGY_UNIT, 100000),
     ITEM_STOCK("items", 65536),
-    FLUID_STOCK("mB", 256000),
+    FLUID_STOCK(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256),
     CRAFTING_MONITOR("tasks", 8),
     DISK_OCCUPANCY("slots", 8),
     SATURATION_ALARM("full disks", 8),
     CRAFTING_PROGRESS("%", 100),
-    ENERGY_DEMAND("FE/t", 256),
+    ENERGY_DEMAND(StorageInstruments.ENERGY_UNIT + "/t", 256),
     PATTERN_INDEX("patterns", 128);
 
     static final String MOD = "machinometry_refined_storage";

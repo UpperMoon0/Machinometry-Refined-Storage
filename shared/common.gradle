@@ -25,8 +25,8 @@ jar {
 publishing {
     publications {
         mod(MavenPublication) {
-            artifact tasks.jar
-            artifact tasks.sourcesJar
+            artifact(tasks.findByName('remapJar') ?: tasks.jar)
+            artifact(tasks.findByName('remapSourcesJar') ?: tasks.sourcesJar)
         }
     }
 }

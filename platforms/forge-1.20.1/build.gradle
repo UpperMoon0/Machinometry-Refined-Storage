@@ -35,3 +35,10 @@ if (providers.gradleProperty('gameTests').isPresent()) {
 }
 tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
 tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
+if (providers.gradleProperty('visualTest').isPresent()) {
+    sourceSets.main.java.srcDir 'src/visual/java'
+    minecraft.runs.client {
+        workingDirectory project.file('build/visual-run')
+        args '--width', '1280', '--height', '800'
+    }
+}

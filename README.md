@@ -43,6 +43,9 @@ only. The inspection view retains the full number.
 | Crafting Progress | Arithmetic mean of the task percentages, each job weighted equally | 100% |
 | Pattern Index | Entries in the network pattern collection | 128 |
 
+On Fabric, fluid readings are in droplets (81,000 per bucket) and energy is in E.
+The dial spans the same 256 buckets on all three platforms.
+
 Demand is a reported cost. Stock is a snapshot, including visible external
 storage. Neither measures committed transfers. Counts and capacity reflect
 the limits of upstream storage APIs. Disk occupancy measures slots, so a disk

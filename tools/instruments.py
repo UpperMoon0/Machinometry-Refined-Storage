@@ -73,7 +73,7 @@ for i, name in enumerate(names):
         result={'id' if modern else 'item':mod+':'+name}
         keys={c:{'item':material} for c,material in zip('IGPS',['minecraft:iron_ingot','minecraft:glass_pane','refinedstorage:improved_processor','minecraft:'+parts[i]])}
         loot = dict(type='minecraft:block',pools=[dict(rolls=1,entries=[dict(type='minecraft:item',name=mod+':'+name)],conditions=[dict(condition='minecraft:survives_explosion')])])
-        write(root/'platforms'/target/'src/main/resources/data'/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json'),loot)
+        write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json'),loot)
         recipe=dict(type='minecraft:crafting_shaped',pattern=['IGI','PSP',' I '],key=keys,result=result)
-        write(root/'platforms'/target/'src/main/resources/data'/mod/('recipe' if modern else 'recipes')/(name+'.json'), recipe)
+        write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('recipe' if modern else 'recipes')/(name+'.json'), recipe)
 write(assets/'lang/en_us.json',labels)

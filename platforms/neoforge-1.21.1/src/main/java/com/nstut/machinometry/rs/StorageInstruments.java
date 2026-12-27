@@ -10,6 +10,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(Dial.MOD)
 public final class StorageInstruments {
+    static final String FLUID_UNIT = "mB";
+    static final String ENERGY_UNIT = "FE";
+    static final int BUCKET = 1000;
     public StorageInstruments(IEventBus bus) {
 
         DeferredRegister<Block> blocks = DeferredRegister.create(Registries.BLOCK, Dial.MOD);

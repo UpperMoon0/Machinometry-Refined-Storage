@@ -1,0 +1,16 @@
+plugins { id 'fabric-loom' version '1.10.5'; id 'java'; id 'maven-publish' }
+apply from: '../../shared/common.gradle'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.main.resources.srcDir '../../shared/modern/resources'
+repositories { maven { url = 'https://maven.fabricmc.net/' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.0+1.21.1'
+    modImplementation 'teamreborn:energy:4.1.0'
+    modImplementation "com.nstut:machinometry-fabric-1.21.1:${machinometryVersion}"
+    modImplementation 'maven.modrinth:refined-storage:zuAgTOpc'
+}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }

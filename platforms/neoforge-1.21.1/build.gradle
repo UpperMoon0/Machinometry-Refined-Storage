@@ -17,3 +17,15 @@ dependencies {
     implementation "com.nstut:machinometry-neoforge-1.21.1:${machinometryVersion}"
     implementation 'maven.modrinth:refined-storage:sHHQkypn' // 2.0.13
 }
+sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.main.resources.srcDir '../../shared/modern/resources'
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.resources.srcDir 'src/gameTest/resources'
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_refined_storage'
+        }
+    }
+}
