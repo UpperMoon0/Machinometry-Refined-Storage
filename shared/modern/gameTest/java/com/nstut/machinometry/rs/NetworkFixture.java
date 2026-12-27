@@ -13,6 +13,8 @@ import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternTyp
 import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.StorageTypes;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
@@ -46,8 +48,19 @@ final class NetworkFixture {
         var storageBlock = (AbstractDiskDriveBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(items));
         var fluidDrive = (AbstractDiskDriveBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(fluid));
         var disks = com.refinedmods.refinedstorage.common.content.Items.INSTANCE;
-        storageBlock.getDiskInventory().setItem(0, disks.getItemStorageDisk(ItemStorageVariant.ONE_K).getDefaultInstance());
-        fluidDrive.getDiskInventory().setItem(0, disks.getFluidStorageDisk(FluidStorageVariant.SIXTY_FOUR_B).getDefaultInstance());
+        // A plain disk stack has no backing storage until its first inventory tick
+        // on a player. Register the same native stores in this playerless server.
+        var repository = RefinedStorageApi.INSTANCE.getStorageRepository(helper.getLevel());
+        var itemId = java.util.UUID.randomUUID();
+        var fluidId = java.util.UUID.randomUUID();
+        repository.set(itemId, StorageTypes.ITEM.create(ItemStorageVariant.ONE_K.getCapacity(), repository::markAsChanged));
+        repository.set(fluidId, StorageTypes.FLUID.create(FluidStorageVariant.SIXTY_FOUR_B.getCapacity(), repository::markAsChanged));
+        var itemDisk = disks.getItemStorageDisk(ItemStorageVariant.ONE_K).getDefaultInstance();
+        var fluidDisk = disks.getFluidStorageDisk(FluidStorageVariant.SIXTY_FOUR_B).getDefaultInstance();
+        itemDisk.set(DataComponents.INSTANCE.getStorageReference(), itemId);
+        fluidDisk.set(DataComponents.INSTANCE.getStorageReference(), fluidId);
+        storageBlock.getDiskInventory().setItem(0, itemDisk);
+        fluidDrive.getDiskInventory().setItem(0, fluidDisk);
         var ends = List.of(items.north(), items.above(), fluid.north(), fluid.above());
         var dials = List.of(Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION);
         for (int i = 0; i < ends.size(); i++) {
