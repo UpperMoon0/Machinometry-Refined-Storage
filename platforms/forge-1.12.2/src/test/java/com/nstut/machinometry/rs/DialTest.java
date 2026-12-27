@@ -5,6 +5,30 @@ import java.util.Arrays;
 import static org.junit.Assert.*;
 
 public class DialTest {
+    @Test public void controllerReturnSemantics() {
+        assertEquals(17, Dial.values().length);
+        assertEquals(11, NetworkFlow.accepted(true, 15, 4, false));
+        assertEquals(4, NetworkFlow.accepted(false, 15, 4, false));
+        assertEquals(15, NetworkFlow.accepted(true, 15, 0, false));
+        assertEquals(0, NetworkFlow.accepted(true, 15, 1, true));
+        assertEquals(0, NetworkFlow.accepted(true, 15, 15, false));
+        assertEquals(0, NetworkFlow.accepted(false, 15, 0, false));
+        assertEquals(0, NetworkFlow.accepted(false, 15, 16, false));
+    }
+
+    @Test public void closedTicksOnlyWithWarmupAndExactAccumulation() {
+        NetworkFlow.Window window = new NetworkFlow.Window(0);
+        window.add(0, 5);
+        window.add(1, Long.MAX_VALUE);
+        window.add(1, Long.MAX_VALUE);
+        assertFalse(window.read(20).available());
+        window.add(21, 8);
+        assertEquals("18446744073709551614", window.read(21).value().toPlainString());
+        assertEquals(8, window.read(22).value().intValueExact());
+        assertTrue(window.expired(43));
+        assertTrue(window.expired(1));
+    }
+
     @Test public void capacityPreservesPrecisionAndRejectsUnlimitedOrUnknown() {
         Dial.DiskTotals totals = new Dial.DiskTotals();
         assertFalse(totals.reading().available());

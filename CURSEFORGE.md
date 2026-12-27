@@ -5,8 +5,7 @@ controller to monitor energy, compare item and fluid stocks across networks,
 or watch the progress of active crafting jobs. Drive indicators distinguish
 occupied slots from disks that have actually filled up. Separate input and
 output meters show how many items or how much fluid moved through the
-network in the last 20 game ticks. Minecraft 1.12.2 includes the thirteen
-other instruments and omits these four transfer meters.
+network in the last 20 game ticks.
 
 Right-click for detailed readings. Set a threshold with an empty hand while
 sneaking, then wire the warning output to a lamp or read the dial with a

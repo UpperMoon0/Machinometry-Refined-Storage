@@ -39,6 +39,8 @@ final class Monitor {
                 : node == null ? null : node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
         switch (dial) {
+            case ITEM_INSERTION: case ITEM_EXTRACTION: case FLUID_INSERTION: case FLUID_EXTRACTION:
+                return network instanceof TileController ? NetworkFlow.sample(network, ((TileController) network).getWorld(), dial) : Reading.unavailable();
             case NODE_ACTIVITY: return Reading.of((controller ? network.canRun() : node.canUpdate()) ? 1 : 0, 1);
             case DEVICE_COUNTER: return Reading.of(network.getNodeGraph().all().size());
             case ENERGY_RESERVE: {

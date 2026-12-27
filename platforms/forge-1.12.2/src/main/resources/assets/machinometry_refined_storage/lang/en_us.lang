@@ -11,3 +11,7 @@ tile.machinometry_refined_storage.energy_demand.name=Energy Demand
 tile.machinometry_refined_storage.pattern_index.name=Pattern Index
 tile.machinometry_refined_storage.item_disk_capacity.name=Item Disk Capacity
 tile.machinometry_refined_storage.fluid_disk_capacity.name=Fluid Disk Capacity
+tile.machinometry_refined_storage.item_insertion.name=Item Insertion Meter
+tile.machinometry_refined_storage.item_extraction.name=Item Extraction Meter
+tile.machinometry_refined_storage.fluid_insertion.name=Fluid Insertion Meter
+tile.machinometry_refined_storage.fluid_extraction.name=Fluid Extraction Meter

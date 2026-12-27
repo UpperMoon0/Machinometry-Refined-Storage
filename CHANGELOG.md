@@ -5,3 +5,4 @@
 - Added controller, node, drive, storage and crafting dials.
 - Added six-way mounting, configurable alarms and analog output through Machinometry.
 - Added survival recipes with Refined Storage processors.
+- Added independent item and fluid transfer meters for both directions on all seven builds.

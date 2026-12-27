@@ -3,8 +3,6 @@
 Check how many crafting jobs are running, see when a drive fills up, and watch
 your network’s energy reserve from the factory floor. Seventeen physical instruments
 read existing Refined Storage machines without adding a cable or controller.
-On Minecraft 1.12.2, thirteen instruments are available. That version omits
-the four insertion and extraction meters.
 
 [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
 

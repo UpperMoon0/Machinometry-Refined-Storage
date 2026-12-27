@@ -14,6 +14,7 @@ repositories { mavenCentral() }
 minecraft {
     mappings channel: 'stable', version: '39-1.12'
     runs {
+        all { property 'fml.coreMods.load', 'com.nstut.machinometry.rs.core.LoadingPlugin' }
         client { forceExit false; workingDirectory project.file('run') }
         server { forceExit false; workingDirectory project.file('run'); args 'nogui' }
     }
@@ -98,3 +99,4 @@ tasks.withType(JavaExec).matching { it.name in ["runClient", "runServer"] }.conf
 }
 
 jar { exclude '**/*Smoke*' }
+jar { manifest { attributes 'FMLCorePlugin': 'com.nstut.machinometry.rs.core.LoadingPlugin', 'FMLCorePluginContainsFMLMod': 'true' } }

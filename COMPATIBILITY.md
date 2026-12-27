@@ -6,7 +6,7 @@ client, server, crafting and coexistence acceptance yet.
 
 | Minecraft | Loader | Refined Storage | Status |
 | --- | --- | --- | --- |
-| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 13 instruments |
+| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 17 instruments |
 | 1.16.5 | Forge 36.2.42 | [1.9.18](https://github.com/refinedmods/refinedstorage/tree/v1.9.18), [ubJGKwUA](https://modrinth.com/mod/refined-storage/version/ubJGKwUA) | Java 8 runtime candidate, integrated server fixture passed |
 | 1.20.1 | Forge 47.3.12 | [1.12.4](https://github.com/refinedmods/refinedstorage/tree/v1.12.4), ZITLFjjf | Java 17 candidate |
 | 1.20.1 | Fabric | — | No official release in the catalogue |
@@ -79,10 +79,13 @@ meters before removing the controller. Check the console for
 The 1.12.2 candidate uses Java 8 and its own Gradle wrapper. The [controller](https://github.com/refinedmods/refinedstorage/blob/v1.6.16/src/main/java/com/raoulvdberge/refinedstorage/tile/TileController.java)
 stores the network directly. Its storage cache sends batched updates and
 rebuilds. The tracker records the last player and timestamp. Neither exposes
-committed quantities for each direction. This version omits the four transfer
-meters. Stock gauges show amounts currently visible on the network. Look for
-`MACHINOMETRY_RS_1122_STOCK_PASS` after the client verifies 35 items and
-4,100 mB on a creative controller and clears the reading on removal.
+committed quantities for each direction. A Forge loading plugin observes normal returns from
+the four controller methods in RS 1.6.16. Only performed calls contribute.
+Insertion subtracts the remainder from the requested amount. Extraction uses
+the returned amount. If any method signature is missing, all four readings
+stay unavailable. Stock gauges still use the cache. Look for
+`MACHINOMETRY_RS_1122_STOCK_PASS` after testing simulations, 35 items in,
+8 out, 4,100 mB in and out, window expiry and controller removal.
 
 ```sh
 (cd platforms/forge-1.12.2 && ./gradlew build && ./gradlew -Psmoke runClient)

@@ -7,6 +7,10 @@ import java.math.BigDecimal;
 import java.util.Locale;
 
 enum Dial {
+    ITEM_INSERTION("items/s", 128),
+    ITEM_EXTRACTION("items/s", 128),
+    FLUID_INSERTION("mB/s", 16000),
+    FLUID_EXTRACTION("mB/s", 16000),
     NODE_ACTIVITY("active", 1),
     DEVICE_COUNTER("nodes", 64),
     ENERGY_RESERVE(StorageInstruments.ENERGY_UNIT, 100000),

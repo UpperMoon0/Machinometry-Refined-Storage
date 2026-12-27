@@ -55,6 +55,12 @@ public final class NetworkSmoke {
             machine(world, controller, "controller", 1);
             machine(world, items, "storage", 0);
             machine(world, fluids, "fluid_storage", 0);
+            for (int i = 2; i <= 3; i++) {
+                machine(world, controller.east(i), "storage", 0);
+                machine(world, controller.west(i), "fluid_storage", 0);
+                install(world, controller.east(i).north(), i == 2 ? Dial.ITEM_INSERTION : Dial.ITEM_EXTRACTION);
+                install(world, controller.west(i).north(), i == 2 ? Dial.FLUID_INSERTION : Dial.FLUID_EXTRACTION);
+            }
             install(world, controller.north(), Dial.NODE_ACTIVITY);
             install(world, items.north(), Dial.ITEM_STOCK);
             install(world, fluids.north(), Dial.FLUID_STOCK);
@@ -63,11 +69,28 @@ public final class NetworkSmoke {
             check(network.canRun(), "Controller offline");
             assertReading(world, controller.north(), 1);
             network.insertItem(new ItemStack(Blocks.STONE), 20, Action.SIMULATE);
+            network.insertItem(new ItemStack(Blocks.STONE, 0), 11, Action.PERFORM);
             network.insertItem(new ItemStack(Blocks.STONE), 35, Action.PERFORM);
             network.insertFluid(new FluidStack(FluidRegistry.WATER, 1), 4100, Action.PERFORM);
+            network.extractItem(new ItemStack(Blocks.STONE), 10, Action.SIMULATE);
+            network.extractItem(new ItemStack(Blocks.STONE), 8, Action.PERFORM);
+            network.extractFluid(new FluidStack(FluidRegistry.WATER, 1), 6000, Action.PERFORM);
+        } else if (age == 61) {
+            TileController network = (TileController) world.getTileEntity(controller);
+            Dial[] lanes = {Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION};
+            int[] expected = {35, 8, 4100, 4100};
+            for (int i = 0; i < lanes.length; i++) {
+                com.nstut.machinometry.api.Reading actual = Monitor.sample(network, world.getTotalWorldTime(), lanes[i]);
+                check(actual.available() && actual.value().intValueExact() == expected[i], "Incorrect " + lanes[i] + " " + actual.value());
+            }
+            System.out.println("MACHINOMETRY_RS_1122_TRANSFER_PASS");
         } else if (age == 105) {
-            assertReading(world, items.north(), 35);
-            assertReading(world, fluids.north(), 4100);
+            for (int i = 2; i <= 3; i++) {
+                assertReading(world, controller.east(i).north(), 0);
+                assertReading(world, controller.west(i).north(), 0);
+            }
+            assertReading(world, items.north(), 27);
+            assertReading(world, fluids.north(), 0);
             world.setBlockToAir(controller);
         } else if (age == 145) {
             check(!((ProbeBlockEntity) world.getTileEntity(controller.north())).reading().available(), "Stale data");
