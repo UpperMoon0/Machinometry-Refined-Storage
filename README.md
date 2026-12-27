@@ -6,6 +6,10 @@ read existing Refined Storage machines without adding a cable or controller.
 
 [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
 
+![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
+
+*Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
+
 ## Installation
 
 This is a development preview. There is no accepted release yet. Use the
