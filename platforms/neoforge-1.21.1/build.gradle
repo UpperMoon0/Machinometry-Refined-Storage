@@ -21,6 +21,7 @@ sourceSets.main.java.srcDir '../../shared/modern/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'
 if (providers.gradleProperty('gameTests').isPresent()) {
     sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.java.srcDir '../../shared/modern/gameTest/java'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
     neoForge.runs {
         gameTestServer {

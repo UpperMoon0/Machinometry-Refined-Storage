@@ -39,6 +39,6 @@ publishing {
     }
 }
 tasks.withType(Jar).configureEach {
-    exclude '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
+    exclude '**/NetworkFixture.*', '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
             '**/structures/bench.nbt', '**/structure/empty.nbt'
 }

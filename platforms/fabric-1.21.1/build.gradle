@@ -4,6 +4,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 sourceSets.main.java.srcDir '../../shared/modern/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'
 repositories { maven { url = 'https://maven.fabricmc.net/' } }
+def refinedStorage = 'maven.modrinth:refined-storage:zuAgTOpc'
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.1'
     mappings loom.officialMojangMappings()
@@ -11,6 +12,28 @@ dependencies {
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.0+1.21.1'
     modImplementation 'teamreborn:energy:4.1.0'
     modImplementation "com.nstut:machinometry-fabric-1.21.1:${machinometryVersion}"
-    modImplementation 'maven.modrinth:refined-storage:zuAgTOpc'
+    modImplementation refinedStorage
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.java.srcDir '../../shared/modern/gameTest/java'
+    // Loom strips nested jars during remapping. Use the exact copy bundled by RS.
+    def rsJar = configurations.detachedConfiguration(dependencies.create(refinedStorage)).singleFile
+    def cloth = zipTree(rsJar).matching { include 'META-INF/jars/cloth-config-fabric-15.0.140-fabric.jar' }.singleFile
+    dependencies {
+        runtimeOnly files('src/gameTest/resources')
+        modRuntimeOnly files(cloth)
+    }
+    loom.runs {
+        gameTestServer {
+            server()
+            vmArg '-Xmx1200m'
+            vmArg '-Dfabric-api.gametest'
+            // Exercise registration after Fabric has copied the foundation's block entity type set.
+            vmArg '-Dfabric.debug.loadLate=machinometry_refined_storage'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/game-tests.xml"
+        }
+    }
+}
