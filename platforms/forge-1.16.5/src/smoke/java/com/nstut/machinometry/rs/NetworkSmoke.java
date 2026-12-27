@@ -1,6 +1,9 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.ProbeBlockEntity;
+import com.refinedmods.refinedstorage.RSItems;
+import com.refinedmods.refinedstorage.item.PatternItem;
+import com.refinedmods.refinedstorage.tile.CrafterTile;
 import com.refinedmods.refinedstorage.api.network.INetwork;
 import com.refinedmods.refinedstorage.api.util.Action;
 import com.refinedmods.refinedstorage.tile.ControllerTile;
@@ -22,6 +25,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mod.EventBusSubscriber(modid = Dial.MOD)
 public final class NetworkSmoke {
     private static int age;
+    private static boolean sawProgress;
     private static BlockPos controller;
     static volatile boolean passed;
 
@@ -81,7 +85,39 @@ public final class NetworkSmoke {
             level.setBlockAndUpdate(controller, Blocks.AIR.defaultBlockState());
         } else if (age == 95) {
             check(!((ProbeBlockEntity) level.getBlockEntity(input)).reading().available(), "Stale controller");
+            place(level, controller, "refinedstorage:creative_controller");
+            place(level, controller.south(), "refinedstorage:crafter");
+            place(level, input, Dial.MOD + ":crafting_monitor");
+        } else if (age == 170) {
+            CrafterTile crafter = (CrafterTile) level.getBlockEntity(controller.south());
+            ItemStack pattern = new ItemStack(RSItems.PATTERN.get());
+            PatternItem.setToCurrentVersion(pattern);
+            PatternItem.setProcessing(pattern, false);
+            PatternItem.setInputSlot(pattern, 0, new ItemStack(Items.OAK_LOG));
+            crafter.getNode().getPatternInventory().setStackInSlot(0, pattern);
+        } else if (age == 200) {
+            INetwork network = ((ControllerTile) level.getBlockEntity(controller)).getNetwork();
+            check(network.getCraftingManager().getPatterns().size() == 1, "Pattern not indexed");
+            check(network.extractItem(new ItemStack(Items.STONE), 128, Action.PERFORM).getCount() == 128,
+                    "Could not free crafting space");
+            check(network.insertItem(new ItemStack(Items.OAK_LOG), 16, Action.PERFORM).isEmpty(), "Logs refused");
+            check(network.getCraftingManager().request(controller, new ItemStack(Items.OAK_PLANKS), 64) != null,
+                    "Task rejected");
+        } else if (age > 200) {
+            INetwork network = ((ControllerTile) level.getBlockEntity(controller)).getNetwork();
+            ProbeBlockEntity tasks = (ProbeBlockEntity) level.getBlockEntity(input);
+            check(age < 1000, "Timed out waiting for crafted planks");
+            if (!tasks.reading().available()) return;
+            if (tasks.reading().value().intValueExact() == 1) {
+                com.nstut.machinometry.api.Reading progress = Monitor.sample(level.getBlockEntity(controller.south()), level.getGameTime(), Dial.CRAFTING_PROGRESS);
+                sawProgress |= progress.available() && progress.value().signum() > 0 && progress.value().intValue() < 100;
+                return;
+            }
+            if (!network.getCraftingManager().getTasks().isEmpty()
+                    || network.extractItem(new ItemStack(Items.OAK_PLANKS), 64, Action.SIMULATE).getCount() != 64) return;
+            check(sawProgress, "Missing live crafting progress");
             System.out.println("MACHINOMETRY_RS_1165_TRANSFER_PASS");
+            System.out.println("MACHINOMETRY_RS_1165_CRAFT_PASS");
             passed = true;
             if (level.getServer().isDedicatedServer()) level.getServer().halt(false);
         }

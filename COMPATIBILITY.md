@@ -68,7 +68,8 @@ Launch Gradle with Java 21, with Java 17 and 8 available as toolchains. The
 compiler targets Java 8. The opt-in smoke client creates a disposable flat
 world, loads two 1k item blocks and one 64k fluid block, and checks four active
 meters before removing the controller. Check the console for
-`MACHINOMETRY_RS_1165_TRANSFER_PASS` before treating the run as successful.
+both `MACHINOMETRY_RS_1165_TRANSFER_PASS` and `MACHINOMETRY_RS_1165_CRAFT_PASS`.
+The latter requires a successful 64-plank job after controller replacement.
 
 ```sh
 ./gradlew -p platforms/forge-1.16.5 -Psmoke runClient
@@ -86,6 +87,10 @@ the returned amount. If any method signature is missing, all four readings
 stay unavailable. Stock gauges still use the cache. Look for
 `MACHINOMETRY_RS_1122_STOCK_PASS` after testing simulations, 35 items in,
 8 out, 4,100 mB in and out, window expiry and controller removal.
+The client also passed the controller replacement and autocrafting check.
+The physical monitor observed an active task, the progress gauge reported
+an intermediate percentage and 16 logs yielded 64 planks. Require the
+final `MACHINOMETRY_RS_1122_CRAFT_PASS` marker.
 
 ```sh
 (cd platforms/forge-1.12.2 && ./gradlew build && ./gradlew -Psmoke runClient)

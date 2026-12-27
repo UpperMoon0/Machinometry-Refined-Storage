@@ -1,6 +1,9 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.ProbeBlockEntity;
+import com.raoulvdberge.refinedstorage.RSItems;
+import com.raoulvdberge.refinedstorage.item.ItemPattern;
+import com.raoulvdberge.refinedstorage.tile.TileCrafter;
 import com.raoulvdberge.refinedstorage.api.util.Action;
 import com.raoulvdberge.refinedstorage.tile.TileController;
 import net.minecraft.block.Block;
@@ -20,6 +23,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 @Mod.EventBusSubscriber(modid = Dial.MOD)
 public final class NetworkSmoke {
     private static int age;
+    private static boolean sawProgress;
     private static BlockPos controller;
     static volatile boolean passed;
 
@@ -83,7 +87,6 @@ public final class NetworkSmoke {
                 com.nstut.machinometry.api.Reading actual = Monitor.sample(network, world.getTotalWorldTime(), lanes[i]);
                 check(actual.available() && actual.value().intValueExact() == expected[i], "Incorrect " + lanes[i] + " " + actual.value());
             }
-            System.out.println("MACHINOMETRY_RS_1122_TRANSFER_PASS");
         } else if (age == 105) {
             for (int i = 2; i <= 3; i++) {
                 assertReading(world, controller.east(i).north(), 0);
@@ -94,7 +97,40 @@ public final class NetworkSmoke {
             world.setBlockToAir(controller);
         } else if (age == 145) {
             check(!((ProbeBlockEntity) world.getTileEntity(controller.north())).reading().available(), "Stale data");
+            machine(world, controller, "controller", 1);
+            machine(world, controller.south(), "crafter", 0);
+            install(world, controller.north(), Dial.CRAFTING_MONITOR);
+        } else if (age == 170) {
+            TileCrafter crafter = (TileCrafter) world.getTileEntity(controller.south());
+            ItemStack pattern = new ItemStack(RSItems.PATTERN);
+            ItemPattern.setVersion(pattern);
+            ItemPattern.setOredict(pattern, false);
+            ItemPattern.setProcessing(pattern, false);
+            ItemPattern.setInputSlot(pattern, 0, new ItemStack(Blocks.LOG));
+            crafter.getNode().getPatternInventory().setStackInSlot(0, pattern);
+        } else if (age == 200) {
+            TileController network = (TileController) world.getTileEntity(controller);
+            check(network.getCraftingManager().getPatterns().size() == 1, "Pattern not indexed");
+            check(network.insertItem(new ItemStack(Blocks.LOG), 16, Action.PERFORM) == null, "Logs refused");
+            check(network.getCraftingManager().request(controller, new ItemStack(Blocks.PLANKS), 64) != null,
+                    "Task rejected");
+        } else if (age > 200) {
+            TileController network = (TileController) world.getTileEntity(controller);
+            ProbeBlockEntity tasks = (ProbeBlockEntity) world.getTileEntity(controller.north());
+            check(age < 1000, "Timed out waiting for crafted planks");
+            if (!tasks.reading().available()) return;
+            if (tasks.reading().value().intValueExact() == 1) {
+                com.nstut.machinometry.api.Reading progress = Monitor.sample(world.getTileEntity(controller.south()), world.getTotalWorldTime(), Dial.CRAFTING_PROGRESS);
+                sawProgress |= progress.available() && progress.value().signum() > 0 && progress.value().intValue() < 100;
+                return;
+            }
+            if (!network.getCraftingManager().getTasks().isEmpty()) return;
+            ItemStack planks = network.extractItem(new ItemStack(Blocks.PLANKS), 64, Action.SIMULATE);
+            if (planks == null || planks.getCount() != 64) return;
+            check(sawProgress, "Missing live crafting progress");
+            System.out.println("MACHINOMETRY_RS_1122_TRANSFER_PASS");
             System.out.println("MACHINOMETRY_RS_1122_STOCK_PASS");
+            System.out.println("MACHINOMETRY_RS_1122_CRAFT_PASS");
             passed = true;
         }
     }
