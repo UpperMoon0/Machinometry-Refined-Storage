@@ -14,7 +14,7 @@ import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
-import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockBlockEntity;
+import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import net.minecraft.world.level.material.Fluids;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
@@ -41,9 +41,13 @@ final class NetworkFixture {
         var items = new BlockPos(1, 1, 2);
         var fluid = items.east();
         helper.setBlock(items.below(), blocks.getCreativeController().getDefault());
-        helper.setBlock(items, blocks.getItemStorageBlock(ItemStorageVariant.ONE_K));
-        helper.setBlock(fluid, blocks.getFluidStorageBlock(FluidStorageVariant.SIXTY_FOUR_B));
-        var storageBlock = (StorageBlockBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(items));
+        helper.setBlock(items, blocks.getDiskDrive());
+        helper.setBlock(fluid, blocks.getDiskDrive());
+        var storageBlock = (AbstractDiskDriveBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(items));
+        var fluidDrive = (AbstractDiskDriveBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(fluid));
+        var disks = com.refinedmods.refinedstorage.common.content.Items.INSTANCE;
+        storageBlock.getDiskInventory().setItem(0, disks.getItemStorageDisk(ItemStorageVariant.ONE_K).getDefaultInstance());
+        fluidDrive.getDiskInventory().setItem(0, disks.getFluidStorageDisk(FluidStorageVariant.SIXTY_FOUR_B).getDefaultInstance());
         var ends = List.of(items.north(), items.above(), fluid.north(), fluid.above());
         var dials = List.of(Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION);
         for (int i = 0; i < ends.size(); i++) {
@@ -54,7 +58,7 @@ final class NetworkFixture {
         var probes = ends.stream().map(pos -> (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos))).toList();
         var log = new ItemResource(Items.OAK_LOG);
         var water = new FluidResource(Fluids.WATER);
-        helper.startSequence().thenWaitUntil(() -> {
+        var sequence = helper.startSequence().thenWaitUntil(() -> {
             for (var probe : probes) helper.assertTrue(probe.reading().available()
                     && probe.reading().value().signum() == 0, "Waiting for zero after warmup");
         }).thenExecute(() -> {
@@ -78,6 +82,50 @@ final class NetworkFixture {
         }).thenWaitUntil(() -> {
             for (var probe : probes) helper.assertTrue(probe.reading().available()
                     && probe.reading().value().signum() == 0, "Expired transfer retained");
+        }).thenExecute(() -> {
+            var network = storageBlock.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+            var storage = network.getComponent(StorageNetworkComponent.class);
+            helper.assertTrue(storage.extract(log, 992, Action.EXECUTE, Actor.EMPTY) == 992, "Could not empty drive");
+            var forecasts = List.of(Dial.ITEM_DISK_EXHAUSTION, Dial.ITEM_DISK_DEPLETION,
+                    Dial.FLUID_DISK_EXHAUSTION, Dial.FLUID_DISK_DEPLETION);
+            for (int i = 0; i < ends.size(); i++) {
+                helper.setBlock(ends.get(i), gauge(forecasts.get(i)).defaultBlockState()
+                        .setValue(com.nstut.machinometry.api.ProbeBlock.FACING, (i & 1) == 0 ? Direction.NORTH : Direction.UP));
+            }
+        });
+        for (boolean withdrawing : new boolean[]{false, true}) {
+            for (int step = 0; step < 24; step++) {
+                sequence.thenExecuteAfter(10, () -> {
+                    var network = storageBlock.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+                    var storage = network.getComponent(StorageNetworkComponent.class);
+                    if (withdrawing) {
+                        helper.assertTrue(storage.extract(log, 5, Action.EXECUTE, Actor.EMPTY) == 5, "Item drain");
+                        helper.assertTrue(storage.extract(water, 5, Action.EXECUTE, Actor.EMPTY) == 5, "Fluid drain");
+                    } else {
+                        helper.assertTrue(storage.insert(log, 10, Action.EXECUTE, Actor.EMPTY) == 10, "Item fill");
+                        helper.assertTrue(storage.insert(water, 10, Action.EXECUTE, Actor.EMPTY) == 10, "Fluid fill");
+                    }
+                });
+            }
+            sequence.thenExecute(() -> {
+                for (int i = 0; i < ends.size(); i++) {
+                    var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(i)));
+                    var reading = probe.reading();
+                    boolean matching = withdrawing == ((i & 1) != 0);
+                    helper.assertTrue(reading.available() == matching, "Wrong forecast direction " + i + ": " + reading);
+                    if (!matching) continue;
+                    long capacity = i < 2 ? 1024 : 64L * StorageInstruments.BUCKET;
+                    long lower = withdrawing ? 12 : (capacity - 240 + 19) / 20;
+                    long seconds = reading.value().longValueExact();
+                    helper.assertTrue(seconds >= lower && seconds <= lower + 1, "Wrong estimate " + seconds);
+                }
+            });
+        }
+        sequence.thenExecuteAfter(40, () -> {
+            for (var pos : ends) {
+                var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+                helper.assertTrue(!probe.reading().available(), "Stale estimate on idle disks");
+            }
         }).thenSucceed();
     }
 

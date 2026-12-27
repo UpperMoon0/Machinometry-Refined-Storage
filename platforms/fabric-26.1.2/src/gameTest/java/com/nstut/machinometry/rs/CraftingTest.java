@@ -4,7 +4,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 public final class CraftingTest {
-    @GameTest(maxTicks = 180)
+    @GameTest(maxTicks = 900)
     public void committedTransfers(GameTestHelper helper) {
         NetworkFixture.committedTransfers(helper);
     }

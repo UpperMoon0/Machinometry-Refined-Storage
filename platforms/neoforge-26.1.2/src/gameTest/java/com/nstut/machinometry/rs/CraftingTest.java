@@ -26,7 +26,7 @@ public final class CraftingTest {
         var environment = event.registerEnvironment(Identifier.fromNamespaceAndPath(Dial.MOD, "workshop"));
         var empty = Identifier.fromNamespaceAndPath(Dial.MOD, "empty");
         event.registerTest(FLOW, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, FLOW),
-                new TestData<>(environment, empty, 180, 0, true)));
+                new TestData<>(environment, empty, 900, 0, true)));
         event.registerTest(CRAFTING, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, CRAFTING),
                 new TestData<>(environment, empty, 600, 0, true)));
     }

@@ -8,7 +8,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(Dial.MOD)
 @PrefixGameTestTemplate(false)
 public final class CraftingTest {
-    @GameTest(template = "empty", timeoutTicks = 180)
+    @GameTest(template = "empty", timeoutTicks = 900)
     public static void committedTransfers(GameTestHelper helper) {
         NetworkFixture.committedTransfers(helper);
     }
