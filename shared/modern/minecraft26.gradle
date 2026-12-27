@@ -2,7 +2,10 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-dependencies { compileOnly "org.apiguardian:apiguardian-api:1.1.2" }
+dependencies {
+    compileOnly "org.apiguardian:apiguardian-api:1.1.2"
+    testImplementation "com.google.code.gson:gson:2.13.2"
+}
 sourceSets.main.java.srcDir '../../shared/modern/java'
 sourceSets.test.java.srcDir '../../shared/modern/test26/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'

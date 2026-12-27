@@ -22,4 +22,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_refined_storage'
         }
     }
+    tasks.matching { it.name == 'prepareGameTestServerRun' }.configureEach {
+        assetProperties.fileValue(project.file('src/gameTest/server-assets.properties'))
+    }
 }
