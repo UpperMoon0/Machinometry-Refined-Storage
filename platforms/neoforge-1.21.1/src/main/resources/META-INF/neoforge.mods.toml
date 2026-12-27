@@ -34,3 +34,6 @@ type="required"
 versionRange="[2.0.13,)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="machinometry_refined_storage.mixins.json"

@@ -5,6 +5,7 @@
   "name": "Machinometry: Refined Storage",
   "license": "MIT",
   "environment": "*",
+  "mixins": ["machinometry_refined_storage.mixins.json"],
   "entrypoints": { "main": ["com.nstut.machinometry.rs.StorageInstruments"] },
   "depends": {
     "fabricloader": ">=0.16.10", "fabric-api": ">=0.116.0",

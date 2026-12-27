@@ -64,6 +64,8 @@ final class Monitor {
         var network = node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
         return switch (dial) {
+            case ITEM_INSERTION, ITEM_EXTRACTION, FLUID_INSERTION, FLUID_EXTRACTION ->
+                    NetworkFlow.sample(network.getComponent(StorageNetworkComponent.class), target.getLevel(), dial);
             case NODE_ACTIVITY -> node instanceof AbstractNetworkNode active
                     ? Reading.of(active.isActive() ? 1 : 0, 1) : Reading.unavailable();
             case DEVICE_COUNTER -> Reading.of(network.getComponent(GraphNetworkComponent.class).getContainers().size());

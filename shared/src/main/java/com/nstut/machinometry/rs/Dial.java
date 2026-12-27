@@ -19,7 +19,11 @@ enum Dial {
     ENERGY_DEMAND(StorageInstruments.ENERGY_UNIT + "/t", 256),
     PATTERN_INDEX("patterns", 128),
     ITEM_DISK_CAPACITY("items", 65536),
-    FLUID_DISK_CAPACITY(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256);
+    FLUID_DISK_CAPACITY(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256),
+    ITEM_INSERTION("items/s", 128),
+    ITEM_EXTRACTION("items/s", 128),
+    FLUID_INSERTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16),
+    FLUID_EXTRACTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16);
 
     static final String MOD = "machinometry_refined_storage";
     final Instrument instrument;

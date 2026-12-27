@@ -13,6 +13,10 @@ import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternTyp
 import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockBlockEntity;
+import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
+import net.minecraft.world.level.material.Fluids;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,6 +33,52 @@ import java.util.List;
 @GameTestHolder(Dial.MOD)
 @PrefixGameTestTemplate(false)
 public final class CraftingTest {
+    @GameTest(template = "empty", timeoutTicks = 180)
+    public static void committedTransfers(GameTestHelper helper) {
+        var blocks = Blocks.INSTANCE;
+        var items = new BlockPos(1, 1, 2);
+        var fluid = items.east();
+        helper.setBlock(items.below(), blocks.getCreativeController().getDefault());
+        helper.setBlock(items, blocks.getItemStorageBlock(ItemStorageVariant.ONE_K));
+        helper.setBlock(fluid, blocks.getFluidStorageBlock(FluidStorageVariant.SIXTY_FOUR_B));
+        var storageBlock = (StorageBlockBlockEntity) helper.getBlockEntity(items);
+        var ends = List.of(items.north(), items.above(), fluid.north(), fluid.above());
+        var dials = List.of(Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION);
+        for (int i = 0; i < ends.size(); i++) {
+            var gauge = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(Dial.MOD, dials.get(i).path()));
+            helper.setBlock(ends.get(i), gauge.defaultBlockState().setValue(com.nstut.machinometry.api.ProbeBlock.FACING,
+                    (i & 1) == 0 ? Direction.NORTH : Direction.UP));
+        }
+        var probes = ends.stream().map(pos -> (ProbeBlockEntity) helper.getBlockEntity(pos)).toList();
+        var log = new ItemResource(Items.OAK_LOG);
+        var water = new FluidResource(Fluids.WATER);
+        helper.startSequence().thenWaitUntil(() -> {
+            for (var probe : probes) helper.assertTrue(probe.reading().available()
+                    && probe.reading().value().signum() == 0, "Waiting for zero after warmup");
+        }).thenExecute(() -> {
+            var network = storageBlock.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+            var storage = network.getComponent(StorageNetworkComponent.class);
+            helper.assertTrue(storage.insert(log, 30, Action.SIMULATE, Actor.EMPTY) == 30, "Simulated items");
+            helper.assertTrue(storage.insert(log, 1100, Action.EXECUTE, Actor.EMPTY) == 1024, "Partially accepted items");
+            helper.assertTrue(storage.insert(log, 20, Action.EXECUTE, Actor.EMPTY) == 0, "Rejected items");
+            helper.assertTrue(storage.extract(log, 30, Action.SIMULATE, Actor.EMPTY) == 30, "Simulated withdrawal");
+            helper.assertTrue(storage.extract(log, 32, Action.EXECUTE, Actor.EMPTY) == 32, "Withdrawn items");
+            helper.assertTrue(storage.insert(water, 500, Action.SIMULATE, Actor.EMPTY) == 500, "Simulated water");
+            helper.assertTrue(storage.insert(water, 4100, Action.EXECUTE, Actor.EMPTY) == 4100, "Stored water");
+            helper.assertTrue(storage.extract(water, 5000, Action.EXECUTE, Actor.EMPTY) == 4100, "Partial withdrawal");
+        }).thenWaitUntil(() -> {
+            int[] expected = {1024, 32, 4100, 4100};
+            for (int i = 0; i < probes.size(); i++) {
+                var reading = probes.get(i).reading();
+                helper.assertTrue(reading.available() && reading.value().intValueExact() == expected[i],
+                        dials.get(i) + " reported " + reading);
+            }
+        }).thenWaitUntil(() -> {
+            for (var probe : probes) helper.assertTrue(probe.reading().available()
+                    && probe.reading().value().signum() == 0, "Expired transfer retained");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 600)
     public static void craftAndObserve(GameTestHelper helper) {
         var blocks = Blocks.INSTANCE;
