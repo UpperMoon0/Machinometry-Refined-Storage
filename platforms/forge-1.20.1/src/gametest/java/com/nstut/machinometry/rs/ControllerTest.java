@@ -2,6 +2,9 @@ package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.ProbeBlockEntity;
 import com.refinedmods.refinedstorage.blockentity.ControllerBlockEntity;
+import com.refinedmods.refinedstorage.blockentity.CrafterBlockEntity;
+import com.refinedmods.refinedstorage.item.PatternItem;
+import com.refinedmods.refinedstorage.RSItems;
 import com.refinedmods.refinedstorage.api.util.Action;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -96,5 +99,57 @@ public final class ControllerTest {
             helper.assertTrue(!probe.reading().available(), "Stale reading after controller removal");
             helper.succeed();
         });
+    }
+
+    private static void machine(GameTestHelper helper, BlockPos position, String id) {
+        var block = BuiltInRegistries.BLOCK.get(new ResourceLocation("refinedstorage", id));
+        helper.setBlock(position, block);
+        block.setPlacedBy(helper.getLevel(), helper.absolutePos(position), helper.getBlockState(position),
+                null, new ItemStack(block));
+    }
+
+    @GameTest(template = "bench", timeoutTicks = 800)
+    public static void autocraftingAndReconnect(GameTestHelper helper) {
+        var crafter = new BlockPos(1, 1, 2);
+        var controller = crafter.below();
+        machine(helper, crafter, "crafter");
+        machine(helper, crafter.east(), "1k_storage_block");
+        machine(helper, controller, "creative_controller");
+        var machine = (CrafterBlockEntity) helper.getBlockEntity(crafter);
+        var network = ((ControllerBlockEntity) helper.getBlockEntity(controller)).getNetwork();
+        var pattern = new ItemStack(RSItems.PATTERN.get());
+        PatternItem.setToCurrentVersion(pattern);
+        PatternItem.setProcessing(pattern, false);
+        PatternItem.setInputSlot(pattern, 0, new ItemStack(Items.OAK_LOG));
+        machine.getNode().getPatternInventory().setStackInSlot(0, pattern);
+        var tasks = crafter.north();
+        var patterns = crafter.above();
+        helper.setBlock(tasks, BuiltInRegistries.BLOCK.get(new ResourceLocation(Dial.MOD, Dial.CRAFTING_MONITOR.path())));
+        helper.setBlock(patterns, BuiltInRegistries.BLOCK.get(new ResourceLocation(Dial.MOD, Dial.PATTERN_INDEX.path()))
+                .defaultBlockState().setValue(com.nstut.machinometry.api.ProbeBlock.FACING, Direction.UP));
+        var jobs = (ProbeBlockEntity) helper.getBlockEntity(tasks);
+        var recipes = (ProbeBlockEntity) helper.getBlockEntity(patterns);
+        var output = new ItemStack(Items.OAK_PLANKS);
+        helper.startSequence().thenWaitUntil(() -> {
+            helper.assertTrue(recipes.reading().available() && recipes.reading().value().intValueExact() == 1, "Pattern missing");
+        }).thenExecute(() -> {
+            helper.assertTrue(network.insertItem(new ItemStack(Items.OAK_LOG), 16, Action.PERFORM).isEmpty(), "Logs refused");
+            helper.assertTrue(network.getCraftingManager().request(machine, output, 64) != null, "Craft request rejected");
+        }).thenWaitUntil(() -> {
+            helper.assertTrue(jobs.reading().available() && jobs.reading().value().intValueExact() == 1, "No active task");
+            var progress = Monitor.sample(machine, helper.getLevel().getGameTime(), Dial.CRAFTING_PROGRESS);
+            helper.assertTrue(progress.available() && progress.value().signum() > 0
+                    && progress.value().intValue() < 100, "No intermediate crafting progress");
+        }).thenWaitUntil(() -> {
+            helper.assertTrue(network.extractItem(output, 64, Action.SIMULATE).getCount() == 64, "Missing crafted output");
+            helper.assertTrue(jobs.reading().available() && jobs.reading().value().signum() == 0, "Task still active");
+        }).thenExecute(() -> helper.setBlock(controller, Blocks.AIR))
+          .thenWaitUntil(() -> helper.assertTrue(!jobs.reading().available() && !recipes.reading().available(),
+                  "Removed network still visible"))
+          .thenExecute(() -> machine(helper, controller, "creative_controller"))
+          .thenWaitUntil(() -> {
+              helper.assertTrue(recipes.reading().available() && recipes.reading().value().intValueExact() == 1, "Pattern not restored");
+              helper.assertTrue(jobs.reading().available() && jobs.reading().value().signum() == 0, "Stale task after reconnect");
+          }).thenSucceed();
     }
 }

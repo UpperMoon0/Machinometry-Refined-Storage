@@ -38,7 +38,11 @@ An expired subscription requires another complete observation interval.
 
 ## Live checks
 
-The two required server GameTests passed on the 1.20.1 and 1.21.1 candidates. On Minecraft 26.1.2, both server fixtures passed on each loader alongside vanilla’s built-in test. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for two passed tests.
+The three required Forge 1.20.1 server GameTests passed. Alongside transfer
+and reserve checks, a real crafter converted 16 oak logs to 64 planks. The
+monitor showed an active job and intermediate progress. Removing the
+controller cleared both gauges. A replacement restored the indexed pattern
+with no stale job. The two original server GameTests passed on the 1.21.1 candidates. On Minecraft 26.1.2, both server fixtures passed on each loader alongside vanilla’s built-in test. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for three passed tests on Forge 1.20.1 and two on 1.21.1.
 
 ```sh
 ./gradlew -p platforms/forge-1.20.1 -PgameTests runGameTestServer
