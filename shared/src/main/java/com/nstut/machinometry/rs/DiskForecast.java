@@ -98,7 +98,9 @@ final class DiskForecast {
             ticks[previous] = tick;
             used[previous] = value;
         }
-        BigDecimal remaining = empty ? used[previous] : capacity.subtract(used[previous]);
+        // Other probes may sample the drive between history slots. Evaluate
+        // the endpoint against this snapshot, retaining a common trend.
+        BigDecimal remaining = empty ? value : capacity.subtract(value);
         if (remaining.signum() == 0) return Reading.of(0);
         long span = ticks[previous] - ticks[start];
         if (span < 200 || direction != (empty ? -1 : 1)) return Reading.unavailable();

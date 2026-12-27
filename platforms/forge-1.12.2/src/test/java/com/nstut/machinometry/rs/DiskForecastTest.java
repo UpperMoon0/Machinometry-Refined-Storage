@@ -41,6 +41,13 @@ public class DiskForecastTest {
         assertFalse(sample(210, 210, false).available());
     }
 
+    @Test public void interleavedDialsSeeAnExactEndpointImmediately() {
+        fill();
+        assertEquals(0, sample(205, 1000, false).value().signum());
+        fill();
+        assertEquals(0, sample(205, 0, true).value().signum());
+    }
+
     @Test public void replacementOrSameCapacitySwapResets() {
         fill();
         disk = new Object();
