@@ -32,3 +32,17 @@ The modern hook reads the final return value of EXECUTE requests on
 This includes intercepted inputs, as specified by the network API. The
 network owns one rolling buffer per requested direction and resource class.
 An expired subscription requires another complete observation interval.
+
+## Live checks
+
+The two required server GameTests passed on each candidate. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for two passed tests.
+
+```sh
+./gradlew -p platforms/forge-1.20.1 -PgameTests runGameTestServer
+./gradlew -p platforms/neoforge-1.21.1 -PgameTests runGameTestServer
+./gradlew -p platforms/fabric-1.21.1 -PgameTests runGameTestServer
+```
+
+On Forge, two disks accepted 2,000 of 2,100 items. Modern disks accepted 1,024 of 1,100. The fixtures also checked extraction, 4,100 fluid units in each direction (droplets on Fabric and mB on Forge and NeoForge), simulation, rejection and expiry. The modern crafting fixture observes an active job through completion.
+
+Fabric loads this add-on last in the fixture to exercise registration after Fabric API copies the supported block set. Use a foundation build containing [the late-registration fix](https://github.com/UpperMoon0/Machinometry/commit/b7476b714d48cca5449d18389cf9a0b3deca3dee). Older candidate binaries with the same development version can reject the block entity.
