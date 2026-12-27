@@ -6,3 +6,4 @@
 - Added six-way mounting, configurable alarms and analog output through Machinometry.
 - Added survival recipes with Refined Storage processors.
 - Added independent item and fluid transfer meters for both directions on all seven builds.
+- Added four drive gauges estimating time to fill or empty item and fluid disks.

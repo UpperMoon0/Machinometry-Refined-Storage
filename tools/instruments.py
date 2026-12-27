@@ -15,6 +15,14 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2)+'\n')
 
 
+forecasts = {
+    'item_disk_exhaustion': ('barrel', 'compass', 'Estimated Time to Full Item Disks'),
+    'item_disk_depletion': ('barrel', 'clock', 'Estimated Time to Empty Item Disks'),
+    'fluid_disk_exhaustion': ('cauldron', 'compass', 'Estimated Time to Full Fluid Disks'),
+    'fluid_disk_depletion': ('cauldron', 'clock', 'Estimated Time to Empty Fluid Disks'),
+}
+names.extend(forecasts)
+parts.extend(spec[0] for spec in forecasts.values())
 for i, name in enumerate(names):
     labels['block.'+mod+'.'+name] = name.replace('_',' ').title()
     write(assets/('models/item/'+name+'.json'),dict(parent=mod+':block/'+name))
@@ -25,5 +33,10 @@ for i, name in enumerate(names):
         loot = dict(type='minecraft:block',pools=[dict(rolls=1,entries=[dict(type='minecraft:item',name=mod+':'+name)],conditions=[dict(condition='minecraft:survives_explosion')])])
         write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json'),loot)
         recipe=dict(type='minecraft:crafting_shaped',pattern=['IGI','PSP',' I '],key=keys,result=result)
+        if name in forecasts:
+            _, timer, label = forecasts[name]
+            labels['block.'+mod+'.'+name] = label
+            recipe['pattern'][2] = ' T '
+            keys['T'] = {'item': 'minecraft:' + timer}
         write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('recipe' if modern else 'recipes')/(name+'.json'), recipe)
 write(assets/'lang/en_us.json',labels)

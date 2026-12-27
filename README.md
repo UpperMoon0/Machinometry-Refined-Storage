@@ -1,7 +1,7 @@
 # Machinometry: Refined Storage
 
 Check how many crafting jobs are running, see when a drive fills up, and watch
-your network’s energy reserve from the factory floor. Seventeen physical instruments
+your network’s energy reserve from the factory floor. Twenty-one physical instruments
 read existing Refined Storage machines without adding a cable or controller.
 
 [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
@@ -43,6 +43,10 @@ only. The inspection view retains the full number.
 | Fluid Stock | Fluid visible in the network storage view | 256,000 mB |
 | Item Disk Capacity | Stored items in standard item disks in this drive | Sum of finite item capacities |
 | Fluid Disk Capacity | Stored fluid in standard fluid disks in this drive | Sum of finite fluid capacities |
+| Estimated Time to Full Item Disks | Remaining space divided by net item growth | 3,600 seconds |
+| Estimated Time to Empty Item Disks | Stored items divided by net item loss | 3,600 seconds |
+| Estimated Time to Full Fluid Disks | Remaining space divided by net fluid growth | 3,600 seconds |
+| Estimated Time to Empty Fluid Disks | Stored fluid divided by net fluid loss | 3,600 seconds |
 | Item Insertion | Items accepted into the network | 128 items/s |
 | Item Extraction | Items returned by the network | 128 items/s |
 | Fluid Insertion | Fluid accepted into the network | 16 buckets/s |
@@ -63,6 +67,15 @@ changes outside those calls do not count. Each direction has its own meter.
 Capacity gauges hide the needle if no matching disk is present or a matching
 disk has unknown or unlimited capacity. Mixed drives keep item and fluid
 capacities separate. The modern gauges recognize the standard RS disk classes.
+
+Mount a time estimate directly on the drive. It uses the last ten seconds of
+net change for that drive and resource class. For example, 600 items of free capacity
+at a net increase of 20 items per second gives an estimate of 30 seconds.
+A full or empty drive reads zero for that endpoint. Otherwise, the needle
+stays hidden until a matching trend is established. A change of direction,
+a second without change, a disconnected network or a disk replacement
+starts a new observation period. Filters and future machine activity can
+change the outcome. Use transfer meters for committed throughput.
 
 On Fabric, fluid readings are in droplets (81,000 per bucket) and energy is in E.
 The Fluid Stock dial spans the same 256 buckets on all three platforms.

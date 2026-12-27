@@ -15,3 +15,7 @@ tile.machinometry_refined_storage.item_insertion.name=Item Insertion Meter
 tile.machinometry_refined_storage.item_extraction.name=Item Extraction Meter
 tile.machinometry_refined_storage.fluid_insertion.name=Fluid Insertion Meter
 tile.machinometry_refined_storage.fluid_extraction.name=Fluid Extraction Meter
+tile.machinometry_refined_storage.item_disk_exhaustion.name=Estimated Time to Full Item Disks
+tile.machinometry_refined_storage.item_disk_depletion.name=Estimated Time to Empty Item Disks
+tile.machinometry_refined_storage.fluid_disk_exhaustion.name=Estimated Time to Full Fluid Disks
+tile.machinometry_refined_storage.fluid_disk_depletion.name=Estimated Time to Empty Fluid Disks

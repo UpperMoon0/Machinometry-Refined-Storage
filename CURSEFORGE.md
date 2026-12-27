@@ -1,11 +1,11 @@
 # Machinometry: Refined Storage
 
-Fit your storage room with seventeen physical instruments. Mount a dial on a
+Fit your storage room with twenty-one physical instruments. Mount a dial on a
 controller to monitor energy, compare item and fluid stocks across networks,
 or watch the progress of active crafting jobs. Drive indicators distinguish
 occupied slots from disks that have actually filled up. Separate input and
 output meters show how many items or how much fluid moved through the
-network in the last 20 game ticks.
+network in the last 20 game ticks. Four time gauges estimate when item or fluid disks will fill or empty at the current net rate.
 
 Right-click for detailed readings. Set a threshold with an empty hand while
 sneaking, then wire the warning output to a lamp or read the dial with a

@@ -56,13 +56,13 @@ final class Monitor {
             network -> network.getComponent(AutocraftingNetworkComponent.class).getPatterns().size());
 
     static Reading sample(BlockEntity target, long tick, Dial dial) {
-        if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine)) return Reading.unavailable();
+        if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine)) return DiskForecast.reset(target);
         var containers = machine.getContainerProvider().getContainers();
         // A relay may expose both sides. Never silently select a different network.
-        if (containers.size() != 1) return Reading.unavailable();
+        if (containers.size() != 1) return DiskForecast.reset(target);
         var node = containers.iterator().next().getNode();
         var network = node.getNetwork();
-        if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
+        if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
         return switch (dial) {
             case ITEM_INSERTION, ITEM_EXTRACTION, FLUID_INSERTION, FLUID_EXTRACTION ->
                     NetworkFlow.sample(network.getComponent(StorageNetworkComponent.class), target.getLevel(), dial);
@@ -80,11 +80,16 @@ final class Monitor {
             case CRAFTING_MONITOR -> Reading.of(JOBS.read(network, tick).count());
             case CRAFTING_PROGRESS -> JOBS.read(network, tick).progress();
             case ENERGY_DEMAND -> DEMAND.read(network, tick);
-            case ITEM_DISK_CAPACITY, FLUID_DISK_CAPACITY -> {
-                boolean items = dial == Dial.ITEM_DISK_CAPACITY;
+            case ITEM_DISK_EXHAUSTION, ITEM_DISK_DEPLETION, FLUID_DISK_EXHAUSTION, FLUID_DISK_DEPLETION,
+                    ITEM_DISK_CAPACITY, FLUID_DISK_CAPACITY -> {
+                boolean items = dial == Dial.ITEM_DISK_CAPACITY || dial == Dial.ITEM_DISK_EXHAUSTION
+                        || dial == Dial.ITEM_DISK_DEPLETION;
+                boolean forecast = dial != Dial.ITEM_DISK_CAPACITY && dial != Dial.FLUID_DISK_CAPACITY;
+                boolean empty = dial == Dial.ITEM_DISK_DEPLETION || dial == Dial.FLUID_DISK_DEPLETION;
+                java.util.List<Object> media = forecast ? new java.util.ArrayList<>() : null;
                 var totals = new Dial.DiskTotals();
                 if (!(target instanceof AbstractDiskDriveBlockEntity drive) || target.getLevel() == null)
-                    yield Reading.unavailable();
+                    yield DiskForecast.reset(target);
                 var disks = drive.getDiskInventory();
                 var api = RefinedStorageApi.INSTANCE;
                 var repository = api.getStorageRepository(target.getLevel());
@@ -93,10 +98,13 @@ final class Monitor {
                     if (items ? !(stack.getItem() instanceof ItemStorageDiskItem)
                               : !(stack.getItem() instanceof FluidStorageDiskItem)) continue;
                     var info = api.getStorageContainerItemHelper().getInfo(repository, stack);
-                    if (info.isEmpty()) yield Reading.unavailable();
+                    if (info.isEmpty()) yield DiskForecast.reset(target);
+                    if (forecast) media.add(stack);
                     totals.add(info.get().stored(), info.get().capacity());
                 }
-                yield totals.reading();
+                if (forecast && !(node instanceof AbstractNetworkNode active && active.isActive())) yield DiskForecast.reset(target);
+                yield forecast ? DiskForecast.read(target, network, media, tick, items, empty, totals.reading())
+                        : totals.reading();
             }
             case DISK_OCCUPANCY, SATURATION_ALARM -> {
                 if (!(target instanceof AbstractDiskDriveBlockEntity) || !(node instanceof StorageNetworkNode drive))

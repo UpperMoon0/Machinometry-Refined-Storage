@@ -15,5 +15,9 @@
   "block.machinometry_refined_storage.item_insertion": "Item Insertion",
   "block.machinometry_refined_storage.item_extraction": "Item Extraction",
   "block.machinometry_refined_storage.fluid_insertion": "Fluid Insertion",
-  "block.machinometry_refined_storage.fluid_extraction": "Fluid Extraction"
+  "block.machinometry_refined_storage.fluid_extraction": "Fluid Extraction",
+  "block.machinometry_refined_storage.item_disk_exhaustion": "Estimated Time to Full Item Disks",
+  "block.machinometry_refined_storage.item_disk_depletion": "Estimated Time to Empty Item Disks",
+  "block.machinometry_refined_storage.fluid_disk_exhaustion": "Estimated Time to Full Fluid Disks",
+  "block.machinometry_refined_storage.fluid_disk_depletion": "Estimated Time to Empty Fluid Disks"
 }

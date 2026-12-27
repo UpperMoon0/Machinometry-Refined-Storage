@@ -30,15 +30,15 @@ final class Monitor {
 
     static Reading sample(TileEntity target, long tick, Dial dial) {
         if (target == null || target.isRemoved() || !(target.getLevel() instanceof ServerWorld))
-            return Reading.unavailable();
+            return DiskForecast.reset(target);
         // The BE getters create replacement nodes on a cache miss. Read only existing entries.
         ServerWorld level = (ServerWorld) target.getLevel();
         boolean controller = target instanceof ControllerTile;
-        if (!controller && !(target instanceof NetworkNodeTile<?>)) return Reading.unavailable();
+        if (!controller && !(target instanceof NetworkNodeTile<?>)) return DiskForecast.reset(target);
         com.refinedmods.refinedstorage.api.network.node.INetworkNode node = controller ? null : API.instance().getNetworkNodeManager(level).getNode(target.getBlockPos());
         INetwork network = controller ? API.instance().getNetworkManager(level).getNetwork(target.getBlockPos())
                 : node == null ? null : node.getNetwork();
-        if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
+        if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
         switch (dial) {
             case ITEM_INSERTION: case ITEM_EXTRACTION: case FLUID_INSERTION: case FLUID_EXTRACTION: return NetworkFlow.sample(network, level, dial);
             case NODE_ACTIVITY: return Reading.of((controller ? network.canRun() : node.isActive()) ? 1 : 0, 1);
@@ -53,15 +53,25 @@ final class Monitor {
             case CRAFTING_MONITOR: return Reading.of(network.getCraftingManager().getTasks().size());
             case CRAFTING_PROGRESS: return PROGRESS.read(network, tick);
             case ENERGY_DEMAND: return Reading.of(network.getEnergyUsage());
+            case ITEM_DISK_EXHAUSTION: case ITEM_DISK_DEPLETION: case FLUID_DISK_EXHAUSTION: case FLUID_DISK_DEPLETION:
             case ITEM_DISK_CAPACITY: case FLUID_DISK_CAPACITY: {
-                boolean items = dial == Dial.ITEM_DISK_CAPACITY;
+                boolean items = dial == Dial.ITEM_DISK_CAPACITY || dial == Dial.ITEM_DISK_EXHAUSTION
+                        || dial == Dial.ITEM_DISK_DEPLETION;
+                boolean forecast = dial != Dial.ITEM_DISK_CAPACITY && dial != Dial.FLUID_DISK_CAPACITY;
+                boolean empty = dial == Dial.ITEM_DISK_DEPLETION || dial == Dial.FLUID_DISK_DEPLETION;
+                java.util.List<Object> media = forecast ? new java.util.ArrayList<>() : null;
                 Dial.DiskTotals totals = new Dial.DiskTotals();
-                if (!(node instanceof DiskDriveNetworkNode)) return Reading.unavailable();
+                if (!(node instanceof DiskDriveNetworkNode)) return DiskForecast.reset(target);
                 DiskDriveNetworkNode drive = (DiskDriveNetworkNode) node;
                 for (com.refinedmods.refinedstorage.api.storage.disk.IStorageDisk<?> disk : items ? drive.getItemDisks() : drive.getFluidDisks()) {
-                    if (disk != null) totals.add(disk.getStored(), disk.getCapacity());
+                    if (disk != null) {
+                        if (forecast) media.add(disk);
+                        totals.add(disk.getStored(), disk.getCapacity());
+                    }
                 }
-                return totals.reading();
+                if (forecast && !(node.isActive())) return DiskForecast.reset(target);
+                return forecast ? DiskForecast.read(target, network, media, tick, items, empty, totals.reading())
+                        : totals.reading();
             }
             case DISK_OCCUPANCY: case SATURATION_ALARM: {
                 if (!(node instanceof DiskDriveNetworkNode)) return Reading.unavailable();

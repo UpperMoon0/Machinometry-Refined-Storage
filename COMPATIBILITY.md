@@ -6,7 +6,7 @@ client, server, crafting and coexistence acceptance yet.
 
 | Minecraft | Loader | Refined Storage | Status |
 | --- | --- | --- | --- |
-| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 17 instruments |
+| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 21 instruments |
 | 1.16.5 | Forge 36.2.42 | [1.9.18](https://github.com/refinedmods/refinedstorage/tree/v1.9.18), [ubJGKwUA](https://modrinth.com/mod/refined-storage/version/ubJGKwUA) | Java 8 runtime candidate, integrated server fixture passed |
 | 1.20.1 | Forge 47.3.12 | [1.12.4](https://github.com/refinedmods/refinedstorage/tree/v1.12.4), ZITLFjjf | Java 17 candidate |
 | 1.20.1 | Fabric | — | No official release in the catalogue |
