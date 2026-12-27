@@ -26,7 +26,8 @@ final class DiskForecast {
     private final BigDecimal[] used = new BigDecimal[22];
     private final long[] ticks = new long[22];
     private int start, count;
-    private long lastChange;
+    private long lastChange, observedAt;
+    private BigDecimal observed;
     private int direction;
 
     private DiskForecast(Object grid, List<Object> media, BigDecimal capacity) {
@@ -72,24 +73,30 @@ final class DiskForecast {
     }
 
     private Reading estimate(long tick, BigDecimal value, boolean empty) {
-        int previous = (start + count + used.length - 1) % used.length;
-        if (count > 0 && (tick < ticks[previous] || tick - ticks[previous] > 20)) count = 0;
-        if (count == 0 || tick - ticks[previous] >= 10) {
-            if (count > 0) {
-                int movement = value.compareTo(used[previous]);
-                if (movement != 0) {
-                    if (movement != direction) {
-                        start = previous;
-                        count = 1;
-                    }
-                    direction = movement;
-                    lastChange = tick;
-                } else if (tick - lastChange >= 20) count = 0;
-            }
-            if (count == 0) {
-                start = direction = 0;
+        // Track every observation, even when several probes share one history
+        // slot. A reversal invalidates the trend before either dial can read it.
+        if (count > 0 && (tick < observedAt || tick - observedAt > 20)) count = 0;
+        if (count > 0) {
+            int movement = value.compareTo(observed);
+            if (movement != 0) {
+                if (direction != movement) {
+                    start = 0;
+                    count = 1;
+                    ticks[0] = observedAt;
+                    used[0] = observed;
+                }
+                direction = movement;
                 lastChange = tick;
-            }
+            } else if (tick - lastChange >= 20) count = 0;
+        }
+        observed = value;
+        observedAt = tick;
+        if (count == 0) {
+            start = direction = 0;
+            lastChange = tick;
+        }
+        int previous = (start + count + used.length - 1) % used.length;
+        if (count == 0 || tick - ticks[previous] >= 10) {
             while (count > 1 && tick - ticks[(start + 1) % ticks.length] >= 200) {
                 start = (start + 1) % ticks.length;
                 count--;

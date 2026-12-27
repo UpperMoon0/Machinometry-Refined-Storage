@@ -48,6 +48,18 @@ public class DiskForecastTest {
         assertEquals(0, sample(205, 0, true).value().signum());
     }
 
+    @Test public void interleavedReversalCannotReuseThePreviousSlope() {
+        fill();
+        assertFalse(sample(205, 180, false).available());
+        assertFalse(sample(205, 180, true).available());
+        assertFalse(sample(210, 210, false).available());
+        fill();
+        assertTrue(sample(202, 240, false).available());
+        assertFalse(sample(205, 220, false).available());
+        assertEquals(0, sample(207, 0, true).value().signum());
+        assertFalse(sample(210, 210, false).available());
+    }
+
     @Test public void replacementOrSameCapacitySwapResets() {
         fill();
         disk = new Object();
