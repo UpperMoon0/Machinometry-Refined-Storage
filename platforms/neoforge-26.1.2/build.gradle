@@ -1,0 +1,25 @@
+plugins { id 'java'; id 'maven-publish'; id 'net.neoforged.moddev' version '2.0.143' }
+apply from: '../../shared/common.gradle'
+apply from: '../../shared/modern/minecraft26.gradle'
+
+neoForge {
+    version = '26.1.2.99'
+    runs { client { client() }; server { server() } }
+    mods { machinometry_refined_storage { sourceSet sourceSets.main } }
+}
+dependencies {
+    implementation "com.nstut:machinometry-neoforge-26.1.2:${machinometryVersion}"
+    implementation 'maven.modrinth:refined-storage:l1fy4PmE' // 3.5.0
+}
+
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.java.srcDir '../../shared/modern/gameTest/java'
+    sourceSets.main.resources.srcDir '../neoforge-1.21.1/src/gameTest/resources'
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_refined_storage'
+        }
+    }
+}

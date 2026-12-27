@@ -22,12 +22,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import java.util.List;
 
 final class NetworkFixture {
+    private static Block gauge(Dial dial) {
+        // Minecraft 26 replaced ResourceLocation with Identifier.
+        String id = Dial.MOD + ":" + dial.path();
+        return BuiltInRegistries.BLOCK.stream()
+                .filter(block -> BuiltInRegistries.BLOCK.getKey(block).toString().equals(id))
+                .findFirst().orElseThrow();
+    }
+
     static void committedTransfers(GameTestHelper helper) {
         var blocks = Blocks.INSTANCE;
         var items = new BlockPos(1, 1, 2);
@@ -35,15 +43,15 @@ final class NetworkFixture {
         helper.setBlock(items.below(), blocks.getCreativeController().getDefault());
         helper.setBlock(items, blocks.getItemStorageBlock(ItemStorageVariant.ONE_K));
         helper.setBlock(fluid, blocks.getFluidStorageBlock(FluidStorageVariant.SIXTY_FOUR_B));
-        var storageBlock = (StorageBlockBlockEntity) helper.getBlockEntity(items);
+        var storageBlock = (StorageBlockBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(items));
         var ends = List.of(items.north(), items.above(), fluid.north(), fluid.above());
         var dials = List.of(Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION);
         for (int i = 0; i < ends.size(); i++) {
-            var gauge = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(Dial.MOD, dials.get(i).path()));
+            var gauge = gauge(dials.get(i));
             helper.setBlock(ends.get(i), gauge.defaultBlockState().setValue(com.nstut.machinometry.api.ProbeBlock.FACING,
                     (i & 1) == 0 ? Direction.NORTH : Direction.UP));
         }
-        var probes = ends.stream().map(pos -> (ProbeBlockEntity) helper.getBlockEntity(pos)).toList();
+        var probes = ends.stream().map(pos -> (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos))).toList();
         var log = new ItemResource(Items.OAK_LOG);
         var water = new FluidResource(Fluids.WATER);
         helper.startSequence().thenWaitUntil(() -> {
@@ -80,13 +88,13 @@ final class NetworkFixture {
         helper.setBlock(machine.west().below(), blocks.getCreativeController().getDefault());
         helper.setBlock(machine.west(), blocks.getItemStorageBlock(ItemStorageVariant.ONE_K));
         helper.setBlock(machine, blocks.getAutocrafter().getDefault().rotated(Direction.DOWN));
-        helper.setBlock(gauge, BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(Dial.MOD, "crafting_monitor")));
-        var crafter = (AutocrafterBlockEntity) helper.getBlockEntity(machine);
-        var probe = (ProbeBlockEntity) helper.getBlockEntity(gauge);
+        helper.setBlock(gauge, gauge(Dial.CRAFTING_MONITOR));
+        var crafter = (AutocrafterBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(machine));
+        var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(gauge));
         var pattern = PatternGridBlockEntity.createPatternStack(PatternType.CRAFTING);
         var matrix = CraftingInput.ofPositioned(1, 1, List.of(Items.OAK_LOG.getDefaultInstance()));
         pattern.set(DataComponents.INSTANCE.getCraftingPatternState(), new CraftingPatternState(false, matrix));
-        // Test fixture only. RS keeps this menu inventory package-private.
+        // Test fixture only. RS 2.0.13 keeps this menu inventory package-private.
         try {
             var method = AutocrafterBlockEntity.class.getDeclaredMethod("getPatternContainer");
             method.setAccessible(true);

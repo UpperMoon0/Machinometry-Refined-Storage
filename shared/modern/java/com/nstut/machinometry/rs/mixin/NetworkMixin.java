@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** RS 2.0.13 reports the accepted quantity, including network listener interception. */
+/** RS 2.0.13 and 3.5.0 report the accepted quantity, including network listener interception. */
 @Mixin(value = RootStorageImpl.class, remap = false)
 abstract class NetworkMixin implements FlowSource {
     @Unique private NetworkFlow machinometry$ledger;

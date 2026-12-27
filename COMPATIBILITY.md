@@ -12,11 +12,12 @@ client, server, crafting and coexistence acceptance yet.
 | 1.20.1 | Fabric | — | No official release in the catalogue |
 | 1.21.1 | NeoForge 21.1.240 | [2.0.13](https://github.com/refinedmods/refinedstorage2/tree/v2.0.13), sHHQkypn | Java 21 candidate |
 | 1.21.1 | Fabric | 2.0.13, zuAgTOpc | Java 21 candidate |
-| 26.1.2 | NeoForge and Fabric | [3.5.0](https://github.com/refinedmods/refinedstorage2/tree/v3.5.0), l1fy4PmE and bDMUp3yv | Foundation lacks the corresponding probe platforms |
+| 26.1.2 | NeoForge 26.1.2.99 | [3.5.0](https://github.com/refinedmods/refinedstorage2/tree/v3.5.0), [l1fy4PmE](https://modrinth.com/mod/refined-storage/version/l1fy4PmE) | Java 25 candidate |
+| 26.1.2 | Fabric Loader 0.19.3, API 0.155.2+26.1.2 | 3.5.0, [bDMUp3yv](https://modrinth.com/mod/refined-storage/version/bDMUp3yv) | Java 25 candidate, both server fixtures passed |
 | 26.2 | NeoForge and Fabric | — | No matching official release found |
 
 Candidates use Machinometry 0.1.0. Forge reads existing network and node
-managers. NeoForge reads the graph, energy, storage and crafting components
+managers. Both newer loaders read the graph, energy, storage and crafting components
 of a single network container. Network samples use weak identity keys.
 
 ## Transfer observation
@@ -28,14 +29,15 @@ accounts for each storage's accepted amount once. Extraction uses the
 final returned stack. Only PERFORM calls count.
 
 The modern hook reads the final return value of EXECUTE requests on
-[RootStorageImpl](https://github.com/refinedmods/refinedstorage2/blob/v2.0.13/refinedstorage-storage/src/main/java/com/refinedmods/refinedstorage/api/storage/root/RootStorageImpl.java).
+RootStorageImpl in [2.0.13](https://github.com/refinedmods/refinedstorage2/blob/v2.0.13/refinedstorage-storage/src/main/java/com/refinedmods/refinedstorage/api/storage/root/RootStorageImpl.java)
+and [3.5.0](https://github.com/refinedmods/refinedstorage2/blob/v3.5.0/refinedstorage-storage-api/src/main/java/com/refinedmods/refinedstorage/api/storage/root/RootStorageImpl.java).
 This includes intercepted inputs, as specified by the network API. The
 network owns one rolling buffer per requested direction and resource class.
 An expired subscription requires another complete observation interval.
 
 ## Live checks
 
-The two required server GameTests passed on each candidate. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for two passed tests.
+The two required server GameTests passed on the 1.20.1 and 1.21.1 candidates. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for two passed tests.
 
 ```sh
 ./gradlew -p platforms/forge-1.20.1 -PgameTests runGameTestServer
@@ -46,3 +48,15 @@ The two required server GameTests passed on each candidate. Run the matching com
 On Forge, two disks accepted 2,000 of 2,100 items. Modern disks accepted 1,024 of 1,100. The fixtures also checked extraction, 4,100 fluid units in each direction (droplets on Fabric and mB on Forge and NeoForge), simulation, rejection and expiry. The modern crafting fixture observes an active job through completion.
 
 Fabric loads this add-on last in the fixture to exercise registration after Fabric API copies the supported block set. Use a foundation build containing [the late-registration fix](https://github.com/UpperMoon0/Machinometry/commit/b7476b714d48cca5449d18389cf9a0b3deca3dee). Older candidate binaries with the same development version can reject the block entity.
+
+## Building Minecraft 26.1.2
+
+Use Java 25 with the Gradle 9.4.0 wrapper inside the selected platform directory.
+Both loaders consume a pinned Machinometry binary. The 26.1.2 build derives its
+item definitions and string recipe ingredients from the shared models and
+recipes.
+
+```sh
+(cd platforms/fabric-26.1.2 && ./gradlew build && ./gradlew -PgameTests runGameTestServer)
+(cd platforms/neoforge-26.1.2 && ./gradlew build && ./gradlew -PgameTests runGameTestServer)
+```
