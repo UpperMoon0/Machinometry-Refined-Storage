@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.0.1 (unreleased)
+
+- Added controller, node, drive, storage and crafting dials.
+- Added six-way mounting, configurable alarms and analog output through Machinometry.
+- Added survival recipes with Refined Storage processors.

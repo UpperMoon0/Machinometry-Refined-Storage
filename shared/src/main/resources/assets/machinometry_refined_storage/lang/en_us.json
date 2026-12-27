@@ -1,0 +1,13 @@
+{
+  "block.machinometry_refined_storage.node_activity": "Node Activity",
+  "block.machinometry_refined_storage.device_counter": "Device Counter",
+  "block.machinometry_refined_storage.energy_reserve": "Energy Reserve",
+  "block.machinometry_refined_storage.item_stock": "Item Stock",
+  "block.machinometry_refined_storage.fluid_stock": "Fluid Stock",
+  "block.machinometry_refined_storage.crafting_monitor": "Crafting Monitor",
+  "block.machinometry_refined_storage.pattern_index": "Pattern Index",
+  "block.machinometry_refined_storage.disk_occupancy": "Disk Occupancy",
+  "block.machinometry_refined_storage.saturation_alarm": "Saturation Alarm",
+  "block.machinometry_refined_storage.crafting_progress": "Crafting Progress",
+  "block.machinometry_refined_storage.energy_demand": "Energy Demand"
+}

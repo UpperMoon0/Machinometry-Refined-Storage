@@ -1,0 +1,19 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+apply from: '../../shared/common.gradle'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.240'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods { machinometry_refined_storage { sourceSet sourceSets.main } }
+}
+dependencies {
+    implementation "com.nstut:machinometry-neoforge-1.21.1:${machinometryVersion}"
+    implementation 'maven.modrinth:refined-storage:sHHQkypn' // 2.0.13
+}

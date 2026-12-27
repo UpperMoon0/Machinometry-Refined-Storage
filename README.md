@@ -1,0 +1,59 @@
+# Machinometry: Refined Storage
+
+Check how many crafting jobs are running, see when a drive fills up, and watch
+your network’s energy reserve from the factory floor. Eleven physical instruments
+read existing Refined Storage machines without adding a cable or controller.
+
+[Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
+
+## Installation
+
+This is a development preview. There is no accepted release yet. Use the
+same Minecraft version and loader for Refined Storage, Machinometry and this
+add-on on the server and each client. The [compatibility table](COMPATIBILITY.md)
+lists the candidate versions. The [AE2 add-on](https://github.com/UpperMoon0/Machinometry-AE2)
+is independent.
+
+## Reading a machine
+
+Place an instrument on a controller or a network device with a single network
+connection. Its display faces you. For example, place an Energy Reserve dial
+on a controller and a Saturation Alarm directly on a disk drive. In a mixed
+drive the alarm counts disks, so a large fluid disk and a small item disk
+each contribute one slot.
+
+Right-click for the current reading, the mean of up to 60 consecutive samples
+and the alarm setting. Sneak and use an empty hand to cycle from 100% through
+disabled and then 10% increments. The threshold survives a restart. The
+comparator gives 0–15 across the displayed scale. The warning lamp and
+redstone output turn on at the threshold. Nominal scales limit needle travel
+only. The inspection view retains the full number.
+
+| Dial | What it measures | Full scale |
+| --- | --- | --- |
+| Node Activity | Local active state, or the legacy controller’s run permission | On |
+| Device Counter | Graph entries, including infrastructure | 64 |
+| Energy Reserve | Reported stored FE | Reported capacity |
+| Energy Demand | Legacy network demand or summed active node costs on modern networks | 256 FE/t |
+| Item Stock | Items visible in the network storage view | 65,536 items |
+| Fluid Stock | Fluid visible in the network storage view | 256,000 mB |
+| Disk Occupancy | Installed disks in the adjacent drive | Drive slots |
+| Saturation Alarm | Disks reported full by the adjacent drive | Installed disks |
+| Crafting Monitor | Tasks reported by the crafting service | 8 |
+| Crafting Progress | Arithmetic mean of the task percentages, each job weighted equally | 100% |
+| Pattern Index | Entries in the network pattern collection | 128 |
+
+Demand is a reported cost. Stock is a snapshot, including visible external
+storage. Neither measures committed transfers. Counts and capacity reflect
+the limits of upstream storage APIs. Disk occupancy measures slots, so a disk
+with unlimited space still occupies one slot. Network-wide readings may lag
+by a sampling interval. Avoid wiring an alarm back into the machine it observes.
+
+## Troubleshooting
+
+A hidden needle means the source is unavailable. Check the block directly
+behind the face. Use a single-network target instead of a relay with several
+containers. Progress requires a task. Saturation requires an active drive with
+at least one disk. Energy Reserve needs a positive finite reported capacity.
+Changing dimensions or unloading the machine can interrupt readings and reset
+the mean. A needle at zero indicates a valid reading.
