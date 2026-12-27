@@ -3,9 +3,12 @@
   "pattern": [
     "IGI",
     "PSP",
-    " I "
+    "IRI"
   ],
   "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
     "I": {
       "item": "minecraft:iron_ingot"
     },
