@@ -1,0 +1,13 @@
+tile.machinometry_refined_storage.node_activity.name=Node Activity
+tile.machinometry_refined_storage.device_counter.name=Device Counter
+tile.machinometry_refined_storage.energy_reserve.name=Energy Reserve
+tile.machinometry_refined_storage.item_stock.name=Item Stock
+tile.machinometry_refined_storage.fluid_stock.name=Fluid Stock
+tile.machinometry_refined_storage.crafting_monitor.name=Crafting Monitor
+tile.machinometry_refined_storage.disk_occupancy.name=Disk Occupancy
+tile.machinometry_refined_storage.saturation_alarm.name=Saturation Alarm
+tile.machinometry_refined_storage.crafting_progress.name=Crafting Progress
+tile.machinometry_refined_storage.energy_demand.name=Energy Demand
+tile.machinometry_refined_storage.pattern_index.name=Pattern Index
+tile.machinometry_refined_storage.item_disk_capacity.name=Item Disk Capacity
+tile.machinometry_refined_storage.fluid_disk_capacity.name=Fluid Disk Capacity

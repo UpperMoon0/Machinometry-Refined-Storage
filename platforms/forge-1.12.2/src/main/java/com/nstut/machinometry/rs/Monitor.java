@@ -1,0 +1,84 @@
+package com.nstut.machinometry.rs;
+
+import com.nstut.machinometry.api.NetworkSamples;
+import com.raoulvdberge.refinedstorage.api.network.security.ISecurityCardContainer;
+import com.nstut.machinometry.api.Reading;
+import com.raoulvdberge.refinedstorage.api.network.INetwork;
+import com.raoulvdberge.refinedstorage.apiimpl.API;
+import com.raoulvdberge.refinedstorage.tile.TileController;
+import com.raoulvdberge.refinedstorage.tile.TileNode;
+import net.minecraft.world.WorldServer;
+import net.minecraft.tileentity.TileEntity;
+import com.raoulvdberge.refinedstorage.apiimpl.network.node.diskdrive.NetworkNodeDiskDrive;
+
+final class Monitor {
+    // A public dial has no player identity. Fail closed, even for an inactive security device.
+    private static final NetworkSamples<INetwork, Boolean> PUBLIC = new NetworkSamples<>(1,
+            network -> network.getNodeGraph().all().stream().noneMatch(entry -> entry instanceof ISecurityCardContainer));
+
+    private static final NetworkSamples<INetwork, Long> ITEMS = new NetworkSamples<>(20, network ->
+            network.getItemStorageCache().getList().getStacks().stream().mapToLong(e -> e.getCount()).sum());
+    private static final NetworkSamples<INetwork, Long> FLUID = new NetworkSamples<>(20, network ->
+            network.getFluidStorageCache().getList().getStacks().stream().mapToLong(e -> e.amount).sum());
+
+    private static final NetworkSamples<INetwork, Reading> PROGRESS = new NetworkSamples<>(10, network -> {
+        java.util.OptionalDouble mean = network.getCraftingManager().getTasks().stream()
+                .mapToInt(task -> task.getCompletionPercentage()).average();
+        return mean.isPresent() ? Reading.of(mean.getAsDouble(), 100) : Reading.unavailable();
+    });
+
+    static Reading sample(TileEntity target, long tick, Dial dial) {
+        if (target == null || target.isInvalid() || !(target.getWorld() instanceof WorldServer))
+            return Reading.unavailable();
+        // The BE getters create replacement nodes on a cache miss. Read only existing entries.
+        WorldServer level = (WorldServer) target.getWorld();
+        boolean controller = target instanceof TileController;
+        if (!controller && !(target instanceof TileNode<?>)) return Reading.unavailable();
+        com.raoulvdberge.refinedstorage.api.network.node.INetworkNode node = controller ? null : API.instance().getNetworkNodeManager(level).getNode(target.getPos());
+        INetwork network = controller ? (TileController) target
+                : node == null ? null : node.getNetwork();
+        if (network == null || !PUBLIC.read(network, tick)) return Reading.unavailable();
+        switch (dial) {
+            case NODE_ACTIVITY: return Reading.of((controller ? network.canRun() : node.canUpdate()) ? 1 : 0, 1);
+            case DEVICE_COUNTER: return Reading.of(network.getNodeGraph().all().size());
+            case ENERGY_RESERVE: {
+                com.raoulvdberge.refinedstorage.api.energy.IEnergy energy = network.getEnergy();
+                return energy.getCapacity() > 0
+                        ? Reading.of(energy.getStored(), energy.getCapacity()) : Reading.unavailable();
+            }
+            case ITEM_STOCK: return Reading.of(ITEMS.read(network, tick));
+            case FLUID_STOCK: return Reading.of(FLUID.read(network, tick));
+            case CRAFTING_MONITOR: return Reading.of(network.getCraftingManager().getTasks().size());
+            case CRAFTING_PROGRESS: return PROGRESS.read(network, tick);
+            case ENERGY_DEMAND: return Reading.of(network.getEnergyUsage());
+            case ITEM_DISK_CAPACITY: case FLUID_DISK_CAPACITY: {
+                boolean items = dial == Dial.ITEM_DISK_CAPACITY;
+                Dial.DiskTotals totals = new Dial.DiskTotals();
+                if (!(node instanceof NetworkNodeDiskDrive)) return Reading.unavailable();
+                NetworkNodeDiskDrive drive = (NetworkNodeDiskDrive) node;
+                for (com.raoulvdberge.refinedstorage.api.storage.disk.IStorageDisk<?> disk : items ? drive.getItemDisks() : drive.getFluidDisks()) {
+                    if (disk != null) totals.add(disk.getStored(), disk.getCapacity());
+                }
+                return totals.reading();
+            }
+            case DISK_OCCUPANCY: case SATURATION_ALARM: {
+                if (!(node instanceof NetworkNodeDiskDrive)) return Reading.unavailable();
+                NetworkNodeDiskDrive drive = (NetworkNodeDiskDrive) node;
+                int used = 0, full = 0;
+                com.raoulvdberge.refinedstorage.api.storage.disk.IStorageDisk<?>[] items = drive.getItemDisks();
+                com.raoulvdberge.refinedstorage.api.storage.disk.IStorageDisk<?>[] fluids = drive.getFluidDisks();
+                if (dial == Dial.SATURATION_ALARM && !drive.canUpdate()) return Reading.unavailable();
+                for (int slot = 0; slot < items.length; slot++) {
+                    com.raoulvdberge.refinedstorage.api.storage.disk.IStorageDisk<?> disk =
+                            items[slot] != null ? items[slot] : fluids[slot];
+                    if (disk == null) continue;
+                    used++;
+                    if (disk.getCapacity() > 0 && disk.getStored() >= disk.getCapacity()) full++;
+                }
+                return Dial.diskReading(dial, used, full, items.length);
+            }
+            case PATTERN_INDEX: return Reading.of(network.getCraftingManager().getPatterns().size());
+            default: return Reading.unavailable();
+        }
+    }
+}

@@ -1,0 +1,100 @@
+buildscript {
+    repositories { maven { url='https://maven.minecraftforge.net/' }; mavenCentral() }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197' }
+}
+apply plugin:'net.minecraftforge.gradle'
+apply plugin:'java-library'
+apply plugin:'maven-publish'
+group = 'com.nstut'
+version = '0.0.1'
+archivesBaseName = 'machinometry-refined-storage-forge-1.12.2'
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava.options.incremental = false
+repositories { mavenCentral() }
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+    runs {
+        client { workingDirectory project.file('run') }
+        server { workingDirectory project.file('run'); args 'nogui' }
+    }
+}
+dependencies { minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864' }
+
+repositories {
+    if (project.hasProperty('machinometryRepository')) {
+        maven { url = project.property('machinometryRepository') }
+    } else {
+        mavenLocal()
+        maven { url = 'https://nstut.cloud/maven' }
+    }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    implementation fg.deobf("com.nstut:machinometry-forge-1.12.2:${findProperty('machinometryVersion') ?: '0.1.0'}")
+    implementation fg.deobf('maven.modrinth:refined-storage:wEzhu0F6')
+    testImplementation 'junit:junit:4.13.2'
+}
+jar { from '../../LICENSE' }
+def dials = fileTree('src/main/resources/assets/machinometry_refined_storage/recipes').files.collect { it.name - '.json' }
+def instrumentAssets = fileTree('../../shared/src/main/resources')
+instrumentAssets.include 'assets/machinometry_refined_storage/textures/**'
+dials.each { meter ->
+    instrumentAssets.include "assets/machinometry_refined_storage/models/item/${meter}.json"
+    instrumentAssets.include "assets/machinometry_refined_storage/models/block/${meter}.json"
+}
+processResources { from instrumentAssets }
+jar.finalizedBy 'reobfJar'
+publishing {
+    publications {
+        mod(MavenPublication) {
+            artifactId = archivesBaseName
+            artifact tasks.jar
+        }
+    }
+}
+tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
+tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
+
+
+if (project.hasProperty('smoke')) {
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    minecraft.runs {
+        client {
+            workingDirectory project.file('build/smoke')
+            property 'machinometry_refined_storage.smoke', 'true'
+        }
+    }
+}
+// MCP's 1.12.2 merge tool contributes a Side enum with BUKKIT. The pinned Forge
+// runtime creates network maps only for CLIENT and SERVER. Use Forge's own enum
+// on development runs only. Neither the shared Gradle cache nor the mod JAR changes.
+def runtimeSide = file("build/forge-runtime-side")
+def prepareSide = tasks.register("prepareForgeRuntimeSide", Copy) {
+    dependsOn compileJava
+    def forge = file("${gradle.gradleUserHomeDir}/caches/forge_gradle/maven_downloader/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-universal.jar")
+    from { zipTree(forge) }
+    include "net/minecraftforge/fml/relauncher/Side.class"
+    into runtimeSide
+    doFirst {
+        def sha = java.security.MessageDigest.getInstance("SHA-256").digest(forge.bytes).encodeHex().toString()
+        if (sha != "ff578d670d2c720a72f8fff31ea3d6868595c7e980ecdecba3254f307ef2c2a9")
+            throw new GradleException("Unexpected Forge 2864 universal JAR")
+    }
+}
+// 1.12 FML searches the mod class directory for mcmod.info, models and recipes.
+def devMod = file("build/dev-mod")
+def assembleDev = tasks.register("assembleDevMod", Sync) {
+    dependsOn classes
+    from sourceSets.main.output
+    into devMod
+}
+tasks.withType(JavaExec).matching { it.name in ["runClient", "runServer"] }.configureEach {
+    dependsOn prepareSide, assembleDev
+    doFirst {
+        classpath = files(runtimeSide, devMod) + classpath.filter {
+            !sourceSets.main.output.files.contains(it) && !it.name.matches("asm(-[a-z]+)?-6[.].*")
+        }
+    }
+}
+
+jar { exclude '**/*Smoke*' }
