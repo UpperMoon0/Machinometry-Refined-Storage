@@ -14,11 +14,3 @@ dependencies {
     modImplementation 'maven.modrinth:refined-storage:zuAgTOpc'
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
-// Prefer platform-native E and droplet artwork for these four dials.
-processResources {
-    eachFile { entry ->
-        if (entry.path.startsWith('assets/machinometry_refined_storage/textures/block/') &&
-            entry.file.toPath().startsWith(file('../../shared/src/main').toPath()) &&
-            file('src/main/resources/' + entry.path).exists()) entry.exclude()
-    }
-}

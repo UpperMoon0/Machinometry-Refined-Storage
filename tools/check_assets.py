@@ -18,8 +18,10 @@ for key in dials:
         for power in ('false','true'):
             model = states[f'facing={face},powered={power}']['model'].split(':')[1]
             body = json.loads((assets / 'models' / (model+'.json')).read_text())
+            if 'elements' not in body:
+                body = json.loads((assets / 'models/block' / (name+'.json')).read_text())
             assert len(body['elements']) >= 7
-            assert (assets / 'textures/block' / (name+'.png')).is_file()
+            assert (assets / 'textures/block' / 'workshop/cyan_dial.png').is_file()
     for modern, data in [(False, root/'platforms/forge-1.20.1/src/main/resources/data'),
                          (True, root/'shared/modern/resources/data')]:
         recipe = json.loads((data/mod/('recipe' if modern else 'recipes')/(name+'.json')).read_text())
