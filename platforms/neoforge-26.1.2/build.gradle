@@ -8,6 +8,8 @@ neoForge {
     mods { machinometry_refined_storage { sourceSet sourceSets.main } }
 }
 dependencies {
+    // The standalone relay fixture initializes Refined Storage's task logger.
+    testRuntimeOnly 'org.slf4j:slf4j-api:2.0.17'
     implementation "com.nstut:machinometry-neoforge-26.1.2:${machinometryVersion}"
     implementation 'maven.modrinth:refined-storage:l1fy4PmE' // 3.5.0
 }

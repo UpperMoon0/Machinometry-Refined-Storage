@@ -7,6 +7,7 @@ dependencies {
     testImplementation "com.google.code.gson:gson:2.13.2"
 }
 sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.test.java.srcDir '../../shared/modern/test/java'
 sourceSets.test.java.srcDir '../../shared/modern/test26/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'
 sourceSets.main.resources.exclude 'data/*/recipe/**'

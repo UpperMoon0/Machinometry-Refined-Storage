@@ -14,10 +14,13 @@ neoForge {
     mods { machinometry_refined_storage { sourceSet sourceSets.main } }
 }
 dependencies {
+    // The standalone relay fixture initializes Refined Storage's task logger.
+    testRuntimeOnly 'org.slf4j:slf4j-api:2.0.17'
     implementation "com.nstut:machinometry-neoforge-1.21.1:${machinometryVersion}"
     implementation 'maven.modrinth:refined-storage:sHHQkypn' // 2.0.13
 }
 sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.test.java.srcDir '../../shared/modern/test/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'
 if (providers.gradleProperty('gameTests').isPresent()) {
     sourceSets.main.java.srcDir 'src/gameTest/java'

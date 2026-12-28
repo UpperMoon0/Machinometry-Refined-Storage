@@ -7,7 +7,9 @@ import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayOutputNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.common.api.support.network.AbstractNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
@@ -33,7 +35,13 @@ final class Monitor {
     // A public dial has no player identity. Fail closed, even for an inactive security device.
     private static final NetworkSamples<Network, Boolean> PUBLIC = new NetworkSamples<>(1,
             network -> network.getComponent(GraphNetworkComponent.class).getContainers().stream()
-                    .noneMatch(container -> container.getNode() instanceof SecurityDecisionProvider));
+                    .noneMatch(container -> blocksPublicRead(container.getNode())));
+
+    static boolean blocksPublicRead(NetworkNode node) {
+        // Every relay output implements the provider interface, even without security passthrough.
+        if (node instanceof RelayOutputNetworkNode relay) return relay.isProviderActive();
+        return node instanceof SecurityDecisionProvider;
+    }
 
     // RS materializes a copy of the bridge cache for getAll. Share it across every face this tick.
     private static final NetworkSamples<ExposedExternalStorage, Reading> EXTERNAL = new NetworkSamples<>(1, storage -> {

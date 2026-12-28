@@ -2,6 +2,7 @@ plugins { id 'fabric-loom' version '1.10.5'; id 'java'; id 'maven-publish' }
 apply from: '../../shared/common.gradle'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.test.java.srcDir '../../shared/modern/test/java'
 sourceSets.main.resources.srcDir '../../shared/modern/resources'
 repositories { maven { url = 'https://maven.fabricmc.net/' } }
 def refinedStorage = 'maven.modrinth:refined-storage:zuAgTOpc'
