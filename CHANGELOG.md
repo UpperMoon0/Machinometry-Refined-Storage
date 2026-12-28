@@ -2,6 +2,7 @@
 
 ## 0.0.1 (unreleased)
 
+- Replaced cropped mechanism symbols with full-size markings on the mounting plates. Added optional Ponder placement lessons and GuideME recipe pages on compatible versions.
 - Reworked disk, network and crafting displays with distinct faceplates, sliding racks and directional port markings.
 - Added ceramic terminals with blue scales and a network monitoring tutorial.
 - Added controller, node, drive, storage and crafting dials.

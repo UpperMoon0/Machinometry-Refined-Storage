@@ -1,0 +1,110 @@
+{
+  "node_activity": [
+    "Attach to the network device you want to check.",
+    "Shows local activity, or whether a legacy controller is allowed to run."
+  ],
+  "device_counter": [
+    "Attach to the Controller or a device on one network.",
+    "Counts network graph entries, including infrastructure."
+  ],
+  "energy_reserve": [
+    "Attach to the Controller or a device on one network.",
+    "Shows energy stored against the reported finite capacity."
+  ],
+  "item_stock": [
+    "Attach to the Controller or a device on one network.",
+    "Totals visible items across the network, including external storage."
+  ],
+  "fluid_stock": [
+    "Attach to the Controller or a device on one network.",
+    "Totals visible fluid across the network, including external storage."
+  ],
+  "crafting_monitor": [
+    "Attach to the Controller on the crafting network.",
+    "Counts tasks listed by the network\u2019s crafting service."
+  ],
+  "pattern_index": [
+    "Attach to the Controller on the crafting network.",
+    "Counts entries in the network\u2019s pattern collection."
+  ],
+  "disk_occupancy": [
+    "Mount on a free side of the Disk Drive.",
+    "Shows how many drive slots hold disks. An unlimited disk occupies one slot."
+  ],
+  "saturation_alarm": [
+    "Mount on a free side of the Disk Drive.",
+    "Shows full disks as a fraction of installed disks. A small disk weighs as much as a large one."
+  ],
+  "crafting_progress": [
+    "Attach to the Controller on the crafting network.",
+    "Averages the progress of listed jobs with equal weight per job. Idle networks show no reading."
+  ],
+  "energy_demand": [
+    "Attach to the Controller or a device on one network.",
+    "Shows reported demand on legacy networks or the combined costs of active nodes on modern networks."
+  ],
+  "item_disk_capacity": [
+    "Mount on a free side of the Disk Drive.",
+    "Shows stored items against the total capacity of this drive\u2019s finite item disks."
+  ],
+  "fluid_disk_capacity": [
+    "Mount on a free side of the Disk Drive.",
+    "Shows stored fluid against the total capacity of this drive\u2019s finite fluid disks."
+  ],
+  "item_insertion": [
+    "Attach to the Controller or a device on one network.",
+    "Counts items accepted into the network over the last 20 complete ticks."
+  ],
+  "item_extraction": [
+    "Attach to the Controller or a device on one network.",
+    "Counts items returned by the network over the last 20 complete ticks."
+  ],
+  "fluid_insertion": [
+    "Attach to the Controller or a device on one network.",
+    "Measures fluid accepted into the network over the last 20 complete ticks."
+  ],
+  "fluid_extraction": [
+    "Attach to the Controller or a device on one network.",
+    "Measures fluid returned by the network over the last 20 complete ticks."
+  ],
+  "crafting_backlog": [
+    "Attach to the Controller on the crafting network.",
+    "Totals the original quantities of listed item requests. Partly completed requests still count in full."
+  ],
+  "crafting_errors": [
+    "Attach to the Controller on the crafting network.",
+    "Counts jobs reporting missing, locked or rejecting machines. Each affected job counts once."
+  ],
+  "selected_item_stock": [
+    "Set a Storage Monitor to an item and attach the dial to it.",
+    "Shows the network count for the selected item using the monitor\u2019s comparison settings."
+  ],
+  "wireless_range": [
+    "Attach to an active Wireless Transmitter.",
+    "Shows the upgraded transmitter range in blocks. Check player permissions separately."
+  ],
+  "crafter_slots": [
+    "Attach to the Crafter or Autocrafter holding your patterns.",
+    "Shows occupied pattern slots against the machine\u2019s total slots."
+  ],
+  "external_item_storage": [
+    "Mount on the External Storage connection to an inventory.",
+    "Counts items visible through this connection. Network stock may already include these items."
+  ],
+  "item_disk_exhaustion": [
+    "Mount on a free side of the Disk Drive.",
+    "Estimates seconds until the item disks fill from ten seconds of net item growth."
+  ],
+  "item_disk_depletion": [
+    "Mount on a free side of the Disk Drive.",
+    "Estimates seconds until the item disks empty from ten seconds of net item loss."
+  ],
+  "fluid_disk_exhaustion": [
+    "Mount on a free side of the Disk Drive.",
+    "Estimates seconds until the fluid disks fill from ten seconds of net fluid growth."
+  ],
+  "fluid_disk_depletion": [
+    "Mount on a free side of the Disk Drive.",
+    "Estimates seconds until the fluid disks empty from ten seconds of net fluid loss."
+  ]
+}

@@ -49,6 +49,11 @@ for i, name in enumerate(names):
             recipe['pattern'][2] = ' T '
             keys['T'] = {'item': 'minecraft:' + timer}
         write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('recipe' if modern else 'recipes')/(name+'.json'), recipe)
+for name, (mount, reading) in json.loads((root/'tools/lessons.json').read_text()).items():
+    key = f'machinometry.ponder.{mod}_{name}'
+    labels[key+'.header'] = labels[f'block.{mod}.{name}']
+    labels[key+'.text_1'] = mount
+    labels[key+'.text_2'] = reading
 write(assets/'lang/en_us.json',labels)
 
 legacy = root/'platforms/forge-1.12.2/src/main/resources/assets'/mod

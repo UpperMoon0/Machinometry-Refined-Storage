@@ -18,6 +18,10 @@ add-on on the server and each client. The [compatibility table](COMPATIBILITY.md
 lists the candidate versions. The [AE2 add-on](https://github.com/UpperMoon0/Machinometry-AE2)
 is independent.
 
+Hover over the instrument and hold **W** for a Ponder placement lesson or **G** for a GuideME page with its recipe. Both viewers are optional. A coloured block in the lesson marks the connection point. Use the machine named in the lesson in your world. Check the [guide availability table](https://github.com/UpperMoon0/Machinometry#in-game-help) for your loader.
+
+![Ponder shows where to place the Device Counter](docs/workshop-lesson.png)
+
 ## Reading a machine
 
 Place an instrument on a controller or a network device with a single network
