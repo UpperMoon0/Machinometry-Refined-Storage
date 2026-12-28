@@ -1,3 +1,5 @@
+<img src="shared/src/main/resources/assets/machinometry_refined_storage/logo.png" alt="Machinometry Refined Storage gauge" width="96" align="right">
+
 # Machinometry: Refined Storage
 
 Check how many crafting jobs are running, see when a drive fills up, and watch

@@ -5,6 +5,7 @@ license="MIT"
 modId="machinometry_refined_storage"
 version="${file.jarVersion}"
 displayName="Machinometry: Refined Storage"
+logoFile="assets/machinometry_refined_storage/logo.png"
 description="Read network inventory, energy and crafting activity from dedicated factory dials."
 
 [[dependencies.machinometry_refined_storage]]

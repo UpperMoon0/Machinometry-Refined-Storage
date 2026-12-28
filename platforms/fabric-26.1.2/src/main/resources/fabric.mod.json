@@ -3,6 +3,7 @@
   "id": "machinometry_refined_storage",
   "version": "${version}",
   "name": "Machinometry: Refined Storage",
+  "icon": "assets/machinometry_refined_storage/logo.png",
   "license": "MIT",
   "environment": "*",
   "mixins": ["machinometry_refined_storage.mixins.json"],
