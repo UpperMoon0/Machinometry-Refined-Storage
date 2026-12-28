@@ -30,12 +30,11 @@ on a controller and a Saturation Alarm directly on a disk drive. In a mixed
 drive the alarm counts disks, so a large fluid disk and a small item disk
 each contribute one slot.
 
-Right-click for the current reading, the mean of up to 60 consecutive samples
-and the alarm setting. Sneak and use an empty hand to cycle from 100% through
-disabled and then 10% increments. The threshold survives a restart. The
+Right-click with an empty hand to open settings. Set the alarm threshold
+and choose which faces send power. The threshold survives a restart. The
 comparator gives 0–15 across the displayed scale. The warning lamp and
 redstone output turn on at the threshold. Nominal scales limit needle travel
-only. The inspection view retains the full number.
+only. The numeric reading retains the full value.
 
 | Dial | What it measures | Full scale |
 | --- | --- | --- |

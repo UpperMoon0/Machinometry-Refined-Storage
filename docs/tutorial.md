@@ -9,11 +9,11 @@ Use a small powered network with a Controller, Grid and Disk Drive. Install one 
 ## 1. Tell a full drive from a full disk
 
 1. Place **Disk Occupancy** on a free side of the drive. Place **Item Disk Capacity** on another side. Both displays should face out.
-2. Right-click each display with an empty hand. Occupancy should show one installed disk. Capacity should show how many items it holds and its total space.
+2. Check both displays. Occupancy should show one installed disk. Capacity should show how full that disk is.
 3. Insert 64 cobblestone through the Grid. If the disk was empty and the network has no other storage, the item count rises to 64. Occupancy stays at one disk.
 4. Add **Saturation Alarm** to the drive. Fill the disk. The alarm now sees one full disk out of one. Install a second empty disk and the fraction becomes one out of two, even if the new disk is much larger.
 
-For a warning at 80% of **item space**, use Item Disk Capacity. Sneak and right-click with an empty hand until the threshold reads 80%. The sequence goes from 100% to disabled, then up in ten-point steps. Place a redstone lamp beside the dial. Keep its signal clear of the Controller’s redstone input.
+For a warning at 80% of **item space**, use Item Disk Capacity. Right-click with an empty hand to open settings. Set the threshold to 80% and select **Apply** if shown. Place a redstone lamp beside the dial. Keep its signal clear of the Controller’s redstone input.
 
 ## 2. Watch one item from another room
 
@@ -21,7 +21,7 @@ Set the network’s Storage Monitor to oak planks. Attach **Selected Item Stock*
 
 With Machinometry: Create and Create 6 on Minecraft 1.20.1 or 1.21.1, you can show a reading from any Machinometry instrument on a Display Board.
 
-1. Mount the gauge on its machine and check the reading with an empty hand.
+1. Mount the gauge on its machine and check that the needle is visible.
 2. Assemble a Display Board and drive it with a spinning cogwheel.
 3. Hold a Display Link and right-click the board to select the destination.
 4. Without sneaking, place the link on a free face of the gauge. Open the link, choose **Instrument Reading**, select a row and confirm.
