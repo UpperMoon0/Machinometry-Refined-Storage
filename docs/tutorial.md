@@ -50,6 +50,10 @@ Mount **Network Item Insertion Meter** and **Network Item Extraction Meter** on 
 
 Read the ivory band on the fluid meter. A wide crown marks insertion into the network. A wide foot marks extraction. Both attach to the side of a network device. Neither moves fluid.
 
+![ME fluid meters on the left and Refined Storage meters on the right, each pair measuring 8,000 mB/s in and 4,000 mB/s out](fluid-meters.png)
+
+*On both networks, 400 mB enters and 200 mB leaves each tick. The needles differ because the default scales differ. Each pair works independently.*
+
 The ME and Refined Storage meters keep their original automatic scales so existing percentage alarms and comparators stay calibrated. ME uses 256 items/s and 10,000 native fluid units/s. Refined Storage uses 128 items/s and 16 buckets/s. To compare traffic on the same scale, set **Full scale** on both networks to 128 for items or 16,000 mB for fluids (1,296,000 droplets on Fabric). This calibrates the comparator and percentage alarm. The physical dial keeps its native scale.
 
 Mount **Estimated Time to Full Item Disks** directly on the drive. Keep inserting items steadily for ten seconds. With 600 spaces free and net growth of 20 items per second, expect about 30 seconds remaining. A pause, reversal or disk swap can clear the estimate. A full disk reads zero seconds to full.
