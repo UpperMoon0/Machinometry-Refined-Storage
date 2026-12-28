@@ -19,7 +19,14 @@ For a warning at 80% of **item space**, use Item Disk Capacity. Sneak and right-
 
 Set the network’s Storage Monitor to oak planks. Attach **Selected Item Stock** to a free side and inspect the exact count. A configured item with none in storage gives zero. A blank filter, a fluid filter or an inactive monitor hides the needle.
 
-For a remote display, place another Selected Item Stock dial within 64 blocks in the same dimension. Use a compass on the first dial, then on the second within 1,200 game ticks, about a minute. The second dial follows the first and has its own alarm. Keep both locations loaded and ticking. Use the compass on the receiver again to unlink it.
+With Machinometry: Create and Create 6 on Minecraft 1.20.1 or 1.21.1, you can show a reading from any Machinometry instrument on a Display Board.
+
+1. Mount the gauge on its machine and check the reading with an empty hand.
+2. Assemble a Display Board and drive it with a spinning cogwheel.
+3. Hold a Display Link and right-click the board to select the destination.
+4. Without sneaking, place the link on a free face of the gauge. Open the link, choose **Instrument Reading**, select a row and confirm.
+
+The link refreshes once per second. Two dashes mean the reading is unavailable. Keep the gauge, machine and display loaded and within Create’s link range. For a warning lamp, use the alarm output at the gauge.
 
 To check a single barrel, mount **External Item Storage** on its External Storage connection. The network stock total can already include the barrel. Adding the two readings would double-count those items.
 
