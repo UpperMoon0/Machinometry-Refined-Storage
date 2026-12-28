@@ -4,7 +4,7 @@ Check how many crafting jobs are running, see when a drive fills up, and watch
 your network’s energy reserve from the factory floor. Twenty-seven physical instruments
 read existing Refined Storage machines without adding a cable or controller.
 
-[Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
+[Build a storage panel](docs/tutorial.md) · [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
 
 ![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
 

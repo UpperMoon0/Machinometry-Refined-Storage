@@ -2,6 +2,7 @@
 
 ## 0.0.1 (unreleased)
 
+- Added ceramic terminals with blue scales and a network monitoring tutorial.
 - Added controller, node, drive, storage and crafting dials.
 - Added six-way mounting, configurable alarms and analog output through Machinometry.
 - Added survival recipes with Refined Storage processors.
