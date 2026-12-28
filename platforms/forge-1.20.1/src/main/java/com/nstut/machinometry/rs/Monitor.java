@@ -25,8 +25,20 @@ import com.refinedmods.refinedstorage.apiimpl.network.node.diskdrive.DiskDriveNe
 
 final class Monitor {
     // A public dial has no player identity. Fail closed, even for an inactive security device.
-    private static final NetworkSamples<INetwork, Boolean> PUBLIC = new NetworkSamples<>(1,
-            network -> network.getNodeGraph().all().stream().noneMatch(entry -> entry.getNode() instanceof ISecurityCardContainer));
+    private static final NetworkSamples<INetwork, Boolean> PUBLIC =
+            new NetworkSamples<>(1, Monitor::checkAccess);
+
+    private static boolean checkAccess(INetwork network) {
+        if (network.getNodeGraph().all().stream().noneMatch(entry -> entry.getNode() instanceof ISecurityCardContainer)) return true;
+        // A short security change must also end the public transfer interval.
+        if (network instanceof FlowSource) ((FlowSource) network).machinometry$discardFlow();
+        ITEMS.invalidate(network);
+        FLUID.invalidate(network);
+        BACKLOG.invalidate(network);
+        ERRORS.invalidate(network);
+        PROGRESS.invalidate(network);
+        return false;
+    }
 
     private static final NetworkSamples<INetwork, Long> ITEMS = new NetworkSamples<>(20, network ->
             network.getItemStorageCache().getList().getStacks().stream().mapToLong(e -> e.getStack().getCount()).sum());

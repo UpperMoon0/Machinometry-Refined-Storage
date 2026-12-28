@@ -19,6 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class NetworkMixin implements FlowSource {
     @Unique private NetworkFlow machinometry$ledger;
 
+    @Override public void machinometry$discardFlow() {
+        machinometry$ledger = null;
+    }
+
     @Override public NetworkFlow machinometry$flow() {
         if (machinometry$ledger == null) machinometry$ledger = new NetworkFlow();
         return machinometry$ledger;

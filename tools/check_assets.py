@@ -52,6 +52,7 @@ print('Forge 1.12.2 has the same 27 instruments, 162 placement variants and dist
 # Match the workshop review from front and side. The idle body must be
 # distinguishable even with the dial, alarm colour and registry label hidden.
 silhouettes = {}
+fronts = {}
 for path in sorted((assets/'blockstates').glob('*.json')):
     elements = json.loads((assets/'models/block'/path.name).read_text())['elements']
     views = tuple(frozenset((x, y) for box in elements
@@ -60,6 +61,10 @@ for path in sorted((assets/'blockstates').glob('*.json')):
                   for a, b in [(0, 1), (2, 1), (0, 2)])
     assert views not in silhouettes, (path.stem, silhouettes.get(views))
     silhouettes[views] = path.stem
+    fronts[path.stem] = views[0]
+
+# A player looking down a row of meters sees the face, not the rear hardware.
+assert len(fronts['fluid_insertion'] ^ fronts['fluid_extraction']) >= 12, 'Same fluid meter profile'
 
 for key in dials:
     name = key.lower()

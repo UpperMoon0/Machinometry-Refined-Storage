@@ -1,6 +1,6 @@
 # Build a Refined Storage panel
 
-Use a small powered network with a Controller, Grid and Disk Drive. Install one ordinary, finite item disk. Choose a test network without a Security Manager or security device. Secured networks intentionally hide public readings, even when the device is inactive.
+Use a small powered network with a Controller, Grid and Disk Drive. Install one ordinary, finite item disk. Choose a test network without a Security Manager or security device. Secured networks intentionally hide public readings, even when the device is inactive. Once a meter sees a protected network, it drops the previous transfer counts. After access returns, allow one full second for a new reading.
 
 ![The blue scale on the far right shows one active node. Its yellow relay window means the configured alarm is on.](workshop.png)
 
@@ -47,6 +47,8 @@ The backlog includes all 64 requested planks until the task leaves the list. It 
 ## 4. Compare traffic with a forecast
 
 Mount **Network Item Insertion Meter** and **Network Item Extraction Meter** on connected devices. Allow 20 complete ticks for the first rate reading. Move items in and out through the Grid. Equal traffic can leave the stored amount unchanged while both meters register transfers.
+
+Read the ivory band on the fluid meter. A wide crown marks insertion into the network. A wide foot marks extraction. Both attach to the side of a network device. Neither moves fluid.
 
 The ME and Refined Storage meters keep their original automatic scales so existing percentage alarms and comparators stay calibrated. ME uses 256 items/s and 10,000 native fluid units/s. Refined Storage uses 128 items/s and 16 buckets/s. To compare traffic on the same scale, set **Full scale** on both networks to 128 for items or 16,000 mB for fluids (1,296,000 droplets on Fabric). This calibrates the comparator and percentage alarm. The physical dial keeps its native scale.
 

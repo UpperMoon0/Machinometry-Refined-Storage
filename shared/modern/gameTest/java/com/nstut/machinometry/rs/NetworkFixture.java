@@ -153,6 +153,39 @@ final class NetworkFixture {
                 var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
                 helper.assertTrue(!probe.reading().available(), "Stale estimate on idle disks");
             }
+            helper.setBlock(ends.get(0), gauge(Dial.ITEM_INSERTION));
+        }).thenExecuteAfter(40, () -> {
+            var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(0)));
+            helper.assertTrue(probe.reading().available(), "No reading on public network");
+            helper.setBlock(items.south(), blocks.getSecurityManager().getDefault());
+        }).thenExecuteAfter(10, () -> {
+            var tick = helper.getLevel().getGameTime();
+            for (var dial : Dial.values())
+                helper.assertTrue(!Monitor.sample(storageBlock, tick, dial).available(),
+                        "Protected drive exposed " + dial);
+            var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(0)));
+            helper.assertTrue(!probe.reading().available(), "Protected drive retained a public reading");
+            helper.setBlock(items.south(), net.minecraft.world.level.block.Blocks.AIR);
+        }).thenExecuteAfter(5, () -> {
+            var tick = helper.getLevel().getGameTime();
+            helper.assertTrue(Monitor.sample(storageBlock, tick, Dial.DEVICE_COUNTER).available(),
+                    "Drive not public after security removal");
+            helper.assertTrue(!Monitor.sample(storageBlock, tick, Dial.ITEM_INSERTION).available(),
+                    "Protected interval leaked into the public meter");
+            var air = net.minecraft.world.level.block.Blocks.AIR;
+            for (var part : List.of(fluid, items, items.below())) helper.setBlock(part, air);
+        }).thenExecuteAfter(15, () -> {
+            helper.assertTrue(!Monitor.sample(storageBlock, helper.getLevel().getGameTime(), Dial.ITEM_STOCK)
+                    .available(), "Stale block entity remained readable");
+            helper.setBlock(items.below(), blocks.getCreativeController().getDefault());
+            helper.setBlock(items, blocks.getDiskDrive());
+        }).thenExecuteAfter(12, () -> {
+            var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(0)));
+            helper.assertTrue(!probe.reading().available(), "New drive inherited a warm transfer history");
+        }).thenExecuteAfter(30, () -> {
+            var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(0)));
+            helper.assertTrue(probe.reading().available() && probe.reading().value().signum() == 0,
+                    "Replacement drive failed to start its own transfer window");
         }).thenSucceed();
     }
 

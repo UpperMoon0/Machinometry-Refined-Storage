@@ -33,9 +33,21 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 final class Monitor {
     // A public dial has no player identity. Fail closed, even for an inactive security device.
-    private static final NetworkSamples<Network, Boolean> PUBLIC = new NetworkSamples<>(1,
-            network -> network.getComponent(GraphNetworkComponent.class).getContainers().stream()
-                    .noneMatch(container -> blocksPublicRead(container.getNode())));
+    private static final NetworkSamples<Network, Boolean> PUBLIC =
+            new NetworkSamples<>(1, Monitor::checkAccess);
+
+    private static boolean checkAccess(Network network) {
+        if (network.getComponent(GraphNetworkComponent.class).getContainers().stream()
+                    .noneMatch(container -> blocksPublicRead(container.getNode()))) return true;
+        // A short security change must also end the public transfer interval.
+        if (network.getComponent(StorageNetworkComponent.class) instanceof FlowSource source)
+            source.machinometry$discardFlow();
+        STOCK.invalidate(network);
+        JOBS.invalidate(network);
+        DEMAND.invalidate(network);
+        PATTERNS.invalidate(network);
+        return false;
+    }
 
     static boolean blocksPublicRead(NetworkNode node) {
         // Every relay output implements the provider interface, even without security passthrough.

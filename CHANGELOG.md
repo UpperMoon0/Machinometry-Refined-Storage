@@ -2,6 +2,8 @@
 
 ## 0.0.1 (unreleased)
 
+- Added a broad ivory crown to fluid insertion meters and a matching foot to extraction meters.
+- Cleared public transfer windows when a meter observes a security device.
 - Named network and local instruments by function and clarified transfer scope in the guides.
 - Updated drive, stock, pattern, crafter and saturation housings for recognition from the side.
 - Ponder shows connected controllers, storage and crafting equipment for each instrument.
