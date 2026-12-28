@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Selected Item Stock"
+  title: "Selected Item Stock Gauge"
   icon: machinometry_refined_storage:selected_item_stock
   parent: machinometry_refined_storage:index.md
   position: 26
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:selected_item_stock
 ---
 
-# Selected Item Stock
+# Selected Item Stock Gauge
 
 <ItemImage id="machinometry_refined_storage:selected_item_stock" scale="2" />
 

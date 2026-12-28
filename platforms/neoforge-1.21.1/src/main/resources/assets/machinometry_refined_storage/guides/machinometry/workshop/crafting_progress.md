@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Crafting Progress"
+  title: "Crafting Progress Gauge"
   icon: machinometry_refined_storage:crafting_progress
   parent: machinometry_refined_storage:index.md
   position: 5
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:crafting_progress
 ---
 
-# Crafting Progress
+# Crafting Progress Gauge
 
 <ItemImage id="machinometry_refined_storage:crafting_progress" scale="2" />
 

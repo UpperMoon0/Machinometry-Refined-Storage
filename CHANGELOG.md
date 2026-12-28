@@ -2,6 +2,8 @@
 
 ## 0.0.1 (unreleased)
 
+- Named network and local instruments by function and clarified transfer scope in the guides.
+- Updated drive, stock, pattern, crafter and saturation housings for recognition from the side.
 - Ponder shows connected controllers, storage and crafting equipment for each instrument.
 - Added read-only Lua access through the optional Machinometry computer interface.
 - Replaced cropped mechanism symbols with full-size markings on the mounting plates. Added optional Ponder placement lessons and GuideME recipe pages on compatible versions.

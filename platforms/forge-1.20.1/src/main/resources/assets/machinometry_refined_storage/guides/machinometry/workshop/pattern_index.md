@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Pattern Index"
+  title: "Pattern Counter"
   icon: machinometry_refined_storage:pattern_index
   parent: machinometry_refined_storage:index.md
   position: 24
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:pattern_index
 ---
 
-# Pattern Index
+# Pattern Counter
 
 <ItemImage id="machinometry_refined_storage:pattern_index" scale="2" />
 

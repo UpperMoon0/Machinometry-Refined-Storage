@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Node Activity"
+  title: "Node Activity Indicator"
   icon: machinometry_refined_storage:node_activity
   parent: machinometry_refined_storage:index.md
   position: 23
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:node_activity
 ---
 
-# Node Activity
+# Node Activity Indicator
 
 <ItemImage id="machinometry_refined_storage:node_activity" scale="2" />
 

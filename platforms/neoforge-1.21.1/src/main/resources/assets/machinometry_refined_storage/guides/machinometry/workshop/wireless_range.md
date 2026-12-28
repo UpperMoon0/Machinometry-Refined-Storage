@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Wireless Range"
+  title: "Wireless Range Gauge"
   icon: machinometry_refined_storage:wireless_range
   parent: machinometry_refined_storage:index.md
   position: 27
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:wireless_range
 ---
 
-# Wireless Range
+# Wireless Range Gauge
 
 <ItemImage id="machinometry_refined_storage:wireless_range" scale="2" />
 

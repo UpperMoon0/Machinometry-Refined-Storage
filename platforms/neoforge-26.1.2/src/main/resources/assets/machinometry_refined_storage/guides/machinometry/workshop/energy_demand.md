@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Energy Demand"
+  title: "Network Energy Demand Meter"
   icon: machinometry_refined_storage:energy_demand
   parent: machinometry_refined_storage:index.md
   position: 8
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:energy_demand
 ---
 
-# Energy Demand
+# Network Energy Demand Meter
 
 <ItemImage id="machinometry_refined_storage:energy_demand" scale="2" />
 

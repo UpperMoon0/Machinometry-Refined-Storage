@@ -30,6 +30,14 @@ class DialTest {
     }
 
     @Test void platformUnitsCoverTheSameNumberOfBuckets() {
+        for (Dial dial : new Dial[]{Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION}) {
+            assertEquals(StorageInstruments.FLUID_UNIT + "/s", dial.instrument.unit());
+            assertEquals(16L * StorageInstruments.BUCKET, dial.instrument.fullScale().longValueExact());
+        }
+        for (Dial dial : new Dial[]{Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION}) {
+            assertEquals("items/s", dial.instrument.unit());
+            assertEquals(128, dial.instrument.fullScale().intValueExact());
+        }
         assertEquals(256L * StorageInstruments.BUCKET, Dial.FLUID_STOCK.instrument.fullScale().longValueExact());
         assertEquals(Dial.values().length, Arrays.stream(Dial.values()).map(Dial::path).distinct().count());
     }

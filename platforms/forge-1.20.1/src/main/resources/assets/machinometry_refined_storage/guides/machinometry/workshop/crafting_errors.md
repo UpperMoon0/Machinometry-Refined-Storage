@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Crafting Errors"
+  title: "Crafting Error Counter"
   icon: machinometry_refined_storage:crafting_errors
   parent: machinometry_refined_storage:index.md
   position: 3
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:crafting_errors
 ---
 
-# Crafting Errors
+# Crafting Error Counter
 
 <ItemImage id="machinometry_refined_storage:crafting_errors" scale="2" />
 

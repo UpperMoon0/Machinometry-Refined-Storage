@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Saturation Alarm"
+  title: "Full Disk Indicator"
   icon: machinometry_refined_storage:saturation_alarm
   parent: machinometry_refined_storage:index.md
   position: 25
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:saturation_alarm
 ---
 
-# Saturation Alarm
+# Full Disk Indicator
 
 <ItemImage id="machinometry_refined_storage:saturation_alarm" scale="2" />
 

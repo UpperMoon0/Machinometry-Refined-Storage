@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Fluid Extraction"
+  title: "Network Fluid Extraction Meter"
   icon: machinometry_refined_storage:fluid_extraction
   parent: machinometry_refined_storage:index.md
   position: 14
@@ -8,13 +8,15 @@ item_ids:
   - machinometry_refined_storage:fluid_extraction
 ---
 
-# Fluid Extraction
+# Network Fluid Extraction Meter
 
 <ItemImage id="machinometry_refined_storage:fluid_extraction" scale="2" />
 
-Attach to the Controller or a device on one network.
+Attach to a single-network device. The meter reads the whole network.
 
 Measures fluid returned by the network over the last 20 complete ticks.
+
+Internal crafting and external storage requests can contribute. Two meters on the same network see the same traffic.
 
 ## Try it
 

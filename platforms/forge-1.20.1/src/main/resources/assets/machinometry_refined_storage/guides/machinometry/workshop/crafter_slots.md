@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Crafter Slots"
+  title: "Crafter Slot Gauge"
   icon: machinometry_refined_storage:crafter_slots
   parent: machinometry_refined_storage:index.md
   position: 1
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:crafter_slots
 ---
 
-# Crafter Slots
+# Crafter Slot Gauge
 
 <ItemImage id="machinometry_refined_storage:crafter_slots" scale="2" />
 

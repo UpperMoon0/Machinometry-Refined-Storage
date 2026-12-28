@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Crafting Backlog"
+  title: "Crafting Backlog Gauge"
   icon: machinometry_refined_storage:crafting_backlog
   parent: machinometry_refined_storage:index.md
   position: 2
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:crafting_backlog
 ---
 
-# Crafting Backlog
+# Crafting Backlog Gauge
 
 <ItemImage id="machinometry_refined_storage:crafting_backlog" scale="2" />
 

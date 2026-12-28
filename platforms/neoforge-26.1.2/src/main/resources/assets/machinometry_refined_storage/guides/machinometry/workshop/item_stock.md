@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Item Stock"
+  title: "Network Item Stock Gauge"
   icon: machinometry_refined_storage:item_stock
   parent: machinometry_refined_storage:index.md
   position: 22
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:item_stock
 ---
 
-# Item Stock
+# Network Item Stock Gauge
 
 <ItemImage id="machinometry_refined_storage:item_stock" scale="2" />
 

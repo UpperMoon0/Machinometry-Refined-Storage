@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Disk Occupancy"
+  title: "Disk Occupancy Gauge"
   icon: machinometry_refined_storage:disk_occupancy
   parent: machinometry_refined_storage:index.md
   position: 7
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:disk_occupancy
 ---
 
-# Disk Occupancy
+# Disk Occupancy Gauge
 
 <ItemImage id="machinometry_refined_storage:disk_occupancy" scale="2" />
 

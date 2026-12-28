@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Crafting Monitor"
+  title: "Crafting Job Counter"
   icon: machinometry_refined_storage:crafting_monitor
   parent: machinometry_refined_storage:index.md
   position: 4
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:crafting_monitor
 ---
 
-# Crafting Monitor
+# Crafting Job Counter
 
 <ItemImage id="machinometry_refined_storage:crafting_monitor" scale="2" />
 

@@ -52,19 +52,19 @@
     "Shows stored fluid against the total capacity of this drive\u2019s finite fluid disks."
   ],
   "item_insertion": [
-    "Attach to the Controller or a device on one network.",
+    "Attach to a single-network device. The meter reads the whole network.",
     "Counts items accepted into the network over the last 20 complete ticks."
   ],
   "item_extraction": [
-    "Attach to the Controller or a device on one network.",
+    "Attach to a single-network device. The meter reads the whole network.",
     "Counts items returned by the network over the last 20 complete ticks."
   ],
   "fluid_insertion": [
-    "Attach to the Controller or a device on one network.",
+    "Attach to a single-network device. The meter reads the whole network.",
     "Measures fluid accepted into the network over the last 20 complete ticks."
   ],
   "fluid_extraction": [
-    "Attach to the Controller or a device on one network.",
+    "Attach to a single-network device. The meter reads the whole network.",
     "Measures fluid returned by the network over the last 20 complete ticks."
   ],
   "crafting_backlog": [

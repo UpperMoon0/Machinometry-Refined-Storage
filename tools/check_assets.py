@@ -48,3 +48,25 @@ for key in dials:
         signature = json.dumps(grid, sort_keys=True)
         assert recipes.setdefault(signature, name) == name, (recipes[signature],name)
 print('Forge 1.12.2 has the same 27 instruments, 162 placement variants and distinct recipes.')
+
+# Match the workshop review from front and side. The idle body must be
+# distinguishable even with the dial, alarm colour and registry label hidden.
+silhouettes = {}
+for path in sorted((assets/'blockstates').glob('*.json')):
+    elements = json.loads((assets/'models/block'/path.name).read_text())['elements']
+    views = tuple(frozenset((x, y) for box in elements
+                            for x in range(box['from'][a], box['to'][a])
+                            for y in range(box['from'][b], box['to'][b]))
+                  for a, b in [(0, 1), (2, 1), (0, 2)])
+    assert views not in silhouettes, (path.stem, silhouettes.get(views))
+    silhouettes[views] = path.stem
+
+for key in dials:
+    name = key.lower()
+    title = names[f'block.{mod}.{name}']
+    assert f'tile.{mod}.{name}.name={title}' in legacy_names
+    assert names[f'machinometry.ponder.{mod}_{name}.header'] == title
+    for index in (root/'platforms').glob('*/src/main/resources/assets/*/guides/machinometry/workshop/index.md'):
+        assert f'[{title}]({name}.md)' in index.read_text()
+        chapter = index.with_name(name + '.md').read_text()
+        assert f'  title: "{title}"' in chapter and f'\n# {title}\n' in chapter

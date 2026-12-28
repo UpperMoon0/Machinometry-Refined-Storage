@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Energy Reserve"
+  title: "Network Energy Gauge"
   icon: machinometry_refined_storage:energy_reserve
   parent: machinometry_refined_storage:index.md
   position: 9
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:energy_reserve
 ---
 
-# Energy Reserve
+# Network Energy Gauge
 
 <ItemImage id="machinometry_refined_storage:energy_reserve" scale="2" />
 

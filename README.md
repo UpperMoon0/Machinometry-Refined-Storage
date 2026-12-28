@@ -25,61 +25,61 @@ Hover over the instrument and hold **W** for a Ponder placement lesson or **G** 
 ## Reading a machine
 
 Place an instrument on a controller or a network device with a single network
-connection. Its display faces you. For example, place an Energy Reserve dial
-on a controller and a Saturation Alarm directly on a disk drive. In a mixed
+connection. Its display faces you. For example, place a Network Energy Gauge
+on a controller and a Full Disk Indicator directly on a disk drive. In a mixed
 drive the alarm counts disks, so a large fluid disk and a small item disk
 each contribute one slot.
 
 Right-click with an empty hand to open settings. Set the alarm threshold
 and choose which faces send power. The threshold survives a restart. The
-comparator gives 0–15 across the displayed scale. The warning lamp and
+comparator gives 0–15 across the displayed scale. The enabled warning lamp and
 redstone output turn on at the threshold. Nominal scales limit needle travel
 only. The numeric reading retains the full value.
 
 | Dial | What it measures | Full scale |
 | --- | --- | --- |
-| Node Activity | Local active state, or the legacy controller’s run permission | On |
+| Node Activity Indicator | Local active state, or the legacy controller’s run permission | On |
 | Device Counter | Graph entries, including infrastructure | 64 |
-| Energy Reserve | Reported stored FE | Reported capacity |
-| Energy Demand | Legacy network demand or summed active node costs on modern networks | 256 FE/t |
-| Selected Item Stock | Network count for the item configured on the attached Storage Monitor | 65,536 items |
-| External Item Storage | Items reported through one External Storage connection | 65,536 items |
-| Wireless Range | Active Wireless Transmitter’s upgraded range | 64 blocks |
-| Crafter Slots | Occupied pattern slots in the adjacent Crafter or Autocrafter | Local pattern slots |
-| Crafting Backlog | Original item quantities requested by currently listed jobs | 1,024 items |
-| Crafting Errors | Jobs reporting one or more missing, locked or rejecting machines | 1 job |
-| Item Stock | Items visible in the network storage view | 65,536 items |
-| Fluid Stock | Fluid visible in the network storage view | 256,000 mB |
-| Item Disk Capacity | Stored items in standard item disks in this drive | Sum of finite item capacities |
-| Fluid Disk Capacity | Stored fluid in standard fluid disks in this drive | Sum of finite fluid capacities |
+| Network Energy Gauge | Reported stored FE | Reported capacity |
+| Network Energy Demand Meter | Legacy network demand or summed active node costs on modern networks | 256 FE/t |
+| Selected Item Stock Gauge | Network count for the item configured on the attached Storage Monitor | 65,536 items |
+| External Item Storage Gauge | Items reported through one External Storage connection | 65,536 items |
+| Wireless Range Gauge | Active Wireless Transmitter’s upgraded range | 64 blocks |
+| Crafter Slot Gauge | Occupied pattern slots in the adjacent Crafter or Autocrafter | Local pattern slots |
+| Crafting Backlog Gauge | Original item quantities requested by currently listed jobs | 1,024 items |
+| Crafting Error Counter | Jobs reporting one or more missing, locked or rejecting machines | 1 job |
+| Network Item Stock Gauge | Items visible in the network storage view | 65,536 items |
+| Network Fluid Stock Gauge | Fluid visible in the network storage view | 256,000 mB |
+| Item Disk Capacity Gauge | Stored items in standard item disks in this drive | Sum of finite item capacities |
+| Fluid Disk Capacity Gauge | Stored fluid in standard fluid disks in this drive | Sum of finite fluid capacities |
 | Estimated Time to Full Item Disks | Remaining space divided by net item growth | 3,600 seconds |
 | Estimated Time to Empty Item Disks | Stored items divided by net item loss | 3,600 seconds |
 | Estimated Time to Full Fluid Disks | Remaining space divided by net fluid growth | 3,600 seconds |
 | Estimated Time to Empty Fluid Disks | Stored fluid divided by net fluid loss | 3,600 seconds |
-| Item Insertion | Items accepted into the network | 128 items/s |
-| Item Extraction | Items returned by the network | 128 items/s |
-| Fluid Insertion | Fluid accepted into the network | 16 buckets/s |
-| Fluid Extraction | Fluid returned by the network | 16 buckets/s |
-| Disk Occupancy | Installed disks in the adjacent drive | Drive slots |
-| Saturation Alarm | Disks reported full by the adjacent drive | Installed disks |
-| Crafting Monitor | Tasks reported by the crafting service | 8 |
-| Crafting Progress | Arithmetic mean of the task percentages, each job weighted equally | 100% |
-| Pattern Index | Entries in the network pattern collection | 128 |
+| Network Item Insertion Meter | Items accepted into the network | 128 items/s |
+| Network Item Extraction Meter | Items returned by the network | 128 items/s |
+| Network Fluid Insertion Meter | Fluid accepted into the network | 16 buckets/s |
+| Network Fluid Extraction Meter | Fluid returned by the network | 16 buckets/s |
+| Disk Occupancy Gauge | Installed disks in the adjacent drive | Drive slots |
+| Full Disk Indicator | Disks reported full by the adjacent drive | Installed disks |
+| Crafting Job Counter | Tasks reported by the crafting service | 8 |
+| Crafting Progress Gauge | Arithmetic mean of the task percentages, each job weighted equally | 100% |
+| Pattern Counter | Entries in the network pattern collection | 128 |
 
-Set a Storage Monitor to oak planks, then attach Selected Item Stock to a
+Set a Storage Monitor to oak planks, then attach Selected Item Stock Gauge to a
 free side. The gauge follows the monitor’s comparison settings. An empty
 filter, fluid filter or inactive monitor hides the needle. A configured item
-with no stock reads zero. To check one barrel, place External Item Storage on
+with no stock reads zero. To check one barrel, place External Item Storage Gauge on
 its External Storage connection. On older networks switch that connection to
 item mode and use the standard item provider. Custom providers on Refined
 Storage 1.x are unavailable. The reading follows the attached storage’s own view, so avoid
 adding it to the network total.
 
-Wireless Range shows the transmitter’s reach in blocks while active. Check
-the player’s distance and permissions separately. Crafter Slots measures
-pattern space. Crafting Backlog counts a request for 64 planks as 64 items
+Wireless Range Gauge shows the transmitter’s reach in blocks while active. Check
+the player’s distance and permissions separately. Crafter Slot Gauge measures
+pattern space. Crafting Backlog Gauge counts a request for 64 planks as 64 items
 until the job leaves the list, even if some planks are already made. It skips
-fluid jobs. Crafting Errors counts each affected job once and clears when
+fluid jobs. Crafting Error Counter counts each affected job once and clears when
 Refined Storage drops the error. Slow progress alone never triggers this alarm.
 
 Transfer meters need 20 complete game ticks of observation before showing
@@ -103,7 +103,7 @@ starts a new observation period. Filters and future machine activity can
 change the outcome. Use transfer meters for committed throughput.
 
 On Fabric, fluid readings are in droplets (81,000 per bucket) and energy is in E.
-The Fluid Stock dial spans the same 256 buckets on all three platforms.
+The Network Fluid Stock Gauge spans the same 256 buckets on all three platforms.
 
 Demand is a reported cost. Stock is a snapshot, including visible external
 storage. Neither measures committed transfers. Counts and capacity reflect
@@ -118,7 +118,7 @@ Networks with security devices suppress public readings, even when the device is
 A hidden needle means the source is unavailable. Check the block directly
 behind the face. Use a single-network target instead of a relay with several
 containers. Progress requires a task. Saturation requires an active drive with
-at least one disk. Energy Reserve needs a positive finite reported capacity.
+at least one disk. Network Energy Gauge needs a positive finite reported capacity.
 Changing dimensions or unloading the machine can interrupt readings and reset
 the mean. A needle at zero indicates a valid reading.
 

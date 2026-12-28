@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Item Insertion"
+  title: "Network Item Insertion Meter"
   icon: machinometry_refined_storage:item_insertion
   parent: machinometry_refined_storage:index.md
   position: 21
@@ -8,13 +8,15 @@ item_ids:
   - machinometry_refined_storage:item_insertion
 ---
 
-# Item Insertion
+# Network Item Insertion Meter
 
 <ItemImage id="machinometry_refined_storage:item_insertion" scale="2" />
 
-Attach to the Controller or a device on one network.
+Attach to a single-network device. The meter reads the whole network.
 
 Counts items accepted into the network over the last 20 complete ticks.
+
+Internal crafting and external storage requests can contribute. Two meters on the same network see the same traffic.
 
 ## Try it
 

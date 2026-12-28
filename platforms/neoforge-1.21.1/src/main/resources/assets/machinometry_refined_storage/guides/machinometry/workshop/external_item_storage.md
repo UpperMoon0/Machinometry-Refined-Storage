@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "External Item Storage"
+  title: "External Item Storage Gauge"
   icon: machinometry_refined_storage:external_item_storage
   parent: machinometry_refined_storage:index.md
   position: 10
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:external_item_storage
 ---
 
-# External Item Storage
+# External Item Storage Gauge
 
 <ItemImage id="machinometry_refined_storage:external_item_storage" scale="2" />
 

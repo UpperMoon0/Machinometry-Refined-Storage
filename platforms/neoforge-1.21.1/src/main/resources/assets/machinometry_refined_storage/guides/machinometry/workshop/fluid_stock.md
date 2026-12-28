@@ -1,6 +1,6 @@
 ---
 navigation:
-  title: "Fluid Stock"
+  title: "Network Fluid Stock Gauge"
   icon: machinometry_refined_storage:fluid_stock
   parent: machinometry_refined_storage:index.md
   position: 16
@@ -8,7 +8,7 @@ item_ids:
   - machinometry_refined_storage:fluid_stock
 ---
 
-# Fluid Stock
+# Network Fluid Stock Gauge
 
 <ItemImage id="machinometry_refined_storage:fluid_stock" scale="2" />
 
