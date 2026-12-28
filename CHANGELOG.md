@@ -2,6 +2,7 @@
 
 ## 0.0.1 (unreleased)
 
+- Reworked disk, network and crafting displays with distinct faceplates, sliding racks and directional port markings.
 - Added ceramic terminals with blue scales and a network monitoring tutorial.
 - Added controller, node, drive, storage and crafting dials.
 - Added six-way mounting, configurable alarms and analog output through Machinometry.
