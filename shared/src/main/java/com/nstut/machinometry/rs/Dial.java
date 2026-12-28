@@ -1,45 +1,75 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.Instrument;
+import com.nstut.machinometry.api.MeasurementProfile;
 import com.nstut.machinometry.api.ProbeBlock;
 import com.nstut.machinometry.api.Reading;
 import java.math.BigDecimal;
 import java.util.Locale;
 
 enum Dial {
-    SELECTED_ITEM_STOCK("items", 65536),
-    WIRELESS_RANGE("blocks", 64),
-    CRAFTER_SLOTS("slots", 9),
-    EXTERNAL_ITEM_STORAGE("items", 65536),
-    CRAFTING_BACKLOG("items", 1024),
-    CRAFTING_ERRORS("tasks", 1),
-    NODE_ACTIVITY("active", 1),
-    DEVICE_COUNTER("nodes", 64),
-    ENERGY_RESERVE(StorageInstruments.ENERGY_UNIT, 100000),
-    ITEM_STOCK("items", 65536),
-    FLUID_STOCK(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256),
-    CRAFTING_MONITOR("tasks", 8),
-    DISK_OCCUPANCY("slots", 8),
-    SATURATION_ALARM("full disks", 8),
-    CRAFTING_PROGRESS("%", 100),
-    ENERGY_DEMAND(StorageInstruments.ENERGY_UNIT + "/t", 256),
-    PATTERN_INDEX("patterns", 128),
-    ITEM_DISK_EXHAUSTION("s (est.)", 3600),
-    ITEM_DISK_DEPLETION("s (est.)", 3600),
-    FLUID_DISK_EXHAUSTION("s (est.)", 3600),
-    FLUID_DISK_DEPLETION("s (est.)", 3600),
-    ITEM_DISK_CAPACITY("items", 65536),
-    FLUID_DISK_CAPACITY(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256),
-    ITEM_INSERTION("items/s", 128),
-    ITEM_EXTRACTION("items/s", 128),
-    FLUID_INSERTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16),
-    FLUID_EXTRACTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16);
+    SELECTED_ITEM_STOCK("items", 65536,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    WIRELESS_RANGE("blocks", 64,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    CRAFTER_SLOTS("slots", 9,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    EXTERNAL_ITEM_STORAGE("items", 65536,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    CRAFTING_BACKLOG("items", 1024,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    CRAFTING_ERRORS("tasks", 1,
+            new MeasurementProfile("panel", "network", "count", "none", 0, false)),
+    NODE_ACTIVITY("active", 1,
+            new MeasurementProfile("panel", "machine", "binary", "none", 0, false)),
+    DEVICE_COUNTER("nodes", 64,
+            new MeasurementProfile("panel", "network", "count", "none", 0, false)),
+    ENERGY_RESERVE(StorageInstruments.ENERGY_UNIT, 100000,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    ITEM_STOCK("items", 65536,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    FLUID_STOCK(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    CRAFTING_MONITOR("tasks", 8,
+            new MeasurementProfile("panel", "network", "count", "none", 0, false)),
+    DISK_OCCUPANCY("slots", 8,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    SATURATION_ALARM("full disks", 8,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    CRAFTING_PROGRESS("%", 100,
+            new MeasurementProfile("panel", "network", "level", "none", 0, false)),
+    ENERGY_DEMAND(StorageInstruments.ENERGY_UNIT + "/t", 256,
+            new MeasurementProfile("panel", "network", "rate", "consumption", 0, false)),
+    PATTERN_INDEX("patterns", 128,
+            new MeasurementProfile("panel", "network", "count", "none", 0, false)),
+    ITEM_DISK_EXHAUSTION("s (est.)", 3600,
+            new MeasurementProfile("panel", "machine", "duration", "none", 0, true)),
+    ITEM_DISK_DEPLETION("s (est.)", 3600,
+            new MeasurementProfile("panel", "machine", "duration", "none", 0, true)),
+    FLUID_DISK_EXHAUSTION("s (est.)", 3600,
+            new MeasurementProfile("panel", "machine", "duration", "none", 0, true)),
+    FLUID_DISK_DEPLETION("s (est.)", 3600,
+            new MeasurementProfile("panel", "machine", "duration", "none", 0, true)),
+    ITEM_DISK_CAPACITY("items", 65536,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    FLUID_DISK_CAPACITY(StorageInstruments.FLUID_UNIT, StorageInstruments.BUCKET * 256,
+            new MeasurementProfile("panel", "machine", "level", "none", 0, false)),
+    ITEM_INSERTION("items/s", 128,
+            new MeasurementProfile("panel", "network", "rate", "input", 20, false)),
+    ITEM_EXTRACTION("items/s", 128,
+            new MeasurementProfile("panel", "network", "rate", "output", 20, false)),
+    FLUID_INSERTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16,
+            new MeasurementProfile("panel", "network", "rate", "input", 20, false)),
+    FLUID_EXTRACTION(StorageInstruments.FLUID_UNIT + "/s", StorageInstruments.BUCKET * 16,
+            new MeasurementProfile("panel", "network", "rate", "output", 20, false));
 
     static final String MOD = "machinometry_refined_storage";
     final Instrument instrument;
 
-    Dial(String unit, long scale) {
+    Dial(String unit, long scale, MeasurementProfile profile) {
         instrument = new Instrument(MOD + ":" + path(), unit, BigDecimal.valueOf(scale));
+        profile.register(instrument);
+        com.nstut.machinometry.api.Housing.register(instrument, HousingModels.boxes(instrument.id()));
     }
 
     String path() { return name().toLowerCase(Locale.ROOT); }

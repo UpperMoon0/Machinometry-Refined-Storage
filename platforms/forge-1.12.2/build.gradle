@@ -102,3 +102,4 @@ jar { exclude '**/*Smoke*' }
 jar { manifest { attributes 'FMLCorePlugin': 'com.nstut.machinometry.rs.core.LoadingPlugin', 'FMLCorePluginContainsFMLMod': 'true' } }
 
 compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/rs/DiskForecast.java') }
+compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/rs/HousingModels.java') }

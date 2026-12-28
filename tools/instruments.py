@@ -78,6 +78,11 @@ for name, (mount, reading) in json.loads((root/'tools/lessons.json').read_text()
     labels[key+'.header'] = labels[f'block.{mod}.{name}']
     labels[key+'.text_1'] = mount
     labels[key+'.text_2'] = reading
+help_text = json.loads((root/'tools/tooltips.json').read_text())
+assert set(help_text) == set(names)
+for name, (mount, scope) in help_text.items():
+    labels[f'tooltip.{mod}.{name}.mount'] = mount
+    labels[f'tooltip.{mod}.{name}.scope'] = scope
 write(assets/'lang/en_us.json',labels)
 
 legacy = root/'platforms/forge-1.12.2/src/main/resources/assets'/mod
@@ -90,6 +95,7 @@ for name, part in local_parts.items():
     state = (legacy/'blockstates/item_stock.json').read_text().replace(':item_stock', ':'+name)
     (legacy/'blockstates'/(name+'.json')).write_text(state)
 lines = [f"tile.{mod}.{name}.name=" + labels[f"block.{mod}.{name}"] for name in names]
+lines.extend(f'{key}={value}' for key, value in labels.items() if key.startswith('tooltip.'))
 language.write_text('\n'.join(lines)+'\n')
 
 # Keep GuideME navigation and chapter headings aligned with the item names.

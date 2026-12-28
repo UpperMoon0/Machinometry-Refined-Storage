@@ -2,6 +2,7 @@
 
 ## 0.0.1 (unreleased)
 
+- Added housing-specific collision shapes, measurement scope for computer readings and support for rotating alarm outputs when pasting with the Gauge Configurator.
 - Added a broad ivory crown to fluid insertion meters and a matching foot to extraction meters.
 - Cleared public transfer windows when a meter observes a security device.
 - Named network and local instruments by function and clarified transfer scope in the guides.

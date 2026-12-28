@@ -70,6 +70,9 @@ for key in dials:
     name = key.lower()
     title = names[f'block.{mod}.{name}']
     assert f'tile.{mod}.{name}.name={title}' in legacy_names
+    for field in ('mount', 'scope'):
+        tip = f'tooltip.{mod}.{name}.{field}'
+        assert names[tip].strip() and f'{tip}={names[tip]}' in legacy_names, tip
     assert names[f'machinometry.ponder.{mod}_{name}.header'] == title
     for index in (root/'platforms').glob('*/src/main/resources/assets/*/guides/machinometry/workshop/index.md'):
         assert f'[{title}]({name}.md)' in index.read_text()

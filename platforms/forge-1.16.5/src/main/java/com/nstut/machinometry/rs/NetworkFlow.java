@@ -80,7 +80,7 @@ public final class NetworkFlow {
 
         Reading read(long now) {
             lastWatch = now;
-            if (now - start <= 20) return Reading.unavailable();
+            if (now - start <= 20) return Reading.warmingUp();
             if (lastRead == now) return cached;
             BigInteger sum = BigInteger.ZERO;
             for (int i = 0; i < amounts.length; i++) {
