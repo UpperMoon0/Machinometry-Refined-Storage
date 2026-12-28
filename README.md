@@ -18,7 +18,7 @@ add-on on the server and each client. The [compatibility table](COMPATIBILITY.md
 lists the candidate versions. The [AE2 add-on](https://github.com/UpperMoon0/Machinometry-AE2)
 is independent.
 
-Hover over the instrument and hold **W** for a Ponder placement lesson or **G** for a GuideME page with its recipe. Both viewers are optional. A coloured block in the lesson marks the connection point. Use the machine named in the lesson in your world. Check the [guide availability table](https://github.com/UpperMoon0/Machinometry#in-game-help) for your loader.
+Hover over the instrument and hold **W** for a Ponder placement lesson or **G** for a GuideME page with its recipe. Both viewers are optional. The dial reads the attached machine or network without moving resources. Check the [guide availability table](https://github.com/UpperMoon0/Machinometry#in-game-help) for your loader.
 
 ![Ponder shows where to place the Device Counter](docs/workshop-lesson.png)
 
@@ -122,3 +122,7 @@ containers. Progress requires a task. Saturation requires an active drive with
 at least one disk. Energy Reserve needs a positive finite reported capacity.
 Changing dimensions or unloading the machine can interrupt readings and reset
 the mean. A needle at zero indicates a valid reading.
+
+## Computers
+
+Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/feat/integration-api/docs/computers.md). The computer reads the same server sample as the dial.
