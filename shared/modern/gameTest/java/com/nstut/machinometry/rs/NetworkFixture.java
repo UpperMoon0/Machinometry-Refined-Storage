@@ -59,8 +59,6 @@ final class NetworkFixture {
         var fluidDisk = disks.getFluidStorageDisk(FluidStorageVariant.SIXTY_FOUR_B).getDefaultInstance();
         itemDisk.set(DataComponents.INSTANCE.getStorageReference(), itemId);
         fluidDisk.set(DataComponents.INSTANCE.getStorageReference(), fluidId);
-        storageBlock.getDiskInventory().setItem(0, itemDisk);
-        fluidDrive.getDiskInventory().setItem(0, fluidDisk);
         var ends = List.of(items.north(), items.above(), fluid.north(), fluid.above());
         var dials = List.of(Dial.ITEM_INSERTION, Dial.ITEM_EXTRACTION, Dial.FLUID_INSERTION, Dial.FLUID_EXTRACTION);
         for (int i = 0; i < ends.size(); i++) {
@@ -72,6 +70,16 @@ final class NetworkFixture {
         var log = new ItemResource(Items.OAK_LOG);
         var water = new FluidResource(Fluids.WATER);
         var sequence = helper.startSequence().thenWaitUntil(() -> {
+            // RS ignores inventory change notifications during placement until the
+            // node has joined a network. Insert through the live drives as a player would.
+            var itemNode = storageBlock.getContainerProvider().getContainers().iterator().next().getNode();
+            var fluidNode = fluidDrive.getContainerProvider().getContainers().iterator().next().getNode();
+            helper.assertTrue(itemNode.getNetwork() != null
+                    && itemNode.getNetwork() == fluidNode.getNetwork(), "Waiting for connected drives");
+        }).thenExecute(() -> {
+            storageBlock.getDiskInventory().setItem(0, itemDisk);
+            fluidDrive.getDiskInventory().setItem(0, fluidDisk);
+        }).thenWaitUntil(() -> {
             for (var probe : probes) helper.assertTrue(probe.reading().available()
                     && probe.reading().value().signum() == 0, "Waiting for zero after warmup");
         }).thenExecute(() -> {
