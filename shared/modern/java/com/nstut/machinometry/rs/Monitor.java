@@ -12,6 +12,14 @@ import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponen
 import com.refinedmods.refinedstorage.common.api.support.network.AbstractNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
+import com.refinedmods.refinedstorage.common.api.autocrafting.Autocrafter;
+import com.refinedmods.refinedstorage.common.api.storage.root.FuzzyRootStorage;
+import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterBlockEntity;
+import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntity;
+import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExternalStorageNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExposedExternalStorage;
+import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatus;
+import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import java.math.BigInteger;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.storage.storagedisk.ItemStorageDiskItem;
@@ -27,6 +35,15 @@ final class Monitor {
             network -> network.getComponent(GraphNetworkComponent.class).getContainers().stream()
                     .noneMatch(container -> container.getNode() instanceof SecurityDecisionProvider));
 
+    // RS materializes a copy of the bridge cache for getAll. Share it across every face this tick.
+    private static final NetworkSamples<ExposedExternalStorage, Reading> EXTERNAL = new NetworkSamples<>(1, storage -> {
+        BigInteger total = BigInteger.ZERO;
+        for (var entry : storage.getAll()) {
+            if (entry.resource() instanceof ItemResource) total = total.add(BigInteger.valueOf(entry.amount()));
+        }
+        return Reading.of(total);
+    });
+
     private record Stock(BigInteger items, BigInteger fluid) {}
     private static final NetworkSamples<Network, Stock> STOCK = new NetworkSamples<>(20, network -> {
         BigInteger items = BigInteger.ZERO;
@@ -37,12 +54,26 @@ final class Monitor {
         }
         return new Stock(items, fluid);
     });
-    private record Jobs(int count, Reading progress) {}
+    private record Jobs(int count, Reading progress, Reading backlog, Reading errors) {}
     private static final NetworkSamples<Network, Jobs> JOBS = new NetworkSamples<>(10, network -> {
         var statuses = network.getComponent(AutocraftingNetworkComponent.class).getStatuses();
         var mean = statuses.stream().mapToDouble(status -> status.percentageCompleted()).average();
+        BigInteger requested = BigInteger.ZERO;
+        int errors = 0;
+        for (var status : statuses) {
+            if (status.info().resource() instanceof ItemResource)
+                requested = requested.add(BigInteger.valueOf(status.info().amount()));
+            for (var entry : status.items()) {
+                if (entry.type() == TaskStatus.ItemType.LOCKED || entry.type() == TaskStatus.ItemType.REJECTED
+                        || entry.type() == TaskStatus.ItemType.NONE_FOUND) {
+                    errors++;
+                    break;
+                }
+            }
+        }
         return new Jobs(statuses.size(), mean.isPresent() && Double.isFinite(mean.getAsDouble())
-                ? Reading.of(100 * mean.getAsDouble(), 100) : Reading.unavailable());
+                ? Reading.of(100 * mean.getAsDouble(), 100) : Reading.unavailable(),
+                Reading.of(requested), Reading.of(errors));
     });
     private static final NetworkSamples<Network, Reading> DEMAND = new NetworkSamples<>(10, network -> {
         BigInteger demand = BigInteger.ZERO;
@@ -56,7 +87,8 @@ final class Monitor {
             network -> network.getComponent(AutocraftingNetworkComponent.class).getPatterns().size());
 
     static Reading sample(BlockEntity target, long tick, Dial dial) {
-        if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine)) return DiskForecast.reset(target);
+        if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine) || target.isRemoved()
+                || !(target.getLevel() instanceof net.minecraft.server.level.ServerLevel)) return DiskForecast.reset(target);
         var containers = machine.getContainerProvider().getContainers();
         // A relay may expose both sides. Never silently select a different network.
         if (containers.size() != 1) return DiskForecast.reset(target);
@@ -64,6 +96,42 @@ final class Monitor {
         var network = node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
         return switch (dial) {
+            case CRAFTING_BACKLOG -> JOBS.read(network, tick).backlog();
+            case CRAFTING_ERRORS -> JOBS.read(network, tick).errors();
+            case SELECTED_ITEM_STOCK -> {
+                if (!(target instanceof StorageMonitorBlockEntity monitor)
+                        || !(node instanceof AbstractNetworkNode active && active.isActive())
+                        || !(monitor.getConfiguredResource() instanceof ItemResource key)) yield Reading.unavailable();
+                var storage = network.getComponent(StorageNetworkComponent.class);
+                if (monitor.isFuzzyMode() && storage instanceof FuzzyRootStorage fuzzy) {
+                    BigInteger total = BigInteger.ZERO;
+                    for (var match : fuzzy.getFuzzy(key)) total = total.add(BigInteger.valueOf(storage.get(match)));
+                    yield Reading.of(total);
+                }
+                yield Reading.of(storage.get(key));
+            }
+            case WIRELESS_RANGE -> {
+                if (!(target instanceof WirelessTransmitterBlockEntity transmitter)) yield Reading.unavailable();
+                var data = transmitter.getMenuData();
+                yield data.active() && data.range() >= 0 ? Reading.of(data.range()) : Reading.unavailable();
+            }
+            case CRAFTER_SLOTS -> {
+                if (!(containers.iterator().next() instanceof Autocrafter crafter)) yield Reading.unavailable();
+                var patterns = crafter.getPatternContainer();
+                int used = 0;
+                for (int slot = 0; slot < patterns.getContainerSize(); slot++)
+                    if (!patterns.getItem(slot).isEmpty()) used++;
+                yield Reading.of(used, patterns.getContainerSize());
+            }
+            case EXTERNAL_ITEM_STORAGE -> {
+                if (!(node instanceof ExternalStorageNetworkNode bridge) || !bridge.isActive()
+                        || !(bridge.getStorage() instanceof ExposedExternalStorage storage)
+                        || storage.getExternalStorageProvider() == null) yield Reading.unavailable();
+                var facing = AbstractDirectionalBlock.tryExtractDirection(target.getBlockState());
+                if (facing == null || !target.getLevel().hasChunkAt(target.getBlockPos().relative(facing)))
+                    yield Reading.unavailable();
+                yield EXTERNAL.read(storage, tick);
+            }
             case ITEM_INSERTION, ITEM_EXTRACTION, FLUID_INSERTION, FLUID_EXTRACTION ->
                     NetworkFlow.sample(network.getComponent(StorageNetworkComponent.class), target.getLevel(), dial);
             case NODE_ACTIVITY -> node instanceof AbstractNetworkNode active

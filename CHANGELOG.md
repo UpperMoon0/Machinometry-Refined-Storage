@@ -7,3 +7,5 @@
 - Added survival recipes with Refined Storage processors.
 - Added independent item and fluid transfer meters for both directions on all seven builds.
 - Added four drive gauges estimating time to fill or empty item and fluid disks.
+- Added Selected Item Stock, External Item Storage, Wireless Range and Crafter Slots.
+- Added Crafting Backlog and Crafting Errors for outstanding item orders and machine faults.

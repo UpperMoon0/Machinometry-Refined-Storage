@@ -97,6 +97,8 @@ public final class NetworkSmoke {
             crafter.getNode().getPatternInventory().setStackInSlot(0, pattern);
         } else if (age == 200) {
             INetwork network = ((ControllerTile) level.getBlockEntity(controller)).getNetwork();
+            check(Monitor.sample(level.getBlockEntity(controller.south()), age, Dial.CRAFTER_SLOTS)
+                    .value().intValueExact() == 1, "Incorrect occupied pattern slots");
             check(network.getCraftingManager().getPatterns().size() == 1, "Pattern not indexed");
             check(network.extractItem(new ItemStack(Items.STONE), 128, Action.PERFORM).getCount() == 128,
                     "Could not free crafting space");

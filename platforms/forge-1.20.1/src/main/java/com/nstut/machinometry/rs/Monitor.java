@@ -1,6 +1,17 @@
 package com.nstut.machinometry.rs;
 
 import com.nstut.machinometry.api.NetworkSamples;
+import com.refinedmods.refinedstorage.apiimpl.network.node.WirelessTransmitterNetworkNode;
+import com.refinedmods.refinedstorage.apiimpl.network.node.StorageMonitorNetworkNode;
+import com.refinedmods.refinedstorage.apiimpl.network.node.ExternalStorageNetworkNode;
+import com.refinedmods.refinedstorage.apiimpl.network.node.CrafterNetworkNode;
+import com.refinedmods.refinedstorage.blockentity.config.IType;
+import com.refinedmods.refinedstorage.apiimpl.storage.externalstorage.ItemExternalStorage;
+import com.refinedmods.refinedstorage.util.LevelUtils;
+import net.minecraftforge.items.IItemHandler;
+import com.refinedmods.refinedstorage.apiimpl.autocrafting.craftingmonitor.ErrorCraftingMonitorElement;
+import java.math.BigInteger;
+import com.refinedmods.refinedstorage.api.util.IComparer;
 import com.refinedmods.refinedstorage.api.network.security.ISecurityCardContainer;
 import com.nstut.machinometry.api.Reading;
 import com.refinedmods.refinedstorage.api.network.INetwork;
@@ -22,6 +33,30 @@ final class Monitor {
     private static final NetworkSamples<INetwork, Long> FLUID = new NetworkSamples<>(20, network ->
             network.getFluidStorageCache().getList().getStacks().stream().mapToLong(e -> e.getStack().getAmount()).sum());
 
+    // RS 1.x sums external slots in a signed int. Read the same sided handler without
+    // getStacks(), which also reinitializes the RS 1.12.4 transfer cache.
+    private static final NetworkSamples<IItemHandler, Reading> EXTERNAL = new NetworkSamples<>(1, handler -> {
+        BigInteger total = BigInteger.ZERO;
+        for (int i = 0; i < handler.getSlots(); i++) {
+            int count = handler.getStackInSlot(i).getCount();
+            if (count < 0) return Reading.unavailable();
+            total = total.add(BigInteger.valueOf(count));
+        }
+        return Reading.of(total);
+    });
+
+    private static final NetworkSamples<INetwork, Reading> BACKLOG = new NetworkSamples<>(10, network ->
+            Reading.of(network.getCraftingManager().getTasks().stream()
+                    .filter(task -> task.getRequested().getItem() != null)
+                    .map(task -> BigInteger.valueOf(task.getQuantity()))
+                    .reduce(BigInteger.ZERO, BigInteger::add)));
+
+    // Building monitor elements walks the recipe tree. Only request them for an installed alarm.
+    private static final NetworkSamples<INetwork, Reading> ERRORS = new NetworkSamples<>(20, network ->
+            Reading.of(network.getCraftingManager().getTasks().stream()
+                    .filter(task -> task.getCraftingMonitorElements().stream().anyMatch(ErrorCraftingMonitorElement.class::isInstance))
+                    .count()));
+
     private static final NetworkSamples<INetwork, Reading> PROGRESS = new NetworkSamples<>(10, network -> {
         var mean = network.getCraftingManager().getTasks().stream()
                 .mapToInt(task -> task.getCompletionPercentage()).average();
@@ -39,6 +74,44 @@ final class Monitor {
                 : node == null ? null : node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
         return switch (dial) {
+            case CRAFTING_BACKLOG -> BACKLOG.read(network, tick);
+            case CRAFTING_ERRORS -> ERRORS.read(network, tick);
+            case SELECTED_ITEM_STOCK -> {
+                if (!(node instanceof StorageMonitorNetworkNode) || !node.isActive()) yield Reading.unavailable();
+                StorageMonitorNetworkNode monitor = (StorageMonitorNetworkNode) node;
+                if (monitor.getType() != IType.ITEMS || monitor.getItemFilters().getStackInSlot(0).isEmpty())
+                    yield Reading.unavailable();
+                if (monitor.getCompare() != IComparer.COMPARE_NBT) {
+                    var filter = monitor.getItemFilters().getStackInSlot(0);
+                    BigInteger total = BigInteger.ZERO;
+                    for (var entry : network.getItemStorageCache().getList().getStacks(filter))
+                        total = total.add(BigInteger.valueOf(entry.getStack().getCount()));
+                    yield Reading.of(total);
+                }
+                yield Reading.of(monitor.getAmount());
+            }
+            case WIRELESS_RANGE -> {
+                if (!(node instanceof WirelessTransmitterNetworkNode) || !node.isActive()) yield Reading.unavailable();
+                int range = ((WirelessTransmitterNetworkNode) node).getRange();
+                yield range >= 0 ? Reading.of(range) : Reading.unavailable();
+            }
+            case CRAFTER_SLOTS -> {
+                if (!(node instanceof CrafterNetworkNode)) yield Reading.unavailable();
+                net.minecraftforge.items.IItemHandler patterns = ((CrafterNetworkNode) node).getPatternInventory();
+                int used = 0;
+                for (int slot = 0; slot < patterns.getSlots(); slot++)
+                    if (!patterns.getStackInSlot(slot).isEmpty()) used++;
+                yield Reading.of(used, patterns.getSlots());
+            }
+            case EXTERNAL_ITEM_STORAGE -> {
+                if (!(node instanceof ExternalStorageNetworkNode) || !node.isActive()) yield Reading.unavailable();
+                ExternalStorageNetworkNode bridge = (ExternalStorageNetworkNode) node;
+                if (bridge.getType() != IType.ITEMS || bridge.getItemStorages().size() != 1
+                        || bridge.getItemStorages().get(0).getClass() != ItemExternalStorage.class
+                        || !level.hasChunkAt(target.getBlockPos().relative(bridge.getDirection()))) yield Reading.unavailable();
+                IItemHandler handler = LevelUtils.getItemHandler(bridge.getFacingBlockEntity(), bridge.getDirection().getOpposite());
+                yield handler == null ? Reading.unavailable() : EXTERNAL.read(handler, tick);
+            }
             case ITEM_INSERTION, ITEM_EXTRACTION, FLUID_INSERTION, FLUID_EXTRACTION ->
                     NetworkFlow.sample(network, level, dial);
             case NODE_ACTIVITY -> Reading.of((controller ? network.canRun() : node.isActive()) ? 1 : 0, 1);

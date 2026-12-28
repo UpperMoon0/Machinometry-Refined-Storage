@@ -6,7 +6,7 @@ import static org.junit.Assert.*;
 
 public class DialTest {
     @Test public void controllerReturnSemantics() {
-        assertEquals(21, Dial.values().length);
+        assertEquals(27, Dial.values().length);
         assertEquals(11, NetworkFlow.accepted(true, 15, 4, false));
         assertEquals(4, NetworkFlow.accepted(false, 15, 4, false));
         assertEquals(15, NetworkFlow.accepted(true, 15, 0, false));

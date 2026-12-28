@@ -8,7 +8,7 @@ mod = 'machinometry_refined_storage'
 assets = root / 'shared/src/main/resources/assets' / mod
 dials = re.findall(r'^    ([A-Z_]+)\(', next((root/'shared/src/main').rglob('Dial.java')).read_text(), re.M)
 names = json.loads((assets / 'lang/en_us.json').read_text())
-assert len(dials) == 21
+assert len(dials) == 27
 for key in dials:
     name = key.lower()
     assert f'block.{mod}.{name}' in names
@@ -27,7 +27,7 @@ for key in dials:
         recipe = json.loads((data/mod/('recipe' if modern else 'recipes')/(name+'.json')).read_text())
         loot = json.loads((data/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json')).read_text())
         assert recipe['result']['id' if modern else 'item'] == loot['pools'][0]['entries'][0]['name'] == mod+':'+name
-print('All twenty-one dials, 252 variants, recipes and drops verified.')
+print('All twenty-seven dials, 324 variants, recipes and drops verified.')
 
 legacy = root/'platforms/forge-1.12.2/src/main'
 resources = legacy/'resources/assets'/mod
@@ -47,4 +47,4 @@ for key in dials:
         grid = [[recipe['key'].get(c) for c in row[::direction]] for row in recipe['pattern']]
         signature = json.dumps(grid, sort_keys=True)
         assert recipes.setdefault(signature, name) == name, (recipes[signature],name)
-print('Forge 1.12.2 has the same 21 instruments, 126 placement variants and distinct recipes.')
+print('Forge 1.12.2 has the same 27 instruments, 162 placement variants and distinct recipes.')

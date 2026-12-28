@@ -28,6 +28,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import java.util.List;
+import java.util.Optional;
+import com.refinedmods.refinedstorage.common.autocrafting.ProcessingPatternState;
+import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
+import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
+import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntity;
+import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterBlockEntity;
 
 final class NetworkFixture {
     private static Block gauge(Dial dial) {
@@ -163,31 +169,93 @@ final class NetworkFixture {
         var pattern = PatternGridBlockEntity.createPatternStack(PatternType.CRAFTING);
         var matrix = CraftingInput.ofPositioned(1, 1, List.of(Items.OAK_LOG.getDefaultInstance()));
         pattern.set(DataComponents.INSTANCE.getCraftingPatternState(), new CraftingPatternState(false, matrix));
-        // Test fixture only. RS 2.0.13 keeps this menu inventory package-private.
-        try {
-            var method = AutocrafterBlockEntity.class.getDeclaredMethod("getPatternContainer");
-            method.setAccessible(true);
-            ((net.minecraft.world.Container) method.invoke(crafter)).setItem(0, pattern);
-        } catch (ReflectiveOperationException failure) {
-            throw new AssertionError("Unable to seed the pattern inventory", failure);
-        }
+        var container = (com.refinedmods.refinedstorage.common.api.autocrafting.Autocrafter)
+                crafter.getContainerProvider().getContainers().iterator().next();
+        container.getPatternContainer().setItem(0, pattern);
         var output = new ItemResource(Items.OAK_PLANKS);
+        var iron = new ItemResource(Items.IRON_INGOT);
+        var ore = new ItemResource(Items.IRON_ORE);
+        var display = machine.west().south();
+        helper.setBlock(display, blocks.getStorageMonitor());
+        var monitor = (StorageMonitorBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(display));
+        var antenna = machine.west().above();
+        helper.setBlock(antenna, blocks.getWirelessTransmitter().getDefault().rotated(Direction.DOWN));
+        var transmitter = (WirelessTransmitterBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(antenna));
+        var bridge = machine.west().below().south();
+        var barrel = bridge.south();
+        helper.setBlock(barrel, net.minecraft.world.level.block.Blocks.BARREL);
+        var inventory = (net.minecraft.world.Container) helper.getLevel().getBlockEntity(helper.absolutePos(barrel));
+        inventory.setItem(0, new net.minecraft.world.item.ItemStack(Items.DIAMOND, 7));
+        helper.setBlock(bridge, blocks.getExternalStorage().getDefault().rotated(Direction.SOUTH));
+        var external = helper.getLevel().getBlockEntity(helper.absolutePos(bridge));
         helper.startSequence().thenWaitUntil(() -> {
             helper.assertTrue(probe.reading().available(), "Waiting for the network");
             var network = crafter.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+            var tick = helper.getLevel().getGameTime();
+            var range = Monitor.sample(transmitter, tick, Dial.WIRELESS_RANGE);
+            helper.assertTrue(range.available() && range.value().intValueExact() == transmitter.getMenuData().range(),
+                    "Wireless range missing");
+            var stock = Monitor.sample(external, tick, Dial.EXTERNAL_ITEM_STORAGE);
+            helper.assertTrue(stock.available() && stock.value().intValueExact() == 7, "External barrel count missing");
+            helper.assertTrue(!Monitor.sample(monitor, tick, Dial.SELECTED_ITEM_STOCK).available(), "Unset filter read as zero");
+            var slots = Monitor.sample(crafter, helper.getLevel().getGameTime(), Dial.CRAFTER_SLOTS);
+            helper.assertTrue(slots.available() && slots.value().intValueExact() == 1
+                    && slots.capacity().intValueExact() == container.getPatternContainer().getContainerSize(),
+                    "Incorrect occupied pattern slots");
+            for (var dial : List.of(Dial.SELECTED_ITEM_STOCK, Dial.WIRELESS_RANGE, Dial.EXTERNAL_ITEM_STORAGE))
+                helper.assertTrue(!Monitor.sample(crafter, helper.getLevel().getGameTime(), dial).available(),
+                        "Wrong target accepted by " + dial);
             var crafting = network.getComponent(AutocraftingNetworkComponent.class);
             helper.assertTrue(!crafting.getPatternsByOutput(output).isEmpty(), "Pattern not indexed");
         }).thenExecute(() -> {
             var network = crafter.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
             var storage = network.getComponent(StorageNetworkComponent.class);
+            // Only the menu has write access to this native filter. Avoid a synthetic client in the test server.
+            try {
+                var field = StorageMonitorBlockEntity.class.getDeclaredField("filter");
+                field.setAccessible(true);
+                ((FilterWithFuzzyMode) field.get(monitor)).getFilterContainer().set(0, new ResourceAmount(output, 1));
+            } catch (ReflectiveOperationException failure) {
+                throw new AssertionError("Could not configure storage monitor", failure);
+            }
+            var before = Monitor.sample(monitor, helper.getLevel().getGameTime(), Dial.SELECTED_ITEM_STOCK);
+            helper.assertTrue(before.available() && before.value().signum() == 0, "Missing configured zero");
             long inserted = storage.insert(new ItemResource(Items.OAK_LOG), 16, Action.EXECUTE, Actor.EMPTY);
             helper.assertTrue(inserted == 16, "Storage rejected logs");
             network.getComponent(AutocraftingNetworkComponent.class).startTask(output, 64, Actor.EMPTY, false, CancellationToken.NONE);
-        }).thenWaitUntil(() -> helper.assertTrue(probe.reading().value().intValueExact() == 1, "No active task"))
+        }).thenWaitUntil(() -> {
+            helper.assertTrue(probe.reading().value().intValueExact() == 1, "No active task");
+            var tick = helper.getLevel().getGameTime();
+            var queued = Monitor.sample(crafter, tick, Dial.CRAFTING_BACKLOG);
+            var errors = Monitor.sample(crafter, tick, Dial.CRAFTING_ERRORS);
+            helper.assertTrue(queued.available() && queued.value().intValueExact() == 64, "Wrong job quantity");
+            helper.assertTrue(errors.available() && errors.value().signum() == 0, "Unexpected machine error");
+        })
           .thenWaitUntil(() -> {
               var network = crafter.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
               helper.assertTrue(network.getComponent(StorageNetworkComponent.class).get(output) == 64, "Output incomplete");
+              var after = Monitor.sample(monitor, helper.getLevel().getGameTime(), Dial.SELECTED_ITEM_STOCK);
+              helper.assertTrue(after.available() && after.value().intValueExact() == 64, "Wrong selected stock");
               helper.assertTrue(probe.reading().available() && probe.reading().value().signum() == 0, "Stale task");
+          }).thenExecute(() -> {
+              // The processing face points down into air. RS reports an absent machine for this job.
+              var processing = PatternGridBlockEntity.createPatternStack(PatternType.PROCESSING);
+              var input = new ProcessingPatternState.ProcessingIngredient(new ResourceAmount(ore, 1), List.of());
+              processing.set(DataComponents.INSTANCE.getProcessingPatternState(), new ProcessingPatternState(
+                      List.of(Optional.of(input)), List.of(Optional.of(new ResourceAmount(iron, 1)))));
+              container.getPatternContainer().setItem(1, processing);
+          }).thenWaitUntil(() -> {
+              var network = crafter.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+              var crafting = network.getComponent(AutocraftingNetworkComponent.class);
+              helper.assertTrue(!crafting.getPatternsByOutput(iron).isEmpty(), "Processing pattern missing");
+          }).thenExecute(() -> {
+              var network = crafter.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
+              network.getComponent(StorageNetworkComponent.class).insert(ore, 1, Action.EXECUTE, Actor.EMPTY);
+              network.getComponent(AutocraftingNetworkComponent.class)
+                      .startTask(iron, 1, Actor.EMPTY, false, CancellationToken.NONE);
+          }).thenWaitUntil(() -> {
+              var errors = Monitor.sample(crafter, helper.getLevel().getGameTime(), Dial.CRAFTING_ERRORS);
+              helper.assertTrue(errors.available() && errors.value().intValueExact() == 1, "Missing machine not reported");
           }).thenSucceed();
     }
 }

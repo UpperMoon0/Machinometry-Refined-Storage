@@ -1,7 +1,7 @@
 # Machinometry: Refined Storage
 
 Check how many crafting jobs are running, see when a drive fills up, and watch
-your network’s energy reserve from the factory floor. Twenty-one physical instruments
+your network’s energy reserve from the factory floor. Twenty-seven physical instruments
 read existing Refined Storage machines without adding a cable or controller.
 
 [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
@@ -39,6 +39,12 @@ only. The inspection view retains the full number.
 | Device Counter | Graph entries, including infrastructure | 64 |
 | Energy Reserve | Reported stored FE | Reported capacity |
 | Energy Demand | Legacy network demand or summed active node costs on modern networks | 256 FE/t |
+| Selected Item Stock | Network count for the item configured on the attached Storage Monitor | 65,536 items |
+| External Item Storage | Items reported through one External Storage connection | 65,536 items |
+| Wireless Range | Active Wireless Transmitter’s upgraded range | 64 blocks |
+| Crafter Slots | Occupied pattern slots in the adjacent Crafter or Autocrafter | Local pattern slots |
+| Crafting Backlog | Original item quantities requested by currently listed jobs | 1,024 items |
+| Crafting Errors | Jobs reporting one or more missing, locked or rejecting machines | 1 job |
 | Item Stock | Items visible in the network storage view | 65,536 items |
 | Fluid Stock | Fluid visible in the network storage view | 256,000 mB |
 | Item Disk Capacity | Stored items in standard item disks in this drive | Sum of finite item capacities |
@@ -56,6 +62,22 @@ only. The inspection view retains the full number.
 | Crafting Monitor | Tasks reported by the crafting service | 8 |
 | Crafting Progress | Arithmetic mean of the task percentages, each job weighted equally | 100% |
 | Pattern Index | Entries in the network pattern collection | 128 |
+
+Set a Storage Monitor to oak planks, then attach Selected Item Stock to a
+free side. The gauge follows the monitor’s comparison settings. An empty
+filter, fluid filter or inactive monitor hides the needle. A configured item
+with no stock reads zero. To check one barrel, place External Item Storage on
+its External Storage connection. On older networks switch that connection to
+item mode and use the standard item provider. Custom providers on Refined
+Storage 1.x are unavailable. The reading follows the attached storage’s own view, so avoid
+adding it to the network total.
+
+Wireless Range shows the transmitter’s reach in blocks while active. Check
+the player’s distance and permissions separately. Crafter Slots measures
+pattern space. Crafting Backlog counts a request for 64 planks as 64 items
+until the job leaves the list, even if some planks are already made. It skips
+fluid jobs. Crafting Errors counts each affected job once and clears when
+Refined Storage drops the error. Slow progress alone never triggers this alarm.
 
 Transfer meters need 20 complete game ticks of observation before showing
 a rate. They measure successful network requests in each direction, including

@@ -7,6 +7,12 @@ import java.math.BigDecimal;
 import java.util.Locale;
 
 enum Dial {
+    SELECTED_ITEM_STOCK("items", 65536),
+    WIRELESS_RANGE("blocks", 64),
+    CRAFTER_SLOTS("slots", 9),
+    EXTERNAL_ITEM_STORAGE("items", 65536),
+    CRAFTING_BACKLOG("items", 1024),
+    CRAFTING_ERRORS("tasks", 1),
     NODE_ACTIVITY("active", 1),
     DEVICE_COUNTER("nodes", 64),
     ENERGY_RESERVE(StorageInstruments.ENERGY_UNIT, 100000),

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "PSP",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "refinedstorage:improved_processor"
+    },
+    "S": {
+      "item": "minecraft:chest_minecart"
+    }
+  },
+  "result": {
+    "item": "machinometry_refined_storage:external_item_storage"
+  }
+}

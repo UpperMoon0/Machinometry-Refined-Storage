@@ -6,7 +6,7 @@ client, server, crafting and coexistence acceptance yet.
 
 | Minecraft | Loader | Refined Storage | Status |
 | --- | --- | --- | --- |
-| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 21 instruments |
+| 1.12.2 | Forge 14.23.5.2864 | [1.6.16](https://github.com/refinedmods/refinedstorage/tree/v1.6.16), [wEzhu0F6](https://modrinth.com/mod/refined-storage/version/wEzhu0F6) | Java 8 candidate, 27 instruments |
 | 1.16.5 | Forge 36.2.42 | [1.9.18](https://github.com/refinedmods/refinedstorage/tree/v1.9.18), [ubJGKwUA](https://modrinth.com/mod/refined-storage/version/ubJGKwUA) | Java 8 runtime candidate, integrated server fixture passed |
 | 1.20.1 | Forge 47.3.12 | [1.12.4](https://github.com/refinedmods/refinedstorage/tree/v1.12.4), ZITLFjjf | Java 17 candidate |
 | 1.20.1 | Fabric | — | No official release in the catalogue |
@@ -37,6 +37,14 @@ network owns one rolling buffer per requested direction and resource class.
 An expired subscription requires another complete observation interval.
 
 ## Live checks
+
+The expanded NeoForge 1.21.1 fixture used a creative controller, a 1k
+item store, an Autocrafter, a Wireless Transmitter, a Storage Monitor and an
+External Storage connection to a barrel holding seven diamonds. It checked
+the six additional dials, including an unset filter, a configured zero and
+64 planks after crafting. A separate processing order with no attached machine
+triggered the Crafting Errors alarm. Other live results below cover earlier
+versions of the fixture unless stated otherwise.
 
 The three required Forge 1.20.1 server GameTests passed. Alongside transfer
 and reserve checks, a real crafter converted 16 oak logs to 64 planks. The

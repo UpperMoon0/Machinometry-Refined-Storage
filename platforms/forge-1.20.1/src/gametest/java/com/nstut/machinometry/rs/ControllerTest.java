@@ -137,6 +137,10 @@ public final class ControllerTest {
             helper.assertTrue(network.getCraftingManager().request(machine, output, 64) != null, "Craft request rejected");
         }).thenWaitUntil(() -> {
             helper.assertTrue(jobs.reading().available() && jobs.reading().value().intValueExact() == 1, "No active task");
+            var queued = Monitor.sample(machine, helper.getLevel().getGameTime(), Dial.CRAFTING_BACKLOG);
+            var errors = Monitor.sample(machine, helper.getLevel().getGameTime(), Dial.CRAFTING_ERRORS);
+            helper.assertTrue(queued.available() && queued.value().intValueExact() == 64, "Wrong job quantity");
+            helper.assertTrue(errors.available() && errors.value().signum() == 0, "Unexpected machine error");
             var progress = Monitor.sample(machine, helper.getLevel().getGameTime(), Dial.CRAFTING_PROGRESS);
             helper.assertTrue(progress.available() && progress.value().signum() > 0
                     && progress.value().intValue() < 100, "No intermediate crafting progress");
@@ -148,6 +152,9 @@ public final class ControllerTest {
                   "Removed network still visible"))
           .thenExecute(() -> machine(helper, controller, "creative_controller"))
           .thenWaitUntil(() -> {
+              var slots = Monitor.sample(helper.getLevel().getBlockEntity(helper.absolutePos(crafter)),
+                      helper.getLevel().getGameTime(), Dial.CRAFTER_SLOTS);
+              helper.assertTrue(slots.available() && slots.value().intValueExact() == 1, "Pattern slots not restored");
               helper.assertTrue(recipes.reading().available() && recipes.reading().value().intValueExact() == 1, "Pattern not restored");
               helper.assertTrue(jobs.reading().available() && jobs.reading().value().signum() == 0, "Stale task after reconnect");
           }).thenSucceed();

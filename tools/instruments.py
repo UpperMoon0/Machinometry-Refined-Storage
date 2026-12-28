@@ -7,6 +7,16 @@ mod = 'machinometry_refined_storage'
 assets = root / 'shared/src/main/resources/assets' / mod
 names = ['node_activity','device_counter','energy_reserve','item_stock','fluid_stock','crafting_monitor','pattern_index','disk_occupancy','saturation_alarm','crafting_progress','energy_demand','item_disk_capacity','fluid_disk_capacity','item_insertion','item_extraction','fluid_insertion','fluid_extraction']
 parts = ['redstone_torch','comparator','redstone_block','chest','bucket','crafting_table','book','hopper','redstone_lamp','clock','repeater','barrel','cauldron','dropper','dispenser','glass_bottle','piston']
+local_parts = {
+    'crafting_backlog': 'bookshelf',
+    'crafting_errors': 'tripwire_hook',
+    'selected_item_stock': 'item_frame',
+    'wireless_range': 'ender_pearl',
+    'crafter_slots': 'paper',
+    'external_item_storage': 'chest_minecart',
+}
+names.extend(local_parts)
+parts.extend(local_parts.values())
 labels = {}
 
 
@@ -40,3 +50,16 @@ for i, name in enumerate(names):
             keys['T'] = {'item': 'minecraft:' + timer}
         write((root/'shared/modern/resources/data' if modern else root/'platforms'/target/'src/main/resources/data')/mod/('recipe' if modern else 'recipes')/(name+'.json'), recipe)
 write(assets/'lang/en_us.json',labels)
+
+legacy = root/'platforms/forge-1.12.2/src/main/resources/assets'/mod
+language = legacy/'lang/en_us.lang'
+lines = [line for line in language.read_text().splitlines() if not any('.'+key+'.name=' in line for key in local_parts)]
+for name, part in local_parts.items():
+    recipe = json.loads((legacy/'recipes/item_stock.json').read_text())
+    recipe['key']['S']['item'] = 'minecraft:'+part
+    recipe['result']['item'] = mod+':'+name
+    write(legacy/'recipes'/(name+'.json'),recipe)
+    state = (legacy/'blockstates/item_stock.json').read_text().replace(':item_stock', ':'+name)
+    (legacy/'blockstates'/(name+'.json')).write_text(state)
+    lines.append('tile.'+mod+'.'+name+'.name='+labels['block.'+mod+'.'+name])
+language.write_text('\n'.join(lines)+'\n')
