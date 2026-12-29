@@ -1,0 +1,44 @@
+group = 'com.nstut'
+version = '0.0.1'
+base { archivesName = rootProject.name }
+java { withSourcesJar() }
+sourceSets {
+    main.java.srcDir '../../shared/src/main/java'
+    main.resources.srcDir '../../shared/src/main/resources'
+    test.java.srcDir '../../shared/src/test/java'
+}
+ext.machinometryVersion = providers.gradleProperty('machinometryVersion').getOrElse('0.1.0')
+repositories {
+    if (project.hasProperty('machinometryRepository')) {
+        maven {
+            url = uri(project.property('machinometryRepository'))
+            content { includeGroup 'com.nstut' }
+        }
+    } else {
+        mavenLocal { content { includeGroup 'com.nstut' } }
+        maven { url = 'https://nstut.cloud/maven'; content { includeGroup 'com.nstut' } }
+    }
+    mavenCentral()
+    maven { url = "https://api.modrinth.com/maven"; content { includeGroup "maven.modrinth" } }
+}
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test { useJUnitPlatform() }
+jar {
+    from('../../LICENSE')
+    manifest.attributes('Implementation-Version': project.version)
+}
+publishing {
+    publications {
+        mod(MavenPublication) {
+            artifact(tasks.findByName('remapJar') ?: tasks.jar)
+            artifact(tasks.findByName('remapSourcesJar') ?: tasks.sourcesJar)
+        }
+    }
+}
+tasks.withType(Jar).configureEach {
+    exclude '**/NetworkFixture.*', '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
+            '**/structures/bench.nbt', '**/structure/empty.nbt'
+}

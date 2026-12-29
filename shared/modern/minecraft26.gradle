@@ -1,0 +1,43 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+dependencies {
+    compileOnly "org.apiguardian:apiguardian-api:1.1.2"
+    testImplementation "com.google.code.gson:gson:2.13.2"
+}
+sourceSets.main.java.srcDir '../../shared/modern/java'
+sourceSets.test.java.srcDir '../../shared/modern/test/java'
+sourceSets.test.java.srcDir '../../shared/modern/test26/java'
+sourceSets.main.resources.srcDir '../../shared/modern/resources'
+sourceSets.main.resources.exclude 'data/*/recipe/**'
+
+// Keep one set of recipes and pixel-matched geometry across supported versions.
+def recipes = file('../../shared/modern/resources/data/machinometry_refined_storage/recipe')
+def models = file('../../shared/src/main/resources/assets/machinometry_refined_storage/models/item')
+def generated = layout.buildDirectory.dir('generated/rs26')
+def adaptResources = tasks.register('adaptResources') {
+    inputs.dir recipes
+    inputs.dir models
+    outputs.dir generated
+    doLast {
+        def output = generated.get().asFile
+        output.deleteDir()
+        def writeJson = { String path, value ->
+            def file = new File(output, path)
+            file.parentFile.mkdirs()
+            file.text = JsonOutput.toJson(value)
+        }
+        recipes.eachFileMatch(~/.*\.json/) { source ->
+            def recipe = new JsonSlurper().parse(source)
+            recipe.key = recipe.key.collectEntries { symbol, ingredient -> [(symbol): ingredient.item] }
+            writeJson("data/machinometry_refined_storage/recipe/${source.name}", recipe)
+        }
+        models.eachFileMatch(~/.*\.json/) { source ->
+            def model = new JsonSlurper().parse(source)
+            writeJson("assets/machinometry_refined_storage/items/${source.name}",
+                    [model: [type: 'minecraft:model', model: model.parent]])
+        }
+    }
+}
+processResources { from adaptResources }

@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="machinometry_refined_storage"
+version="${file.jarVersion}"
+displayName="Machinometry: Refined Storage"
+logoFile="assets/machinometry_refined_storage/logo.png"
+description="Read network inventory, energy and crafting activity from dedicated factory dials."
+
+[[dependencies.machinometry_refined_storage]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.machinometry_refined_storage]]
+modId="forge"
+mandatory=true
+versionRange="[47.3.12,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.machinometry_refined_storage]]
+modId="machinometry"
+mandatory=true
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.machinometry_refined_storage]]
+modId="refinedstorage"
+mandatory=true
+versionRange="[1.12.4,)"
+ordering="AFTER"
+side="BOTH"

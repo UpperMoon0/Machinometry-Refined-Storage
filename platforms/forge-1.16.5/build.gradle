@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.43'
+}
+apply from: '../../shared/common.gradle'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.16.5'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            args "--mixin", "machinometry_refined_storage.mixins.json"
+            mods { machinometry_refined_storage { source sourceSets.main } }
+        }
+        client {}
+        server {}
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
+    implementation fg.deobf("com.nstut:machinometry-forge-1.16.5:${machinometryVersion}") { transitive = false }
+    implementation fg.deobf('maven.modrinth:refined-storage:ubJGKwUA') // 1.9.18
+}
+jar {
+    manifest.attributes('MixinConfigs': 'machinometry_refined_storage.mixins.json')
+    finalizedBy 'reobfJar'
+}
+compileJava { options.release = 8; options.compilerArgs += ['-proc:none'] }
+sourceSets.main.java.exclude { f ->
+    f.name == 'NetworkFlow.java' && f.file.toPath().startsWith(file('../../shared/src/main/java').toPath())
+}
+processResources { from('../forge-1.20.1/src/main/resources') { include 'data/**' } }
+processResources {
+    filesMatching('machinometry_refined_storage.mixins.json') { filter { it.replace('JAVA_17','JAVA_8') } }
+}
+tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
+tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
+tasks.withType(JavaExec).matching { it.name in ['runClient', 'runServer'] }.configureEach {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(8) }
+}
+if (providers.gradleProperty('smoke').isPresent()) {
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    minecraft.runs.client {
+        workingDirectory project.file('build/smoke')
+        property 'machinometry_refined_storage.smoke', 'true'
+    }
+    minecraft.runs.server {
+        workingDirectory project.file('build/server-smoke')
+        property 'machinometry_refined_storage.smoke', 'true'
+        args 'nogui'
+    }
+    tasks.withType(Jar).configureEach { exclude '**/NetworkSmoke*', '**/ClientSmoke*' }
+}
