@@ -20,6 +20,6 @@ Shows the network count for the selected item using the monitor’s comparison s
 
 ## Try it
 
-Right-click the dial with an empty hand to open settings. Set the alarm threshold and choose which faces send power. Turn the alarm off to keep only the comparator output.
+Right-click the dial to open settings. Set the alarm threshold and choose which faces send power. Turn the alarm off to keep only the comparator output.
 
 <Recipe id="machinometry_refined_storage:selected_item_stock" />

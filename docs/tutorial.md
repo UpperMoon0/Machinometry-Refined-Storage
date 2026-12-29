@@ -17,7 +17,7 @@ If your Gauge Configurator supports target selection, build a row of dials withi
 3. Insert 64 cobblestone through the Grid. If the disk was empty and the network has no other storage, the item count rises to 64. Occupancy stays at one disk.
 4. Add **Full Disk Indicator** to the drive. Fill the disk. The alarm now sees one full disk out of one. Install a second empty disk and the fraction becomes one out of two, even if the new disk is much larger.
 
-For a warning at 80% of **item space**, use Item Disk Capacity Gauge. Right-click with an empty hand to open settings. Set the threshold to 80% and select **Apply** if shown. Place a redstone lamp beside the dial. Keep its signal clear of the Controller’s redstone input.
+For a warning at 80% of **item space**, use Item Disk Capacity Gauge. Right-click to open settings. Set the threshold to 80% and select **Apply** if shown. Place a redstone lamp beside the dial. Keep its signal clear of the Controller’s redstone input.
 
 ## 2. Watch one item from another room
 

@@ -32,7 +32,7 @@ on a controller and a Full Disk Indicator directly on a disk drive. In a mixed
 drive the alarm counts disks, so a large fluid disk and a small item disk
 each contribute one slot.
 
-Right-click with an empty hand to open settings. Set the alarm threshold
+Right-click to open settings. Set the alarm threshold
 and choose which faces send power. The threshold survives a restart. The
 comparator gives 0–15 across the displayed scale. The enabled warning lamp and
 redstone output turn on at the threshold. Nominal scales limit needle travel

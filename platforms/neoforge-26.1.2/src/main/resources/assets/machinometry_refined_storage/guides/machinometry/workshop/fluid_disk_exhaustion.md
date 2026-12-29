@@ -20,6 +20,6 @@ Estimates seconds until the fluid disks fill from ten seconds of net fluid growt
 
 ## Try it
 
-Right-click the dial with an empty hand to open settings. Set the alarm threshold and choose which faces send power. Turn the alarm off to keep only the comparator output.
+Right-click the dial to open settings. Set the alarm threshold and choose which faces send power. Turn the alarm off to keep only the comparator output.
 
 <Recipe id="machinometry_refined_storage:fluid_disk_exhaustion" />

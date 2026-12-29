@@ -11,7 +11,7 @@ Follow a Storage Monitor’s item filter, check one external inventory or read
 the range of a wireless transmitter. Check your crafter’s pattern slots,
 track item requests and wire an alarm for jobs reporting a machine fault.
 
-Right-click with an empty hand to open settings. Set a threshold, then
+Right-click to open settings. Set a threshold, then
 wire the warning output to a lamp or read the dial with a
 comparator. The instruments observe the machines behind them without joining
 the network.
