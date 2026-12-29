@@ -129,10 +129,8 @@ final class Monitor {
                     yield Reading.unavailable();
                 if (monitor.getCompare() != IComparer.COMPARE_NBT) {
                     var filter = monitor.getItemFilters().getStackInSlot(0);
-                    BigInteger total = BigInteger.ZERO;
-                    for (var entry : network.getItemStorageCache().getList().getStacks(filter))
-                        total = total.add(BigInteger.valueOf(entry.getStack().getCount()));
-                    yield Reading.of(total);
+                    yield SelectedStock.sum(network.getItemStorageCache().getList().getStacks(filter),
+                            entry -> entry.getStack().getCount());
                 }
                 yield Reading.of(monitor.getAmount());
             }

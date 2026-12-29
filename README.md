@@ -69,7 +69,7 @@ only. The numeric reading retains the full value.
 | Pattern Counter | Entries in the network pattern collection | 128 |
 
 Set a Storage Monitor to oak planks, then attach Selected Item Stock Gauge to a
-free side. The gauge follows the monitor’s comparison settings. An empty
+free side. The gauge sums all variants that match the monitor’s comparison settings. An empty
 filter, fluid filter or inactive monitor hides the needle. A configured item
 with no stock reads zero. To check one barrel, place External Item Storage Gauge on
 its External Storage connection. On older networks switch that connection to

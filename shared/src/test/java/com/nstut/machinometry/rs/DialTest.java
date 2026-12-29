@@ -5,6 +5,15 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DialTest {
+    @Test public void selectedStockCountsEveryMatchingVariant() {
+        java.util.List<Long> variants = Arrays.asList(12L, -1L, 30L);
+        assertEquals(42, SelectedStock.sum(variants, n -> n > 0 ? n : 0).value().intValueExact());
+        assertEquals(0, SelectedStock.sum(variants, n -> 0).value().signum());
+        assertFalse(SelectedStock.sum(variants, n -> n).available());
+        assertEquals("9223372036854775808", SelectedStock.sum(Arrays.asList(Long.MAX_VALUE, 1L),
+                n -> n).value().toPlainString());
+    }
+
     @Test void capacityPreservesPrecisionAndRejectsUnlimitedOrUnknown() {
         var totals = new Dial.DiskTotals();
         assertFalse(totals.reading().available());

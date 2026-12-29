@@ -13,6 +13,7 @@ import com.raoulvdberge.refinedstorage.util.WorldUtils;
 import net.minecraftforge.items.IItemHandler;
 import com.raoulvdberge.refinedstorage.apiimpl.autocrafting.craftingmonitor.CraftingMonitorElementError;
 import java.math.BigInteger;
+import com.raoulvdberge.refinedstorage.api.util.IComparer;
 import com.raoulvdberge.refinedstorage.api.network.security.ISecurityCardContainer;
 import com.nstut.machinometry.api.Reading;
 import com.raoulvdberge.refinedstorage.api.network.INetwork;
@@ -127,7 +128,13 @@ final class Monitor {
                 NetworkNodeStorageMonitor monitor = (NetworkNodeStorageMonitor) node;
                 if (monitor.getItemFilters().getStackInSlot(0).isEmpty())
                     return Reading.unavailable();
-                return Reading.of(monitor.getAmount());
+                int flags = monitor.getCompare();
+                if (flags == (IComparer.COMPARE_DAMAGE | IComparer.COMPARE_NBT)) return Reading.of(monitor.getAmount());
+                // RS 1.6.16 has no getStacks(filter), and getAmount() stops at the first match.
+                net.minecraft.item.ItemStack filter = monitor.getItemFilters().getStackInSlot(0);
+                IComparer comparer = API.instance().getComparer();
+                return SelectedStock.sum(network.getItemStorageCache().getList().getStacks(),
+                        stack -> comparer.isEqual(stack, filter, flags) ? stack.getCount() : 0);
             }
             case WIRELESS_RANGE: {
                 if (!(node instanceof NetworkNodeWirelessTransmitter) || !node.canUpdate()) return Reading.unavailable();

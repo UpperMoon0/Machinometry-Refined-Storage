@@ -103,3 +103,4 @@ jar { manifest { attributes 'FMLCorePlugin': 'com.nstut.machinometry.rs.core.Loa
 
 compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/rs/DiskForecast.java') }
 compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/rs/HousingModels.java') }
+compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/rs/SelectedStock.java') }

@@ -13,6 +13,7 @@ import com.refinedmods.refinedstorage.util.WorldUtils;
 import net.minecraftforge.items.IItemHandler;
 import com.refinedmods.refinedstorage.apiimpl.autocrafting.craftingmonitor.ErrorCraftingMonitorElement;
 import java.math.BigInteger;
+import com.refinedmods.refinedstorage.api.util.IComparer;
 import com.refinedmods.refinedstorage.api.network.security.ISecurityCardContainer;
 import com.nstut.machinometry.api.Reading;
 import com.refinedmods.refinedstorage.api.network.INetwork;
@@ -127,7 +128,10 @@ final class Monitor {
                 StorageMonitorNetworkNode monitor = (StorageMonitorNetworkNode) node;
                 if (monitor.getType() != IType.ITEMS || monitor.getItemFilters().getStackInSlot(0).isEmpty())
                     return Reading.unavailable();
-                return Reading.of(monitor.getAmount());
+                if (monitor.getCompare() == IComparer.COMPARE_NBT) return Reading.of(monitor.getAmount());
+                net.minecraft.item.ItemStack filter = monitor.getItemFilters().getStackInSlot(0);
+                return SelectedStock.sum(network.getItemStorageCache().getList().getStacks(filter),
+                        entry -> entry.getStack().getCount());
             }
             case WIRELESS_RANGE: {
                 if (!(node instanceof WirelessTransmitterNetworkNode) || !node.isActive()) return Reading.unavailable();

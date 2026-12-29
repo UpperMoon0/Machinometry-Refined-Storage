@@ -160,9 +160,7 @@ final class Monitor {
                         || !(monitor.getConfiguredResource() instanceof ItemResource key)) yield Reading.unavailable();
                 var storage = network.getComponent(StorageNetworkComponent.class);
                 if (monitor.isFuzzyMode() && storage instanceof FuzzyRootStorage fuzzy) {
-                    BigInteger total = BigInteger.ZERO;
-                    for (var match : fuzzy.getFuzzy(key)) total = total.add(BigInteger.valueOf(storage.get(match)));
-                    yield Reading.of(total);
+                    yield SelectedStock.sum(fuzzy.getFuzzy(key), match -> storage.get(match));
                 }
                 yield Reading.of(storage.get(key));
             }
