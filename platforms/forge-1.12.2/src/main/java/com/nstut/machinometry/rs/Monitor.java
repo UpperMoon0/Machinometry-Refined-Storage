@@ -1,5 +1,7 @@
 package com.nstut.machinometry.rs;
 
+import com.nstut.machinometry.api.ProbeBlock;
+
 import com.nstut.machinometry.api.NetworkSamples;
 import com.raoulvdberge.refinedstorage.apiimpl.network.node.NetworkNodeWirelessTransmitter;
 import com.raoulvdberge.refinedstorage.apiimpl.network.node.NetworkNodeStorageMonitor;
@@ -73,6 +75,38 @@ final class Monitor {
                 .mapToInt(task -> task.getCompletionPercentage()).average();
         return mean.isPresent() ? Reading.of(mean.getAsDouble(), 100) : Reading.unavailable();
     });
+
+    // Keep block registration out of the server-independent security checks.
+    static final class Blocks {
+        static ProbeBlock create(Dial dial) {
+            return new ProbeBlock(dial.instrument, (level, pos, face) ->
+                    Monitor.sample(level.getTileEntity(pos), level.getTotalWorldTime(), dial)) {
+                public boolean acceptsTarget(net.minecraft.world.WorldServer level,
+                                             net.minecraft.util.math.BlockPos pos, net.minecraft.util.EnumFacing face) {
+                    return Monitor.accepts(level, level.getTileEntity(pos), dial);
+                }
+            };
+        }
+    }
+
+    // Validate the node type without requesting a forecast, enumerating the network or subscribing to transfers.
+    private static boolean accepts(net.minecraft.world.WorldServer level, TileEntity target, Dial dial) {
+        boolean controller = target instanceof TileController;
+        if (!controller && !(target instanceof TileNode<?>)) return false;
+        com.raoulvdberge.refinedstorage.api.network.node.INetworkNode node = controller ? null : API.instance().getNetworkNodeManager(level).getNode(target.getPos());
+        switch (dial) {
+            case SELECTED_ITEM_STOCK: return node instanceof NetworkNodeStorageMonitor;
+            case WIRELESS_RANGE: return node instanceof NetworkNodeWirelessTransmitter;
+            case CRAFTER_SLOTS: return node instanceof NetworkNodeCrafter;
+            case EXTERNAL_ITEM_STORAGE: return node instanceof NetworkNodeExternalStorage;
+            case ITEM_DISK_EXHAUSTION: case ITEM_DISK_DEPLETION:
+            case FLUID_DISK_EXHAUSTION: case FLUID_DISK_DEPLETION:
+            case ITEM_DISK_CAPACITY: case FLUID_DISK_CAPACITY:
+            case DISK_OCCUPANCY: case SATURATION_ALARM:
+                return node instanceof NetworkNodeDiskDrive;
+            default: return controller || node != null;
+        }
+    }
 
     static Reading sample(TileEntity target, long tick, Dial dial) {
         if (target == null || target.isInvalid() || !(target.getWorld() instanceof WorldServer))

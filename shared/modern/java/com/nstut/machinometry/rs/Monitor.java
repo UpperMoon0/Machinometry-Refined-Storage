@@ -1,5 +1,7 @@
 package com.nstut.machinometry.rs;
 
+import com.nstut.machinometry.api.ProbeBlock;
+
 import com.nstut.machinometry.api.NetworkSamples;
 import com.refinedmods.refinedstorage.api.network.security.SecurityDecisionProvider;
 import com.nstut.machinometry.api.Reading;
@@ -105,6 +107,40 @@ final class Monitor {
     });
     private static final NetworkSamples<Network, Integer> PATTERNS = new NetworkSamples<>(20,
             network -> network.getComponent(AutocraftingNetworkComponent.class).getPatterns().size());
+
+    // Keep block registration out of the server-independent security checks.
+    static final class Blocks {
+        static ProbeBlock create(Dial dial) {
+            return new ProbeBlock(dial.instrument, (level, pos, face) ->
+                    Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), dial)) {
+                public boolean acceptsTarget(net.minecraft.server.level.ServerLevel level,
+                                             net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face) {
+                    return Monitor.accepts(level, level.getBlockEntity(pos), dial);
+                }
+            };
+        }
+    }
+
+    // Validate the node type without requesting a forecast, enumerating the network or subscribing to transfers.
+    private static boolean accepts(net.minecraft.server.level.ServerLevel level, BlockEntity target, Dial dial) {
+        if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine)) return false;
+        var containers = machine.getContainerProvider().getContainers();
+        if (containers.size() != 1) return false;
+        var container = containers.iterator().next();
+        var node = container.getNode();
+        switch (dial) {
+            case SELECTED_ITEM_STOCK: return target instanceof StorageMonitorBlockEntity;
+            case WIRELESS_RANGE: return target instanceof WirelessTransmitterBlockEntity;
+            case CRAFTER_SLOTS: return container instanceof Autocrafter;
+            case EXTERNAL_ITEM_STORAGE: return node instanceof ExternalStorageNetworkNode;
+            case ITEM_DISK_EXHAUSTION: case ITEM_DISK_DEPLETION:
+            case FLUID_DISK_EXHAUSTION: case FLUID_DISK_DEPLETION:
+            case ITEM_DISK_CAPACITY: case FLUID_DISK_CAPACITY:
+            case DISK_OCCUPANCY: case SATURATION_ALARM:
+                return target instanceof AbstractDiskDriveBlockEntity;
+            default: return node != null;
+        }
+    }
 
     static Reading sample(BlockEntity target, long tick, Dial dial) {
         if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine) || target.isRemoved()

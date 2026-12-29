@@ -99,7 +99,6 @@ enum Dial {
     }
 
     ProbeBlock create() {
-        return new ProbeBlock(instrument, (level, pos, face) ->
-                Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), this));
+        return Monitor.Blocks.create(this);
     }
 }

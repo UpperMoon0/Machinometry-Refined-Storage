@@ -8,7 +8,7 @@ Use a small powered network with a Controller, Grid and Disk Drive. Install one 
 
 ## Leave space at the drive
 
-If your Gauge Configurator supports target selection, build a row of dials within eight blocks. Crouch and use the configurator on the drive, then stand up and use it on one dial within 30 seconds. Repeat for each dial. The drive bays and cables stay accessible, even when all eight drive instruments share one mixed drive. Changing the monitored drive also changes which disks and trends you see.
+Build a row of dials within eight blocks. Right-click air with the Gauge Configurator and choose **Link machine**. Crouch and use the tool on the drive, then stand up and use it on one dial within 30 seconds. Repeat for each dial. The drive bays and cables stay accessible, even when all eight drive instruments share one mixed drive. Changing the monitored drive also changes which disks and trends you see.
 
 ## 1. Tell a full drive from a full disk
 

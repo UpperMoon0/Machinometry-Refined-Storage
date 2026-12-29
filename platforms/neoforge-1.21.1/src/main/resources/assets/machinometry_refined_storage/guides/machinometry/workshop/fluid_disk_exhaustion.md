@@ -14,7 +14,7 @@ item_ids:
 
 Mount on a free side of the Disk Drive. Leave the bays and cable clear.
 
-With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
+Place the gauge within eight blocks. Right-click air with the Gauge Configurator and choose **Link machine**. Crouch and use it on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 Estimates seconds until the fluid disks fill from ten seconds of net fluid growth.
 

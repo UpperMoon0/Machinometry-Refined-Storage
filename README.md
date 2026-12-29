@@ -97,7 +97,7 @@ capacities separate. The modern gauges recognize the standard RS disk classes.
 
 ## Leave room for cables and controls
 
-With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
+Place the gauge within eight blocks. Right-click air with the Gauge Configurator and choose **Link machine**. Crouch and use it on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 For a mixed drive, select that drive for all eight readings. You can monitor item and fluid capacity, four time estimates, occupied slots and full disks while leaving the bays open. A second drive has its own disks and history. Keep the Storage Monitor screen, Crafter output, External Storage inventory face and Wireless Transmitter connection clear.
 
