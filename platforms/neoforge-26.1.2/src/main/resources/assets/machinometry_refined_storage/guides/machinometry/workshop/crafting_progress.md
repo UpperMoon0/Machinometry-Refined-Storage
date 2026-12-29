@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:crafting_progress" scale="2" />
 
-Attach to the Controller on the crafting network.
+Use a spare face on a public device on the same crafting network. Keep the crafter output clear.
 
 Averages the progress of listed jobs with equal weight per job. Idle networks show no reading.
 

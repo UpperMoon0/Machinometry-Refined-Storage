@@ -60,6 +60,10 @@ with no stale job. The two original server GameTests passed on the 1.21.1 candid
 
 On Forge 1.16.5 and 1.20.1, two disks accepted 2,000 of 2,100 items. Modern disks accepted 1,024 of 1,100. The fixtures also checked extraction, 4,100 fluid units in each direction (droplets on Fabric and mB on Forge and NeoForge), simulation, rejection and expiry. The modern crafting fixture observes an active job through completion.
 
+For 1.21.1 and 26.1.2, add `-PoffsetTests` to the GameTest command with a foundation candidate supporting `OffsetPanel.bind`. This puts both disks in one drive and binds eight panels to the same device. The checks cover separate item and fluid forecasts, capacities, disk counts, access to the drive front, protected network suppression and removal. Without this flag the tests use separate adjacent drives.
+
+Both server tests passed with a local 1.21.1 NeoForge candidate and Refined Storage 2.0.13 using offset mode. The drive test binds the panels through the server API. It checks that the front block remains air. Player clicks, opening the disk menu and front extraction on a Storage Monitor still require separate client verification.
+
 Fabric loads this add-on last in the fixture to exercise registration after Fabric API copies the supported block set. Use a foundation build containing [the late-registration fix](https://github.com/UpperMoon0/Machinometry/commit/b7476b714d48cca5449d18389cf9a0b3deca3dee). Older candidate binaries with the same development version can reject the block entity.
 
 ## Building Minecraft 26.1.2

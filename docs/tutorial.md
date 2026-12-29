@@ -6,6 +6,10 @@ Use a small powered network with a Controller, Grid and Disk Drive. Install one 
 
 *The blue scale on the far right shows one active node. Its yellow relay window means the configured alarm is on.*
 
+## Leave space at the drive
+
+If your Gauge Configurator supports target selection, build a row of dials within eight blocks. Crouch and use the configurator on the drive, then stand up and use it on one dial within 30 seconds. Repeat for each dial. The drive bays and cables stay accessible, even when all eight drive instruments share one mixed drive. Changing the monitored drive also changes which disks and trends you see.
+
 ## 1. Tell a full drive from a full disk
 
 1. Place **Disk Occupancy Gauge** on a free side of the drive. Place **Item Disk Capacity Gauge** on another side. Both displays should face out.

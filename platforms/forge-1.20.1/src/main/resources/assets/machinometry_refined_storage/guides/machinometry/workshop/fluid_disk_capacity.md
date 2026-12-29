@@ -12,7 +12,9 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:fluid_disk_capacity" scale="2" />
 
-Mount on a free side of the Disk Drive.
+Mount on a free side of the Disk Drive. Leave the bays and cable clear.
+
+With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 Shows stored fluid against the total capacity of this drive’s finite fluid disks.
 

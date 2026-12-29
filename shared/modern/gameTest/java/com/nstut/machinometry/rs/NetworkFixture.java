@@ -44,6 +44,29 @@ final class NetworkFixture {
                 .findFirst().orElseThrow();
     }
 
+    // Run -PoffsetTests against an offset-capable foundation. The older pinned
+    // versions still exercise the adjacent two-drive layout.
+    private static List<ProbeBlockEntity> mixedDrivePanel(GameTestHelper helper, BlockPos drive) {
+        var bank = new java.util.ArrayList<ProbeBlockEntity>();
+        var meters = List.of(Dial.ITEM_DISK_EXHAUSTION, Dial.ITEM_DISK_DEPLETION,
+                Dial.FLUID_DISK_EXHAUSTION, Dial.FLUID_DISK_DEPLETION, Dial.ITEM_DISK_CAPACITY,
+                Dial.FLUID_DISK_CAPACITY, Dial.DISK_OCCUPANCY, Dial.SATURATION_ALARM);
+        try {
+            var bind = ProbeBlockEntity.class.getMethod("bind", BlockPos.class, Direction.class);
+            for (int i = 0; i < meters.size(); i++) {
+                var point = new BlockPos(4 + i % 4, 1 + i / 4, 3);
+                helper.setBlock(point, gauge(meters.get(i)));
+                var panel = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(point));
+                helper.assertTrue((boolean) bind.invoke(panel, helper.absolutePos(drive), Direction.WEST),
+                        "Cannot bind " + meters.get(i));
+                bank.add(panel);
+            }
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException("Expected offset-capable Machinometry", ex);
+        }
+        return bank;
+    }
+
     static void committedTransfers(GameTestHelper helper) {
         var blocks = Blocks.INSTANCE;
         var items = new BlockPos(1, 1, 2);
@@ -75,6 +98,8 @@ final class NetworkFixture {
         var probes = ends.stream().map(pos -> (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos))).toList();
         var log = new ItemResource(Items.OAK_LOG);
         var water = new FluidResource(Fluids.WATER);
+        var bank = Boolean.getBoolean("machinometry.testOffsets")
+                ? mixedDrivePanel(helper, items) : List.<ProbeBlockEntity>of();
         var sequence = helper.startSequence().thenWaitUntil(() -> {
             // RS ignores inventory change notifications during placement until the
             // node has joined a network. Insert through the live drives as a player would.
@@ -84,7 +109,8 @@ final class NetworkFixture {
                     && itemNode.getNetwork() == fluidNode.getNetwork(), "Waiting for connected drives");
         }).thenExecute(() -> {
             storageBlock.getDiskInventory().setItem(0, itemDisk);
-            fluidDrive.getDiskInventory().setItem(0, fluidDisk);
+            if (bank.isEmpty()) fluidDrive.getDiskInventory().setItem(0, fluidDisk);
+            else storageBlock.getDiskInventory().setItem(1, fluidDisk);
         }).thenWaitUntil(() -> {
             for (var probe : probes) helper.assertTrue(probe.reading().available()
                     && probe.reading().value().signum() == 0, "Waiting for zero after warmup");
@@ -113,6 +139,10 @@ final class NetworkFixture {
             var network = storageBlock.getContainerProvider().getContainers().iterator().next().getNode().getNetwork();
             var storage = network.getComponent(StorageNetworkComponent.class);
             helper.assertTrue(storage.extract(log, 992, Action.EXECUTE, Actor.EMPTY) == 992, "Could not empty drive");
+            if (!bank.isEmpty()) {
+                for (var pos : ends) helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+                return;
+            }
             var forecasts = List.of(Dial.ITEM_DISK_EXHAUSTION, Dial.ITEM_DISK_DEPLETION,
                     Dial.FLUID_DISK_EXHAUSTION, Dial.FLUID_DISK_DEPLETION);
             for (int i = 0; i < ends.size(); i++) {
@@ -134,9 +164,24 @@ final class NetworkFixture {
                     }
                 });
             }
-            sequence.thenExecute(() -> {
+            // Let every panel sample the final committed batch, regardless of tick phase.
+            sequence.thenExecuteAfter(10, () -> {
+                if (!bank.isEmpty()) {
+                    helper.assertTrue(helper.getLevel().isEmptyBlock(helper.absolutePos(items.north())),
+                            "Drive front blocked");
+                    long stored = withdrawing ? 120 : 240;
+                    long[] values = {stored, stored, 2, 0};
+                    long[] limits = {1024, 64L * StorageInstruments.BUCKET,
+                            storageBlock.getDiskInventory().getContainerSize(), 2};
+                    for (int i = 0; i < values.length; i++) {
+                        var reading = bank.get(4 + i).reading();
+                        helper.assertTrue(reading.available() && reading.value().longValueExact() == values[i]
+                                && reading.capacity().longValueExact() == limits[i], "Mixed drive " + i + " " + reading);
+                    }
+                }
                 for (int i = 0; i < ends.size(); i++) {
-                    var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(ends.get(i)));
+                    var probe = bank.isEmpty() ? (ProbeBlockEntity) helper.getLevel().getBlockEntity(
+                            helper.absolutePos(ends.get(i))) : bank.get(i);
                     var reading = probe.reading();
                     boolean matching = withdrawing == ((i & 1) != 0);
                     helper.assertTrue(reading.available() == matching, "Wrong forecast direction " + i + ": " + reading);
@@ -149,8 +194,9 @@ final class NetworkFixture {
             });
         }
         sequence.thenExecuteAfter(40, () -> {
-            for (var pos : ends) {
-                var probe = (ProbeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+            for (int i = 0; i < ends.size(); i++) {
+                var probe = bank.isEmpty() ? (ProbeBlockEntity) helper.getLevel().getBlockEntity(
+                        helper.absolutePos(ends.get(i))) : bank.get(i);
                 helper.assertTrue(!probe.reading().available(), "Stale estimate on idle disks");
             }
             helper.setBlock(ends.get(0), gauge(Dial.ITEM_INSERTION));
@@ -160,6 +206,7 @@ final class NetworkFixture {
             helper.setBlock(items.south(), blocks.getSecurityManager().getDefault());
         }).thenExecuteAfter(10, () -> {
             var tick = helper.getLevel().getGameTime();
+            for (var panel : bank) helper.assertTrue(!panel.reading().available(), "Protected panel leaked");
             for (var dial : Dial.values())
                 helper.assertTrue(!Monitor.sample(storageBlock, tick, dial).available(),
                         "Protected drive exposed " + dial);
@@ -175,6 +222,7 @@ final class NetworkFixture {
             var air = net.minecraft.world.level.block.Blocks.AIR;
             for (var part : List.of(fluid, items, items.below())) helper.setBlock(part, air);
         }).thenExecuteAfter(15, () -> {
+            for (var panel : bank) helper.assertTrue(!panel.reading().available(), "Removed drive still visible");
             helper.assertTrue(!Monitor.sample(storageBlock, helper.getLevel().getGameTime(), Dial.ITEM_STOCK)
                     .available(), "Stale block entity remained readable");
             helper.setBlock(items.below(), blocks.getCreativeController().getDefault());

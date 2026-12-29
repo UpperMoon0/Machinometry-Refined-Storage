@@ -31,6 +31,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
         gameTestServer {
             server()
             vmArg '-Xmx1200m'
+            if (project.hasProperty('offsetTests')) vmArg '-Dmachinometry.testOffsets=true'
             vmArg '-Dfabric-api.gametest'
             // Exercise registration after Fabric has copied the foundation's block entity type set.
             vmArg '-Dfabric.debug.loadLate=machinometry_refined_storage'

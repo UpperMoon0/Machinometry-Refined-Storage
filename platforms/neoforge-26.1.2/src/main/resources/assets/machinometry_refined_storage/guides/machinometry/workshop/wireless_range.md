@@ -12,7 +12,9 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:wireless_range" scale="2" />
 
-Attach to an active Wireless Transmitter.
+Mount on an active Wireless Transmitter. Leave its network connection clear.
+
+With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 Shows the upgraded transmitter range in blocks. Check player permissions separately.
 

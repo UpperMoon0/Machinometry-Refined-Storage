@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:energy_reserve" scale="2" />
 
-Attach to the Controller or a device on one network.
+Use a spare face of a public network device. Avoid relays with two networks.
 
 Shows energy stored against the reported finite capacity.
 

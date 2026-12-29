@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:item_extraction" scale="2" />
 
-Attach to a single-network device. The meter reads the whole network.
+Use a spare face on a public device connected to one network. The meter covers that entire network.
 
 Counts items returned by the network over the last 20 complete ticks.
 

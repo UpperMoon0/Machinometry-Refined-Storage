@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:energy_demand" scale="2" />
 
-Attach to the Controller or a device on one network.
+Use a spare face of a public network device. Avoid relays with two networks.
 
 Shows reported demand on legacy networks or the combined costs of active nodes on modern networks.
 

@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:crafting_backlog" scale="2" />
 
-Attach to the Controller on the crafting network.
+Use a spare face on a public device on the same crafting network. Keep the crafter output clear.
 
 Totals the original quantities of listed item requests. Partly completed requests still count in full.
 

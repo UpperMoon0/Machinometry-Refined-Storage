@@ -12,7 +12,9 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:crafter_slots" scale="2" />
 
-Attach to the Crafter or Autocrafter holding your patterns.
+Mount on a spare side of the Crafter or Autocrafter. Leave its output clear.
+
+With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 Shows occupied pattern slots against the machine’s total slots.
 

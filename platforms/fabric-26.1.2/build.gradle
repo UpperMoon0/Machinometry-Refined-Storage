@@ -24,6 +24,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
         gameTestServer {
             server()
             vmArg '-Xmx1200m'
+            if (project.hasProperty('offsetTests')) vmArg '-Dmachinometry.testOffsets=true'
             vmArg '-Dfabric-api.gametest'
             vmArg '-Dfabric.debug.loadLate=machinometry_refined_storage'
             vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/game-tests.xml"

@@ -4,107 +4,107 @@
     "Local activity or legacy controller permission."
   ],
   "device_counter": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Network graph entries including infrastructure."
   ],
   "energy_reserve": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Stored energy against network capacity."
   ],
   "item_stock": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Visible items including external storage."
   ],
   "fluid_stock": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Visible fluid including external storage."
   ],
   "crafting_monitor": [
-    "Attach to the crafting network controller.",
+    "Use a free side on the public crafting network.",
     "Tasks listed by the network crafting service."
   ],
   "pattern_index": [
-    "Attach to the crafting network controller.",
+    "Use a free side on the public crafting network.",
     "Entries in the network pattern collection."
   ],
   "disk_occupancy": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Occupied slots in this drive."
   ],
   "saturation_alarm": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Full disks against installed disks in this drive."
   ],
   "crafting_progress": [
-    "Attach to the crafting network controller.",
+    "Use a free side on the public crafting network.",
     "Mean progress across jobs, weighted equally."
   ],
   "energy_demand": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Network energy demand per tick."
   ],
   "item_disk_capacity": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Used capacity of this drive's finite item disks."
   ],
   "fluid_disk_capacity": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Used capacity of this drive's finite fluid disks."
   ],
   "item_insertion": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Items accepted network-wide in the last 20 ticks."
   ],
   "item_extraction": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Items returned network-wide in the last 20 ticks."
   ],
   "fluid_insertion": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Fluid accepted network-wide in the last 20 ticks."
   ],
   "fluid_extraction": [
-    "Attach to a device on one network.",
+    "Use a spare side on one public network.",
     "Fluid returned network-wide in the last 20 ticks."
   ],
   "crafting_backlog": [
-    "Attach to the crafting network controller.",
+    "Use a free side on the public crafting network.",
     "Original requested item counts across tasks."
   ],
   "crafting_errors": [
-    "Attach to the crafting network controller.",
+    "Use a free side on the public crafting network.",
     "Tasks reporting machine problems."
   ],
   "selected_item_stock": [
-    "Attach to a configured Storage Monitor.",
+    "Keep the Storage Monitor screen clear for clicks.",
     "Network stock of the selected item."
   ],
   "wireless_range": [
-    "Attach to an active Wireless Transmitter.",
+    "Keep the Wireless Transmitter connection clear.",
     "Local range including upgrades."
   ],
   "crafter_slots": [
-    "Attach to a Crafter or Autocrafter.",
+    "Keep the Crafter output and controls clear.",
     "Occupied pattern slots in this machine."
   ],
   "external_item_storage": [
-    "Mount on an External Storage connection.",
+    "Use a free side of External Storage.",
     "Items visible through this connection."
   ],
   "item_disk_exhaustion": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Estimated time to full from 10 s of item growth."
   ],
   "item_disk_depletion": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Estimated time to empty from 10 s of item loss."
   ],
   "fluid_disk_exhaustion": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Estimated time to full from 10 s of fluid growth."
   ],
   "fluid_disk_depletion": [
-    "Attach to a Disk Drive.",
+    "Keep the Disk Drive front and cable clear.",
     "Estimated time to empty from 10 s of fluid loss."
   ]
 }

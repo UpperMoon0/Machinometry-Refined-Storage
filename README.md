@@ -44,10 +44,10 @@ only. The numeric reading retains the full value.
 | Device Counter | Graph entries, including infrastructure | 64 |
 | Network Energy Gauge | Reported stored FE | Reported capacity |
 | Network Energy Demand Meter | Legacy network demand or summed active node costs on modern networks | 256 FE/t |
-| Selected Item Stock Gauge | Network count for the item configured on the attached Storage Monitor | 65,536 items |
+| Selected Item Stock Gauge | Network count for the item configured on the monitored Storage Monitor | 65,536 items |
 | External Item Storage Gauge | Items reported through one External Storage connection | 65,536 items |
 | Wireless Range Gauge | Active Wireless Transmitter’s upgraded range | 64 blocks |
-| Crafter Slot Gauge | Occupied pattern slots in the adjacent Crafter or Autocrafter | Local pattern slots |
+| Crafter Slot Gauge | Occupied pattern slots in the monitored Crafter or Autocrafter | Local pattern slots |
 | Crafting Backlog Gauge | Original item quantities requested by currently listed jobs | 1,024 items |
 | Crafting Error Counter | Jobs reporting one or more missing, locked or rejecting machines | 1 job |
 | Network Item Stock Gauge | Items visible in the network storage view | 65,536 items |
@@ -62,8 +62,8 @@ only. The numeric reading retains the full value.
 | Network Item Extraction Meter | Items returned by the network | 128 items/s |
 | Network Fluid Insertion Meter | Fluid accepted into the network | 16 buckets/s |
 | Network Fluid Extraction Meter | Fluid returned by the network | 16 buckets/s |
-| Disk Occupancy Gauge | Installed disks in the adjacent drive | Drive slots |
-| Full Disk Indicator | Disks reported full by the adjacent drive | Installed disks |
+| Disk Occupancy Gauge | Installed disks in the monitored drive | Drive slots |
+| Full Disk Indicator | Disks reported full by the monitored drive | Installed disks |
 | Crafting Job Counter | Tasks reported by the crafting service | 8 |
 | Crafting Progress Gauge | Arithmetic mean of the task percentages, each job weighted equally | 100% |
 | Pattern Counter | Entries in the network pattern collection | 128 |
@@ -95,7 +95,15 @@ Capacity gauges hide the needle if no matching disk is present or a matching
 disk has unknown or unlimited capacity. Mixed drives keep item and fluid
 capacities separate. The modern gauges recognize the standard RS disk classes.
 
-Mount a time estimate directly on the drive. It uses the last ten seconds of
+## Leave room for cables and controls
+
+With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
+
+For a mixed drive, select that drive for all eight readings. You can monitor item and fluid capacity, four time estimates, occupied slots and full disks while leaving the bays open. A second drive has its own disks and history. Keep the Storage Monitor screen, Crafter output, External Storage inventory face and Wireless Transmitter connection clear.
+
+## Time estimates
+
+Target the drive for each time estimate. It uses the last ten seconds of
 net change for that drive and resource class. For example, 600 items of free capacity
 at a net increase of 20 items per second gives an estimate of 30 seconds.
 A full or empty drive reads zero for that endpoint. Otherwise, the needle

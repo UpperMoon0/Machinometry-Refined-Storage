@@ -12,7 +12,9 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:external_item_storage" scale="2" />
 
-Mount on the External Storage connection to an inventory.
+Mount on a spare side of External Storage. Keep the inventory against its working face.
+
+With target selection available, place the gauge within eight blocks. Crouch and use the Gauge Configurator on the device. Release crouch and use it on the gauge within 30 seconds. Repeat on the same device for each additional reading.
 
 Counts items visible through this connection. Network stock may already include these items.
 

@@ -12,7 +12,7 @@ item_ids:
 
 <ItemImage id="machinometry_refined_storage:item_stock" scale="2" />
 
-Attach to the Controller or a device on one network.
+Use a spare face of a public network device. Avoid relays with two networks.
 
 Totals visible items across the network, including external storage.
 
