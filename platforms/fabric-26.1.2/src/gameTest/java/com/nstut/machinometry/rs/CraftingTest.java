@@ -9,6 +9,11 @@ public final class CraftingTest {
         NetworkFixture.committedTransfers(helper);
     }
 
+    @GameTest(maxTicks = 250)
+    public void splitAndRejoin(GameTestHelper helper) {
+        NetworkFixture.splitAndRejoin(helper);
+    }
+
     @GameTest(maxTicks = 600)
     public void craftAndObserve(GameTestHelper helper) {
         NetworkFixture.craftAndObserve(helper);

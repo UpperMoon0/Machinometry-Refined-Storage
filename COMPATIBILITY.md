@@ -12,8 +12,8 @@ client, server, crafting and coexistence acceptance yet.
 | 1.20.1 | Fabric | — | No official release in the catalogue |
 | 1.21.1 | NeoForge 21.1.240 | [2.0.13](https://github.com/refinedmods/refinedstorage2/tree/v2.0.13), sHHQkypn | Java 21 candidate |
 | 1.21.1 | Fabric | 2.0.13, zuAgTOpc | Java 21 candidate |
-| 26.1.2 | NeoForge 26.1.2.99 | [3.5.0](https://github.com/refinedmods/refinedstorage2/tree/v3.5.0), [l1fy4PmE](https://modrinth.com/mod/refined-storage/version/l1fy4PmE) | Java 25 candidate, both server fixtures passed |
-| 26.1.2 | Fabric Loader 0.19.3, API 0.155.2+26.1.2 | 3.5.0, [bDMUp3yv](https://modrinth.com/mod/refined-storage/version/bDMUp3yv) | Java 25 candidate, both server fixtures passed |
+| 26.1.2 | NeoForge 26.1.2.99 | [3.5.0](https://github.com/refinedmods/refinedstorage2/tree/v3.5.0), [l1fy4PmE](https://modrinth.com/mod/refined-storage/version/l1fy4PmE) | Java 25 candidate, transfer and crafting fixtures passed |
+| 26.1.2 | Fabric Loader 0.19.3, API 0.155.2+26.1.2 | 3.5.0, [bDMUp3yv](https://modrinth.com/mod/refined-storage/version/bDMUp3yv) | Java 25 candidate, transfer and crafting fixtures passed |
 | 26.2 | NeoForge and Fabric | — | No matching official release found |
 
 Candidates use Machinometry 0.1.0. Forge reads existing network and node
@@ -50,7 +50,7 @@ The three required Forge 1.20.1 server GameTests passed. Alongside transfer
 and reserve checks, a real crafter converted 16 oak logs to 64 planks. The
 monitor showed an active job and intermediate progress. Removing the
 controller cleared both gauges. A replacement restored the indexed pattern
-with no stale job. The two original server GameTests passed on the 1.21.1 candidates. On Minecraft 26.1.2, both server fixtures passed on each loader alongside vanilla’s built-in test. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for three passed tests on Forge 1.20.1 and two on 1.21.1.
+with no stale job. The two original server GameTests passed on the 1.21.1 candidates. On Minecraft 26.1.2, transfer and crafting fixtures passed on each loader alongside vanilla’s built-in test. Run the matching command from the project root with a Machinometry binary available in Maven Local. Check the server log for three passed tests on Forge 1.20.1 and two on 1.21.1.
 
 ```sh
 ./gradlew -p platforms/forge-1.20.1 -PgameTests runGameTestServer
@@ -59,6 +59,8 @@ with no stale job. The two original server GameTests passed on the 1.21.1 candid
 ```
 
 On Forge 1.16.5 and 1.20.1, two disks accepted 2,000 of 2,100 items. Modern disks accepted 1,024 of 1,100. The fixtures also checked extraction, 4,100 fluid units in each direction (droplets on Fabric and mB on Forge and NeoForge), simulation, rejection and expiry. The modern crafting fixture observes an active job through completion.
+
+On 1.21.1 and 26.1.2, a separate fixture cuts the cable between two drives, changes stock from 37 to 51 logs and secures the upstream network. After reconnection every dial must withhold readings until security is removed. The stock panel must then recover the new count. This scenario passed on NeoForge 1.21.1.
 
 For 1.21.1 and 26.1.2, add `-PoffsetTests` to the GameTest command with a foundation candidate supporting `OffsetPanel.bind`. This puts both disks in one drive and binds eight panels to the same device. The checks cover separate item and fluid forecasts, capacities, disk counts, access to the drive front, protected network suppression and removal. Without this flag the tests use separate adjacent drives.
 

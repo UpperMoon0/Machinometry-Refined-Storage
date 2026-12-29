@@ -237,6 +237,55 @@ final class NetworkFixture {
         }).thenSucceed();
     }
 
+    static void splitAndRejoin(GameTestHelper helper) {
+        var blocks = Blocks.INSTANCE;
+        var air = net.minecraft.world.level.block.Blocks.AIR;
+        var upstream = new BlockPos(1, 2, 2);
+        var bridge = upstream.east();
+        var downstream = bridge.east();
+        helper.setBlock(upstream.below(), blocks.getCreativeController().getDefault());
+        helper.setBlock(upstream, blocks.getDiskDrive());
+        helper.setBlock(upstream.above(), blocks.getItemStorageBlock(ItemStorageVariant.ONE_K));
+        helper.setBlock(bridge, blocks.getCable().getDefault());
+        helper.setBlock(downstream, blocks.getDiskDrive());
+        helper.setBlock(downstream.north(), gauge(Dial.ITEM_STOCK));
+        var level = helper.getLevel();
+        var source = (AbstractDiskDriveBlockEntity) level.getBlockEntity(helper.absolutePos(upstream));
+        var target = (AbstractDiskDriveBlockEntity) level.getBlockEntity(helper.absolutePos(downstream));
+        var panel = (ProbeBlockEntity) level.getBlockEntity(helper.absolutePos(downstream.north()));
+        var a = source.getContainerProvider().getContainers().iterator().next().getNode();
+        var b = target.getContainerProvider().getContainers().iterator().next().getNode();
+        var log = new ItemResource(Items.OAK_LOG);
+        helper.startSequence().thenExecuteAfter(40, () -> {
+            helper.assertTrue(a.getNetwork() != null && a.getNetwork() == b.getNetwork(), "No initial bridge");
+            var store = a.getNetwork().getComponent(StorageNetworkComponent.class);
+            helper.assertTrue(store.insert(log, 37, Action.EXECUTE, Actor.EMPTY) == 37, "Initial stock rejected");
+        }).thenExecuteAfter(20, () -> {
+            helper.assertTrue(panel.reading().available() && panel.reading().value().intValueExact() == 37,
+                    "Incorrect initial stock " + panel.reading());
+            helper.setBlock(bridge, air);
+        }).thenExecuteAfter(20, () -> {
+            helper.assertTrue(a.getNetwork() != null && a.getNetwork() != b.getNetwork(), "Bridge remained connected");
+            helper.assertTrue(!panel.reading().available() || panel.reading().value().signum() == 0,
+                    "Disconnected drive retained upstream stock");
+            var store = a.getNetwork().getComponent(StorageNetworkComponent.class);
+            helper.assertTrue(store.insert(log, 14, Action.EXECUTE, Actor.EMPTY) == 14, "Split inventory failed");
+            helper.setBlock(upstream.south(), blocks.getSecurityManager().getDefault());
+        }).thenExecuteAfter(10, () -> {
+            helper.setBlock(bridge, blocks.getCable().getDefault());
+        }).thenExecuteAfter(20, () -> {
+            helper.assertTrue(a.getNetwork() != null && a.getNetwork() == b.getNetwork(), "Bridge did not rejoin");
+            helper.assertTrue(!panel.reading().available(), "Protected rejoin exposed stock");
+            for (var dial : Dial.values())
+                helper.assertTrue(!Monitor.sample(target, level.getGameTime(), dial).available(),
+                        "Protected rejoin exposed " + dial);
+            helper.setBlock(upstream.south(), air);
+        }).thenExecuteAfter(20, () -> {
+            helper.assertTrue(panel.reading().available() && panel.reading().value().intValueExact() == 51,
+                    "Rejoined network did not refresh stock " + panel.reading());
+        }).thenSucceed();
+    }
+
     static void craftAndObserve(GameTestHelper helper) {
         var blocks = Blocks.INSTANCE;
         BlockPos machine = new BlockPos(2, 2, 2);

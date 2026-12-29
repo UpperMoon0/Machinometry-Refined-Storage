@@ -13,11 +13,13 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @EventBusSubscriber(modid = Dial.MOD)
 public final class CraftingTest {
     private static final Identifier FLOW = Identifier.fromNamespaceAndPath(Dial.MOD, "committed_transfers");
+    private static final Identifier SPLIT = Identifier.fromNamespaceAndPath(Dial.MOD, "split_and_rejoin");
     private static final Identifier CRAFTING = Identifier.fromNamespaceAndPath(Dial.MOD, "craft_and_observe");
 
     @SubscribeEvent
     public static void functions(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, FLOW, () -> NetworkFixture::committedTransfers);
+        event.register(Registries.TEST_FUNCTION, SPLIT, () -> NetworkFixture::splitAndRejoin);
         event.register(Registries.TEST_FUNCTION, CRAFTING, () -> NetworkFixture::craftAndObserve);
     }
 
@@ -27,6 +29,8 @@ public final class CraftingTest {
         var empty = Identifier.fromNamespaceAndPath(Dial.MOD, "empty");
         event.registerTest(FLOW, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, FLOW),
                 new TestData<>(environment, empty, 900, 0, true)));
+        event.registerTest(SPLIT, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, SPLIT),
+                new TestData<>(environment, empty, 250, 0, true)));
         event.registerTest(CRAFTING, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, CRAFTING),
                 new TestData<>(environment, empty, 600, 0, true)));
     }

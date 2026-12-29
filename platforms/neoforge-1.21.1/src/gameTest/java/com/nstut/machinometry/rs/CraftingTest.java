@@ -13,6 +13,11 @@ public final class CraftingTest {
         NetworkFixture.committedTransfers(helper);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 250)
+    public static void splitAndRejoin(GameTestHelper helper) {
+        NetworkFixture.splitAndRejoin(helper);
+    }
+
     @GameTest(template = "empty", timeoutTicks = 600)
     public static void craftAndObserve(GameTestHelper helper) {
         NetworkFixture.craftAndObserve(helper);
