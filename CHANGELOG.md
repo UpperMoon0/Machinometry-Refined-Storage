@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.1 (unreleased)
+## 0.0.2 — Unreleased
+
+- Require Machinometry 0.1.1 for the matching Minecraft version and loader.
+- Distribute this version under GPL-3.0-only.
+
+## 0.0.1
 
 - Added housing-specific collision shapes, measurement scope for computer readings and support for rotating alarm outputs when pasting with the Gauge Configurator.
 - Added a broad ivory crown to fluid insertion meters and a matching foot to extraction meters.

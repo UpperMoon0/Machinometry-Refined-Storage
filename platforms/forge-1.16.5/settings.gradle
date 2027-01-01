@@ -1,2 +1,2 @@
-pluginManagement { repositories { gradlePluginPortal(); maven { url = 'https://maven.minecraftforge.net/' }; mavenCentral() } }
+pluginManagement { repositories { gradlePluginPortal(); maven { url = 'https://maven.minecraftforge.net/' }; maven { url = 'https://maven.minecraftforge.net/releases/' }; mavenCentral() } }
 rootProject.name = 'machinometry-refined-storage-forge-1.16.5'

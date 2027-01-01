@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[36,)"
-license="MIT"
+license="GPL-3.0-only"
 [[mods]]
 modId="machinometry_refined_storage"
 version="${file.jarVersion}"
@@ -25,7 +25,7 @@ side="BOTH"
 [[dependencies.machinometry_refined_storage]]
 modId="machinometry"
 mandatory=true
-versionRange="[0.1.0,)"
+versionRange="[0.1.1,)"
 ordering="AFTER"
 side="BOTH"
 
