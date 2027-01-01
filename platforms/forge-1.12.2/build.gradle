@@ -1,12 +1,7 @@
 buildscript {
     repositories {
         mavenCentral()
-        // Forge's repository no longer serves the legacy srgutils JAR.
-        maven {
-            url = 'https://maven.neoforged.net/releases'
-            content { includeVersion 'net.minecraftforge', 'srgutils', '0.2.12' }
-        }
-        maven { url = 'https://maven.minecraftforge.net/' }
+        maven { url = 'https://maven.minecraftforge.net/releases/' }
     }
     dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197' }
 }
