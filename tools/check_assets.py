@@ -1,6 +1,7 @@
 """Check all loader models, machine recipes, loot and dial variants."""
 import json
 from pathlib import Path
+from mode_recipes import apply_cycles
 import re
 
 root = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ for key in dials:
     assert recipe['result']['item'] == mod+':'+name
     # Forge accepts both left- and right-handed versions of a shaped recipe.
     for direction in (1,-1):
-        grid = [[recipe['key'].get(c) for c in row[::direction]] for row in recipe['pattern']]
+        grid = recipe.get('ingredients') or [[recipe['key'].get(c) for c in row[::direction]] for row in recipe['pattern']]
         signature = json.dumps(grid, sort_keys=True)
         assert recipes.setdefault(signature, name) == name, (recipes[signature],name)
 print('Forge 1.12.2 has the same 27 instruments, 162 placement variants and distinct recipes.')
@@ -78,3 +79,5 @@ for key in dials:
         assert f'[{title}]({name}.md)' in index.read_text()
         chapter = index.with_name(name + '.md').read_text()
         assert f'  title: "{title}"' in chapter and f'\n# {title}\n' in chapter
+
+apply_cycles()

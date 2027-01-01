@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.0.2 — Unreleased
+## 0.0.3 — Unreleased
+
+Added reversible crafting conversions. Placed instruments keep their existing IDs and alarm settings.
+
+- Estimated Time to Full Item Disks → Time to Empty Item Disks → Time to Full Item Disks
+- Estimated Time to Full Fluid Disks → Time to Empty Fluid Disks → Time to Full Fluid Disks
+- Network Item Insertion → Item Extraction → Fluid Insertion → Fluid Extraction → Item Insertion
+
+Use separate meters to see incoming and outgoing traffic at the same time.
+
+## 0.0.2
 
 - Require Machinometry 0.1.1 for the matching Minecraft version and loader.
 - Distribute this version under GPL-3.0-only.

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:item_disk_depletion"
+    }
+  ],
+  "result": {
+    "item": "machinometry_refined_storage:item_disk_exhaustion"
+  }
+}

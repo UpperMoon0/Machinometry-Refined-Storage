@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:fluid_extraction"
+    }
+  ],
+  "result": {
+    "item": "machinometry_refined_storage:item_insertion"
+  }
+}

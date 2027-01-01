@@ -1,5 +1,5 @@
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 base { archivesName = rootProject.name }
 java { withSourcesJar() }
 sourceSets {

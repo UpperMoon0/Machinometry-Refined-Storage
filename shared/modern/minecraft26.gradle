@@ -30,7 +30,11 @@ def adaptResources = tasks.register('adaptResources') {
         }
         recipes.eachFileMatch(~/.*\.json/) { source ->
             def recipe = new JsonSlurper().parse(source)
-            recipe.key = recipe.key.collectEntries { symbol, ingredient -> [(symbol): ingredient.item] }
+            if (recipe.type == 'minecraft:crafting_shapeless') {
+                recipe.ingredients = recipe.ingredients.collect { it.item }
+            } else {
+                recipe.key = recipe.key.collectEntries { symbol, ingredient -> [(symbol): ingredient.item] }
+            }
             writeJson("data/machinometry_refined_storage/recipe/${source.name}", recipe)
         }
         models.eachFileMatch(~/.*\.json/) { source ->

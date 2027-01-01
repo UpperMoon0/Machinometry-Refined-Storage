@@ -9,7 +9,7 @@ apply plugin:'net.minecraftforge.gradle'
 apply plugin:'java-library'
 apply plugin:'maven-publish'
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 archivesBaseName = 'machinometry-refined-storage-forge-1.12.2'
 sourceCompatibility = targetCompatibility = '1.8'
 compileJava.options.incremental = false
@@ -39,7 +39,7 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
 }
 jar { from '../../LICENSE' }
-def dials = fileTree('src/main/resources/assets/machinometry_refined_storage/recipes').files.collect { it.name - '.json' }
+def dials = fileTree('src/main/resources/assets/machinometry_refined_storage/recipes').files.findAll { !it.name.startsWith('cycle_') }.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
 instrumentAssets.include 'assets/machinometry_refined_storage/textures/**', 'assets/machinometry_refined_storage/logo.png'
 dials.each { meter ->

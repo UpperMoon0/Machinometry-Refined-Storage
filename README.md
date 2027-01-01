@@ -26,6 +26,18 @@ Right-click the **Node Activity Indicator** to open its settings. The screen sho
 
 ![All 27 instrument faces on NeoForge 1.21.1 with Ponder example readings](docs/gallery/faces.png)
 
+## Switching readings at the crafting grid
+
+Craft the first instrument in a row. Place it alone in any crafting grid to get the next one. Repeat to cycle back.
+
+- Estimated Time to Full Item Disks → Time to Empty Item Disks → Time to Full Item Disks
+- Estimated Time to Full Fluid Disks → Time to Empty Fluid Disks → Time to Full Fluid Disks
+- Network Item Insertion → Item Extraction → Fluid Insertion → Fluid Extraction → Item Insertion
+
+Use separate meters to see incoming and outgoing traffic at the same time.
+
+Existing installations keep their readings and alarms. Conversions create a fresh item. Use an unconfigured spare if you want to preserve a setup.
+
 ## Installation
 
 Use the

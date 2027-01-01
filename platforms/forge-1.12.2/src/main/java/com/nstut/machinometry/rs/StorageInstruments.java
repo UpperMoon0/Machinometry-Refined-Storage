@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid = Dial.MOD, name = "Machinometry: Refined Storage", version = "0.0.2",
+@Mod(modid = Dial.MOD, name = "Machinometry: Refined Storage", version = "0.0.3",
         acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:machinometry@[0.1.1,);required-after:refinedstorage@[1.6.16,)")
 @Mod.EventBusSubscriber(modid = Dial.MOD)

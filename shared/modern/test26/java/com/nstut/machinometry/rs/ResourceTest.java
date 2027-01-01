@@ -21,10 +21,25 @@ class ResourceTest {
             assertTrue(json(assets + "models/block/" + dial.path()).getAsJsonArray("elements").size() >= 7);
             var recipe = json(data + "recipe/" + dial.path());
             assertEquals(id, recipe.getAsJsonObject("result").get("id").getAsString());
-            var ingredients = recipe.getAsJsonObject("key");
-            assertEquals("refinedstorage:improved_processor", ingredients.get("P").getAsString());
-            for (var entry : ingredients.entrySet()) {
-                assertTrue(entry.getValue().isJsonPrimitive(), id);
+            String previous = switch (dial.path()) {
+                case "item_disk_depletion" -> "item_disk_exhaustion";
+                case "fluid_disk_depletion" -> "fluid_disk_exhaustion";
+                case "item_extraction" -> "item_insertion";
+                case "fluid_insertion" -> "item_extraction";
+                case "fluid_extraction" -> "fluid_insertion";
+                default -> null;
+            };
+            if (previous != null) {
+                assertEquals("minecraft:crafting_shapeless", recipe.get("type").getAsString());
+                var inputs = recipe.getAsJsonArray("ingredients");
+                assertEquals(1, inputs.size());
+                assertEquals(Dial.MOD + ":" + previous, inputs.get(0).getAsString());
+            } else {
+                var ingredients = recipe.getAsJsonObject("key");
+                assertEquals("refinedstorage:improved_processor", ingredients.get("P").getAsString());
+                for (var entry : ingredients.entrySet()) {
+                    assertTrue(entry.getValue().isJsonPrimitive(), id);
+                }
             }
             var pool = json(data + "loot_table/blocks/" + dial.path()).getAsJsonArray("pools").get(0);
             var drop = pool.getAsJsonObject().getAsJsonArray("entries").get(0);
