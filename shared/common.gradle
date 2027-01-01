@@ -1,5 +1,5 @@
 group = 'com.nstut'
-version = '0.0.1'
+version = '0.0.2'
 base { archivesName = rootProject.name }
 java { withSourcesJar() }
 sourceSets {
@@ -42,3 +42,5 @@ tasks.withType(Jar).configureEach {
     exclude '**/NetworkFixture.*', '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
             '**/structures/bench.nbt', '**/structure/empty.nbt'
 }
+
+tasks.withType(Jar).configureEach { from('../../NOTICE') }

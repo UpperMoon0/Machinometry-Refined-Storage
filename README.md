@@ -8,9 +8,23 @@ read existing Refined Storage machines without adding a cable or controller.
 
 [Build a storage panel](docs/tutorial.md) · [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
 
-![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
+## Disk storage room
 
-*Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
+The two drive gauges show how many slots hold disks. The center indicator checks that the controller is active. Use the open grids between the dials to access the network.
+
+![Disk storage room](docs/gallery/room.png)
+
+![Two occupied slots on the left drive and six on the right, with the controller active](docs/gallery/detail.png)
+
+Right-click the **Node Activity Indicator** to open its settings. The screen shown here uses [OpenUI MC](https://github.com/UpperMoon0/OpenUI-MC).
+
+![Node Activity Indicator settings in OpenUI MC](docs/gallery/ui.png)
+
+### All 27 instrument faces
+
+*NeoForge 1.21.1. This gallery uses Ponder example readings. The workshop and settings above show live machines.*
+
+![All 27 instrument faces on NeoForge 1.21.1 with Ponder example readings](docs/gallery/faces.png)
 
 ## Installation
 
@@ -134,4 +148,8 @@ the mean. A needle at zero indicates a valid reading.
 
 ## Computers
 
-Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/feat/integration-api/docs/computers.md). The computer reads the same server sample as the dial.
+Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/main/docs/computers.md). The computer reads the same server sample as the dial.
+
+## License
+
+[GNU General Public License v3.0 only](LICENSE) (GPL-3.0-only).

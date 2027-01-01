@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Machinometry: Refined Storage",
   "icon": "assets/machinometry_refined_storage/logo.png",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "mixins": ["machinometry_refined_storage.mixins.json"],
   "entrypoints": { "main": ["com.nstut.machinometry.rs.StorageInstruments"] },
