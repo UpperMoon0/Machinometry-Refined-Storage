@@ -38,6 +38,7 @@ publishing {
         }
     }
 }
+sourcesJar { from('../../LICENSE') }
 tasks.withType(Jar).configureEach {
     exclude '**/NetworkFixture.*', '**/CraftingTest.*', '**/ControllerTest.*', '**/DisplayTest.*',
             '**/structures/bench.nbt', '**/structure/empty.nbt'
