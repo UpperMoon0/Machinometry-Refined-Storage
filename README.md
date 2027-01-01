@@ -28,7 +28,7 @@ Right-click the **Node Activity Indicator** to open its settings. The screen sho
 
 ## Installation
 
-This is a development preview. There is no accepted release yet. Use the
+Use the
 same Minecraft version and loader for Refined Storage, Machinometry and this
 add-on on the server and each client. The [compatibility table](COMPATIBILITY.md)
 lists the candidate versions. The [AE2 add-on](https://github.com/UpperMoon0/Machinometry-AE2)
