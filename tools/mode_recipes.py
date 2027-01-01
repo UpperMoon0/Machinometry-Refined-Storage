@@ -1,4 +1,4 @@
-"""Regenerate and verify the one-item conversions for each supported recipe tree."""
+"""Regenerate and verify the legacy instrument recovery recipes for each supported recipe tree."""
 import json
 from pathlib import Path
 
@@ -16,38 +16,29 @@ TREES = [
 ]
 
 
-def apply_cycles(write=False):
+def recoveries(folder):
+    """Only use readers present in this port. Preserve old IDs for existing worlds."""
+    for family in FAMILIES:
+        available = [name if ':' in name else MOD + ':' + name for name in family
+                     if ':' in name or (folder / (name + '.json')).exists()]
+        for old in available[1:]:
+            yield old, available[0]
+
+
+def apply_modes(write=False):
     for path in TREES:
         folder = ROOT / path
         field = 'id' if folder.name == 'recipe' else 'item'
-        expected = {}
-        for family in FAMILIES:
-            modes = [name if ':' in name else MOD + ':' + name for name in family
-                     if ':' in name or (folder / (name + '.json')).exists()]
-            if len(modes) < 2:
-                continue
-            for i, target in enumerate(modes):
-                name = ('' if i else 'cycle_') + target.split(':')[1]
-                expected[name] = {
-                    'type': 'minecraft:crafting_shapeless',
-                    'ingredients': [{'item': modes[i - 1]}],
-                    'result': {field: target}
-                }
-        for name, recipe in expected.items():
-            file = folder / (name + '.json')
+        retired = dict(recoveries(folder))
+        for old, primary in retired.items():
+            file = folder / (old.split(':')[1] + '.json')
+            recipe = {'type': 'minecraft:crafting_shapeless',
+                      'ingredients': [{'item': old}], 'result': {field: primary}}
             if write:
                 file.write_text(json.dumps(recipe, indent=2) + '\n', encoding='utf8')
             assert json.loads(file.read_text()) == recipe, file
-        assert {p.stem for p in folder.glob('cycle_*.json')} == {
-            name for name in expected if name.startswith('cycle_')
-        }, folder
-        for file in folder.parent.glob('advancement*/recipes/*.json'):
-            data = json.loads(file.read_text())
-            rewards = data.get('rewards', {}).get('recipes', [])
-            for name, recipe in expected.items():
-                if name.startswith('cycle_') and recipe['ingredients'][0]['item'] in rewards:
-                    key = MOD + ':' + name
-                    if write and key not in rewards:
-                        rewards.append(key)
-                        file.write_text(json.dumps(data, indent=2) + '\n', encoding='utf8')
-                    assert key in rewards, file
+        for file in folder.glob('*.json'):
+            name = MOD + ':' + file.stem
+            output = json.loads(file.read_text())['result'][field]
+            assert output == retired.get(name, name), (file, output)
+            assert output not in retired, file

@@ -25,17 +25,33 @@ Right-click the **Node Activity Indicator** to open its settings. The screen sho
 
 ![All 27 instrument faces on NeoForge 1.21.1 with Ponder example readings](https://raw.githubusercontent.com/UpperMoon0/Machinometry-Refined-Storage/main/docs/gallery/faces.png)
 
-## Switching readings at the crafting grid
+## Selecting a reading
 
-Craft the first instrument in a row. Place it alone in any crafting grid to get the next one. Repeat to cycle back.
+Craft the first gauge in each row. Right-click it with a **compass** to switch readings in place. Repeat to return to the first. Choose a mode before linking an offset panel. Alarm settings are saved separately. A new alternate mode starts with its alarm off.
 
-- Estimated Time to Full Item Disks → Time to Empty Item Disks → Time to Full Item Disks
-- Estimated Time to Full Fluid Disks → Time to Empty Fluid Disks → Time to Full Fluid Disks
-- Network Item Insertion → Item Extraction → Fluid Insertion → Fluid Extraction → Item Insertion
+- Time to Full Item Disks → Time to Empty Item Disks
+- Time to Full Fluid Disks → Time to Empty Fluid Disks
+- Network Item Insertion → Item Extraction → Fluid Insertion → Fluid Extraction
 
-Use separate meters to see incoming and outgoing traffic at the same time.
+Mount two copies to see incoming and outgoing traffic together.
 
-Existing installations keep their readings and alarms. Conversions create a fresh item. Use an unconfigured spare if you want to preserve a setup.
+Old installations keep their reading and alarm. Craft a spare legacy variant alone to recover the primary gauge. This produces a fresh item.
+
+Requires **Machinometry 0.1.2** or newer. Use a **clock** to inspect recent samples. On the instruments below, use paper named `diagnostic` to pin the result on the face or `live` to restore the raw number. The needle and alarm keep using the live reading.
+
+| Recent measurement | Instrument |
+| --- | --- |
+| Estimated seconds to zero at net drain | Selected Item Stock Gauge, Network Energy Gauge |
+| Drop from the sampled peak | Wireless Range Gauge, External Item Storage Gauge, Device Counter, Pattern Counter |
+| Smallest spare capacity, negative on overload | Crafter Slot Gauge, Item Disk Capacity Gauge, Fluid Disk Capacity Gauge |
+| Current value minus the sampled minimum | Crafting Backlog Gauge, Network Energy Demand Meter |
+| Consecutive ticks above or below zero | Crafting Error Counter, Full Disk Indicator, Crafting Job Counter |
+| Consecutive ticks at zero | Node Activity Indicator |
+| Net change per game second | Network Item Stock Gauge, Network Fluid Stock Gauge |
+| Changes between consecutive readings | Disk Occupancy Gauge |
+| Ticks unchanged | Crafting Progress Gauge |
+
+Only supported instruments appear on each version. Durations cover the current sample window. Forecasts assume the observed net rate continues.
 
 ## Using the instruments
 

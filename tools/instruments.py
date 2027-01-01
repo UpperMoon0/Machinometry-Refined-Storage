@@ -1,7 +1,7 @@
 """Generate recipes and language data. Use the foundation workshop for models."""
 import json
 from pathlib import Path
-from mode_recipes import apply_cycles
+from mode_recipes import apply_modes
 
 root = Path(__file__).resolve().parents[1]
 mod = 'machinometry_refined_storage'
@@ -116,4 +116,4 @@ for index in (root/'platforms').glob('*/src/main/resources/assets/*/guides/machi
         chapter.write_text('\n'.join(lines) + '\n')
     index.write_text(intro + ''.join(entries))
 
-apply_cycles(write=True)
+apply_modes(write=True)

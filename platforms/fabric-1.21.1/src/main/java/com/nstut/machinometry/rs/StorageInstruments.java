@@ -19,7 +19,7 @@ public final class StorageInstruments implements ModInitializer {
             var name = ResourceLocation.fromNamespaceAndPath(Dial.MOD, dial.path());
             var block = Registry.register(BuiltInRegistries.BLOCK, name, dial.create());
             var item = Registry.register(BuiltInRegistries.ITEM, name, new BlockItem(block, new Item.Properties()));
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
+            if (((com.nstut.machinometry.api.ProbeBlock) block).primaryMode()) ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
                     .register(entries -> entries.accept(item));
         }
     }

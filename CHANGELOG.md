@@ -2,13 +2,7 @@
 
 ## 0.0.3 — Unreleased
 
-Added reversible crafting conversions. Placed instruments keep their existing IDs and alarm settings.
-
-- Estimated Time to Full Item Disks → Time to Empty Item Disks → Time to Full Item Disks
-- Estimated Time to Full Fluid Disks → Time to Empty Fluid Disks → Time to Full Fluid Disks
-- Network Item Insertion → Item Extraction → Fluid Insertion → Fluid Extraction → Item Insertion
-
-Use separate meters to see incoming and outgoing traffic at the same time.
+Switch related readings in place with a compass. Each mode retains its own alarm. Old variants remain loadable and can be recovered into the primary item. Requires Machinometry 0.1.2. Added clock diagnostics and optional diagnostic labels.
 
 ## 0.0.2
 

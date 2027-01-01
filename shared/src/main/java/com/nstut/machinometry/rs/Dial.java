@@ -101,4 +101,34 @@ enum Dial {
     ProbeBlock create() {
         return Monitor.Blocks.create(this);
     }
+
+    static {
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_refined_storage",
+                "item_disk_exhaustion", "item_disk_depletion");
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_refined_storage",
+                "fluid_disk_exhaustion", "fluid_disk_depletion");
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_refined_storage",
+                "item_insertion", "item_extraction", "fluid_insertion", "fluid_extraction");
+    }
+
+    static {
+        com.nstut.machinometry.api.History.Metric.DRAIN.register("machinometry_refined_storage",
+                "selected_item_stock", "energy_reserve");
+        com.nstut.machinometry.api.History.Metric.LOSS.register("machinometry_refined_storage",
+                "wireless_range", "external_item_storage", "device_counter", "pattern_index");
+        com.nstut.machinometry.api.History.Metric.RESERVE.register("machinometry_refined_storage",
+                "crafter_slots", "item_disk_capacity", "fluid_disk_capacity");
+        com.nstut.machinometry.api.History.Metric.RISE.register("machinometry_refined_storage",
+                "crafting_backlog", "energy_demand");
+        com.nstut.machinometry.api.History.Metric.ACTIVE.register("machinometry_refined_storage",
+                "crafting_errors", "saturation_alarm", "crafting_monitor");
+        com.nstut.machinometry.api.History.Metric.IDLE.register("machinometry_refined_storage",
+                "node_activity");
+        com.nstut.machinometry.api.History.Metric.VELOCITY.register("machinometry_refined_storage",
+                "item_stock", "fluid_stock");
+        com.nstut.machinometry.api.History.Metric.CHANGES.register("machinometry_refined_storage",
+                "disk_occupancy");
+        com.nstut.machinometry.api.History.Metric.STABLE.register("machinometry_refined_storage",
+                "crafting_progress");
+    }
 }

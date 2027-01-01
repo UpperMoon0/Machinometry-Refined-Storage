@@ -25,7 +25,9 @@ public final class StorageInstruments {
         items.register(bus);
         bus.addListener((net.minecraftforge.event.BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.REDSTONE_BLOCKS)) {
-                items.getEntries().forEach(item -> event.accept(item.get()));
+                items.getEntries().forEach(item -> {
+                    if (((com.nstut.machinometry.api.ProbeBlock) ((net.minecraft.world.item.BlockItem) item.get()).getBlock()).primaryMode()) event.accept(item.get());
+                });
             }
         });
     }

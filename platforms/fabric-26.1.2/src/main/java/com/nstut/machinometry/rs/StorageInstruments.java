@@ -23,7 +23,7 @@ public final class StorageInstruments implements ModInitializer {
             var properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name))
                     .useBlockDescriptionPrefix();
             var item = Registry.register(BuiltInRegistries.ITEM, name, new BlockItem(block, properties));
-            CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.accept(item));
+            if (((com.nstut.machinometry.api.ProbeBlock) block).primaryMode()) CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.accept(item));
         }
     }
 }
