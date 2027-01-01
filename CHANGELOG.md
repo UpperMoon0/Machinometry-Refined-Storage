@@ -2,6 +2,7 @@
 
 ## 0.0.2 — Unreleased
 
+- Require Machinometry 0.1.1 for the matching Minecraft version and loader.
 - Distribute this version under GPL-3.0-only.
 
 ## 0.0.1

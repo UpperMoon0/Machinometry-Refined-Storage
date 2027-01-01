@@ -11,6 +11,6 @@
   "depends": {
     "fabricloader": ">=0.16.10", "fabric-api": ">=0.116.0",
     "minecraft": "1.21.1", "java": ">=21",
-    "machinometry": ">=0.1.0", "refinedstorage": ">=2.0.13"
+    "machinometry": ">=0.1.1", "refinedstorage": ">=2.0.13"
   }
 }

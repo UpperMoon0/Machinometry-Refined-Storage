@@ -15,7 +15,7 @@ import net.minecraftforge.fml.relauncher.Side;
 
 @Mod(modid = Dial.MOD, name = "Machinometry: Refined Storage", version = "0.0.2",
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:machinometry@[0.1.0,);required-after:refinedstorage@[1.6.16,)")
+        dependencies = "required-after:machinometry@[0.1.1,);required-after:refinedstorage@[1.6.16,)")
 @Mod.EventBusSubscriber(modid = Dial.MOD)
 public final class StorageInstruments {
     static final String FLUID_UNIT = "mB";
