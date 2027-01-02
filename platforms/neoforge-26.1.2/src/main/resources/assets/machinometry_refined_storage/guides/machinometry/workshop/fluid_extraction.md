@@ -10,7 +10,7 @@ item_ids:
 
 # Network Fluid Extraction Meter
 
-Use a compass on the **Network Item Insertion Meter** to select **Network Fluid Extraction Meter**.
+Open **Readings** on the **Network Item Insertion Meter** to select **Network Fluid Extraction Meter**.
 
 <ItemImage id="machinometry_refined_storage:fluid_extraction" scale="2" />
 

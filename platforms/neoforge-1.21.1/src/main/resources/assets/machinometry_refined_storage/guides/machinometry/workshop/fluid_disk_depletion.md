@@ -10,7 +10,7 @@ item_ids:
 
 # Estimated Time to Empty Fluid Disks
 
-Use a compass on the **Estimated Time to Full Fluid Disks** to select **Estimated Time to Empty Fluid Disks**.
+Open **Readings** on the **Estimated Time to Full Fluid Disks** to select **Estimated Time to Empty Fluid Disks**.
 
 <ItemImage id="machinometry_refined_storage:fluid_disk_depletion" scale="2" />
 

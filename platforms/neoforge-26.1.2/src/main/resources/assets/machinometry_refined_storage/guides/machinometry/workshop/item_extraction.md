@@ -10,7 +10,7 @@ item_ids:
 
 # Network Item Extraction Meter
 
-Use a compass on the **Network Item Insertion Meter** to select **Network Item Extraction Meter**.
+Open **Readings** on the **Network Item Insertion Meter** to select **Network Item Extraction Meter**.
 
 <ItemImage id="machinometry_refined_storage:item_extraction" scale="2" />
 

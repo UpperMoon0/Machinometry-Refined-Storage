@@ -10,7 +10,7 @@ item_ids:
 
 # Estimated Time to Empty Item Disks
 
-Use a compass on the **Estimated Time to Full Item Disks** to select **Estimated Time to Empty Item Disks**.
+Open **Readings** on the **Estimated Time to Full Item Disks** to select **Estimated Time to Empty Item Disks**.
 
 <ItemImage id="machinometry_refined_storage:item_disk_depletion" scale="2" />
 

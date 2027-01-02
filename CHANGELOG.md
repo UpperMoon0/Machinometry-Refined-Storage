@@ -2,7 +2,7 @@
 
 ## 0.0.3 — Unreleased
 
-Switch related readings in place with a compass. Each mode retains its own alarm. Old variants remain loadable and can be recovered into the primary item. Requires Machinometry 0.1.2. Added clock diagnostics and optional diagnostic labels.
+Switch measurements in Readings. Each mode retains its own alarm. Old variants remain loadable and can be recovered into the primary item. Requires Machinometry 0.1.2. Inspect recent history and choose a live or diagnostic display in Readings.
 
 ## 0.0.2
 
