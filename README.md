@@ -6,6 +6,8 @@ Check how many crafting jobs are running, see when a drive fills up, and watch
 your network’s energy reserve from the factory floor. Twenty-two instruments offer 27 readings and
 read existing Refined Storage machines without adding a cable or controller.
 
+**Mod compatibility** — Install [Machinometry 0.1.2](https://github.com/UpperMoon0/Machinometry/releases/tag/v0.1.2), Refined Storage and this add-on for the same Minecraft version and loader. Use CC: Tweaked to read disk space and job counts from your gauges. [Check versions](COMPATIBILITY.md) · [HUD, computer and display options](https://github.com/UpperMoon0/Machinometry/blob/main/docs/compatibility.md)
+
 [Build a storage panel](docs/tutorial.md) · [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
 
 ## Disk storage room

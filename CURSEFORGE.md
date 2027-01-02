@@ -7,6 +7,8 @@ occupied slots from disks that have actually filled up. Selectable input and
 output modes show how many items or how much fluid moved through the
 network in the last 20 game ticks. Two switchable time gauges estimate when item or fluid disks will fill or empty at the current net rate.
 
+**Mod compatibility** — Install [Machinometry 0.1.2](https://github.com/UpperMoon0/Machinometry/releases/tag/v0.1.2), Refined Storage and this add-on for the same Minecraft version and loader. Use CC: Tweaked to read disk space and job counts from your gauges. [Check versions](https://github.com/UpperMoon0/Machinometry-Refined-Storage/blob/main/COMPATIBILITY.md) · [HUD, computer and display options](https://github.com/UpperMoon0/Machinometry/blob/main/docs/compatibility.md)
+
 [![Watch the Machinometry trailer on YouTube](https://i.ytimg.com/vi/eMo6mSLYGQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=eMo6mSLYGQw)
 
 [Watch the Machinometry trailer on YouTube](https://www.youtube.com/watch?v=eMo6mSLYGQw)
