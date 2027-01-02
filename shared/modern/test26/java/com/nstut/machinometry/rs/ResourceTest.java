@@ -20,11 +20,26 @@ class ResourceTest {
             assertEquals(Dial.MOD + ":block/" + dial.path(), model.get("model").getAsString());
             assertTrue(json(assets + "models/block/" + dial.path()).getAsJsonArray("elements").size() >= 7);
             var recipe = json(data + "recipe/" + dial.path());
-            assertEquals(id, recipe.getAsJsonObject("result").get("id").getAsString());
-            var ingredients = recipe.getAsJsonObject("key");
-            assertEquals("refinedstorage:improved_processor", ingredients.get("P").getAsString());
-            for (var entry : ingredients.entrySet()) {
-                assertTrue(entry.getValue().isJsonPrimitive(), id);
+            String primary = switch (dial.path()) {
+                case "item_disk_depletion" -> "item_disk_exhaustion";
+                case "fluid_disk_depletion" -> "fluid_disk_exhaustion";
+                case "item_extraction", "fluid_insertion", "fluid_extraction" -> "item_insertion";
+                default -> null;
+            };
+            var output = recipe.getAsJsonObject("result").get("id").getAsString();
+            if (primary != null) {
+                assertEquals(Dial.MOD + ":" + primary, output);
+                assertEquals("minecraft:crafting_shapeless", recipe.get("type").getAsString());
+                var inputs = recipe.getAsJsonArray("ingredients");
+                assertEquals(1, inputs.size());
+                assertEquals(id, inputs.get(0).getAsString());
+            } else {
+                assertEquals(id, output);
+                var ingredients = recipe.getAsJsonObject("key");
+                assertEquals("refinedstorage:improved_processor", ingredients.get("P").getAsString());
+                for (var entry : ingredients.entrySet()) {
+                    assertTrue(entry.getValue().isJsonPrimitive(), id);
+                }
             }
             var pool = json(data + "loot_table/blocks/" + dial.path()).getAsJsonArray("pools").get(0);
             var drop = pool.getAsJsonObject().getAsJsonArray("entries").get(0);

@@ -1,25 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IGI",
-    "PSP",
-    " I "
-  ],
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "P": {
-      "item": "refinedstorage:improved_processor"
-    },
-    "S": {
-      "item": "minecraft:glass_bottle"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:fluid_insertion"
     }
-  },
+  ],
   "result": {
-    "id": "machinometry_refined_storage:fluid_insertion"
+    "id": "machinometry_refined_storage:item_insertion"
   }
 }

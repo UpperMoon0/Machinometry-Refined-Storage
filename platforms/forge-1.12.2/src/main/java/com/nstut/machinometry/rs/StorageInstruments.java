@@ -13,9 +13,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid = Dial.MOD, name = "Machinometry: Refined Storage", version = "0.0.2",
+@Mod(modid = Dial.MOD, name = "Machinometry: Refined Storage", version = "0.0.3",
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:machinometry@[0.1.1,);required-after:refinedstorage@[1.6.16,)")
+        dependencies = "required-after:machinometry@[0.1.2,);required-after:refinedstorage@[1.6.16,)")
 @Mod.EventBusSubscriber(modid = Dial.MOD)
 public final class StorageInstruments {
     static final String FLUID_UNIT = "mB";
@@ -26,7 +26,8 @@ public final class StorageInstruments {
     @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> event) {
         for (Dial meter : Dial.values()) {
             Block block = meter.create().setRegistryName(Dial.MOD, meter.path())
-                    .setTranslationKey(Dial.MOD + "." + meter.path()).setCreativeTab(CreativeTabs.REDSTONE);
+                    .setTranslationKey(Dial.MOD + "." + meter.path());
+            if (((com.nstut.machinometry.api.ProbeBlock) block).primaryMode()) block.setCreativeTab(CreativeTabs.REDSTONE);
             event.getRegistry().register(block);
             DIALS.put(meter, block);
         }

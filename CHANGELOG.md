@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.0.2 — Unreleased
+## 0.0.3 — Unreleased
+
+Switch measurements in Readings. Each mode retains its own alarm. Old variants remain loadable and can be recovered into the primary item. Requires Machinometry 0.1.2. Inspect recent history and choose a live or diagnostic display in Readings.
+
+## 0.0.2
 
 - Require Machinometry 0.1.1 for the matching Minecraft version and loader.
 - Distribute this version under GPL-3.0-only.

@@ -50,7 +50,7 @@ The backlog includes all 64 requested planks until the task leaves the list. It 
 
 ## 4. Compare traffic with a forecast
 
-Mount **Network Item Insertion Meter** and **Network Item Extraction Meter** on connected devices. Allow 20 complete ticks for the first rate reading. Move items in and out through the Grid. Equal traffic can leave the stored amount unchanged while both meters register transfers.
+Mount two **Network Item Insertion Meters** on connected devices. Open **Readings** on the second to select **Network Item Extraction**. Allow 20 complete ticks for the first rate reading. Move items in and out through the Grid. Equal traffic can leave the stored amount unchanged while both meters register transfers.
 
 Read the ivory band on the fluid meter. A wide crown marks insertion into the network. A wide foot marks extraction. Both attach to the side of a network device. Neither moves fluid.
 

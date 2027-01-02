@@ -25,7 +25,9 @@ public final class StorageInstruments {
         items.register(bus);
         var tab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("redstone_blocks"));
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().equals(tab)) items.getEntries().forEach(item -> event.accept(item.get()));
+            if (event.getTabKey().equals(tab)) items.getEntries().forEach(item -> {
+                    if (((com.nstut.machinometry.api.ProbeBlock) ((net.minecraft.world.item.BlockItem) item.get()).getBlock()).primaryMode()) event.accept(item.get());
+                });
         });
     }
 }

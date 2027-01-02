@@ -1,25 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IGI",
-    "PSP",
-    " I "
-  ],
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "P": {
-      "item": "refinedstorage:improved_processor"
-    },
-    "S": {
-      "item": "minecraft:dispenser"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:item_extraction"
     }
-  },
+  ],
   "result": {
-    "id": "machinometry_refined_storage:item_extraction"
+    "id": "machinometry_refined_storage:item_insertion"
   }
 }

@@ -20,7 +20,7 @@ public final class StorageInstruments {
         DeferredRegister<Item> items = DeferredRegister.create(ForgeRegistries.ITEMS, Dial.MOD);
         for (Dial dial : Dial.values()) {
             RegistryObject<Block> block = blocks.register(dial.path(), dial::create);
-            items.register(dial.path(), () -> new BlockItem(block.get(), new Item.Properties().tab(ItemGroup.TAB_REDSTONE)));
+            items.register(dial.path(), () -> new BlockItem(block.get(), ((com.nstut.machinometry.api.ProbeBlock) block.get()).primaryMode() ? new Item.Properties().tab(ItemGroup.TAB_REDSTONE) : new Item.Properties()));
         }
         blocks.register(FMLJavaModLoadingContext.get().getModEventBus());
         items.register(FMLJavaModLoadingContext.get().getModEventBus());

@@ -113,6 +113,12 @@ final class Monitor {
         static ProbeBlock create(Dial dial) {
             return new ProbeBlock(dial.instrument, (level, pos, face) ->
                     Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), dial)) {
+                @Override public com.nstut.machinometry.api.Reading sampleTracked(net.minecraft.server.level.ServerLevel level,
+                                             net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face,
+                        com.nstut.machinometry.api.History history) {
+                    return Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), dial, history);
+                }
+
                 public boolean acceptsTarget(net.minecraft.server.level.ServerLevel level,
                                              net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face) {
                     return Monitor.accepts(level, level.getBlockEntity(pos), dial);
@@ -143,6 +149,10 @@ final class Monitor {
     }
 
     static Reading sample(BlockEntity target, long tick, Dial dial) {
+        return sample(target, tick, dial, null);
+    }
+
+    static Reading sample(BlockEntity target, long tick, Dial dial, com.nstut.machinometry.api.History history) {
         if (!(target instanceof AbstractNetworkNodeContainerBlockEntity<?> machine) || target.isRemoved()
                 || !(target.getLevel() instanceof net.minecraft.server.level.ServerLevel)) return DiskForecast.reset(target);
         var containers = machine.getContainerProvider().getContainers();
@@ -151,6 +161,8 @@ final class Monitor {
         var node = containers.iterator().next().getNode();
         var network = node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
+        if (history != null && "network".equals(com.nstut.machinometry.api.MeasurementProfile.forId(dial.instrument.id()).scope()))
+            history.trackNetwork(network);
         return switch (dial) {
             case CRAFTING_BACKLOG -> JOBS.read(network, tick).backlog();
             case CRAFTING_ERRORS -> JOBS.read(network, tick).errors();
@@ -158,6 +170,7 @@ final class Monitor {
                 if (!(target instanceof StorageMonitorBlockEntity monitor)
                         || !(node instanceof AbstractNetworkNode active && active.isActive())
                         || !(monitor.getConfiguredResource() instanceof ItemResource key)) yield Reading.unavailable();
+                if (history != null) history.track(monitor, java.util.List.of(key, monitor.isFuzzyMode()));
                 var storage = network.getComponent(StorageNetworkComponent.class);
                 if (monitor.isFuzzyMode() && storage instanceof FuzzyRootStorage fuzzy) {
                     yield SelectedStock.sum(fuzzy.getFuzzy(key), match -> storage.get(match));

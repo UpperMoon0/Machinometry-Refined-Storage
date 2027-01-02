@@ -16,7 +16,7 @@ client, server, crafting and coexistence acceptance yet.
 | 26.1.2 | Fabric Loader 0.19.3, API 0.155.2+26.1.2 | 3.5.0, [bDMUp3yv](https://modrinth.com/mod/refined-storage/version/bDMUp3yv) | Java 25 candidate, transfer and crafting fixtures passed |
 | 26.2 | NeoForge and Fabric | — | No matching official release found |
 
-Candidates use Machinometry 0.1.1. Forge reads existing network and node
+Candidates use Machinometry 0.1.2. Forge reads existing network and node
 managers. Both newer loaders read the graph, energy, storage and crafting components
 of a single network container. Network samples use weak identity keys.
 

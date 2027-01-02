@@ -9,7 +9,7 @@ apply plugin:'net.minecraftforge.gradle'
 apply plugin:'java-library'
 apply plugin:'maven-publish'
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 archivesBaseName = 'machinometry-refined-storage-forge-1.12.2'
 sourceCompatibility = targetCompatibility = '1.8'
 compileJava.options.incremental = false
@@ -34,7 +34,7 @@ repositories {
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 dependencies {
-    implementation fg.deobf("com.nstut:machinometry-forge-1.12.2:${findProperty('machinometryVersion') ?: '0.1.1'}")
+    implementation fg.deobf("com.nstut:machinometry-forge-1.12.2:${findProperty('machinometryVersion') ?: '0.1.2'}")
     implementation fg.deobf('maven.modrinth:refined-storage:wEzhu0F6')
     testImplementation 'junit:junit:4.13.2'
 }

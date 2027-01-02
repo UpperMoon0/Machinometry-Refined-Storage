@@ -1,5 +1,5 @@
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 base { archivesName = rootProject.name }
 java { withSourcesJar() }
 sourceSets {
@@ -7,7 +7,7 @@ sourceSets {
     main.resources.srcDir '../../shared/src/main/resources'
     test.java.srcDir '../../shared/src/test/java'
 }
-ext.machinometryVersion = providers.gradleProperty('machinometryVersion').getOrElse('0.1.1')
+ext.machinometryVersion = providers.gradleProperty('machinometryVersion').getOrElse('0.1.2')
 repositories {
     if (project.hasProperty('machinometryRepository')) {
         maven {

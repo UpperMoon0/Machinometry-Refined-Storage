@@ -1,29 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IGI",
-    "PSP",
-    " T "
-  ],
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "P": {
-      "item": "refinedstorage:processor",
-      "data": 4
-    },
-    "S": {
-      "item": "minecraft:cauldron"
-    },
-    "T": {
-      "item": "minecraft:clock"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:fluid_disk_depletion"
     }
-  },
+  ],
   "result": {
-    "item": "machinometry_refined_storage:fluid_disk_depletion"
+    "item": "machinometry_refined_storage:fluid_disk_exhaustion"
   }
 }

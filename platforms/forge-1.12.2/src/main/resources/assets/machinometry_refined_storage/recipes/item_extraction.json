@@ -1,29 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IGI",
-    "PSP",
-    "IRI"
-  ],
-  "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "P": {
-      "item": "refinedstorage:processor",
-      "data": 4
-    },
-    "S": {
-      "item": "minecraft:dropper"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:item_extraction"
     }
-  },
+  ],
   "result": {
-    "item": "machinometry_refined_storage:item_extraction"
+    "item": "machinometry_refined_storage:item_insertion"
   }
 }

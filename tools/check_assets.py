@@ -1,6 +1,7 @@
 """Check all loader models, machine recipes, loot and dial variants."""
 import json
 from pathlib import Path
+from mode_recipes import apply_modes
 import re
 
 root = Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ for key in dials:
                          (True, root/'shared/modern/resources/data')]:
         recipe = json.loads((data/mod/('recipe' if modern else 'recipes')/(name+'.json')).read_text())
         loot = json.loads((data/mod/('loot_table' if modern else 'loot_tables')/'blocks'/(name+'.json')).read_text())
-        assert recipe['result']['id' if modern else 'item'] == loot['pools'][0]['entries'][0]['name'] == mod+':'+name
+        assert loot['pools'][0]['entries'][0]['name'] == mod+':'+name
 print('All twenty-seven dials, 324 variants, recipes and drops verified.')
 
 legacy = root/'platforms/forge-1.12.2/src/main'
@@ -41,10 +42,10 @@ for key in dials:
     states = json.loads((resources/'blockstates'/(name+'.json')).read_text())['variants']
     assert len(states) == 6 and all(s['model'] == mod+':'+name for s in states.values())
     recipe = json.loads((resources/'recipes'/(name+'.json')).read_text())
-    assert recipe['result']['item'] == mod+':'+name
+    assert recipe['type'].endswith(('shaped', 'shapeless'))
     # Forge accepts both left- and right-handed versions of a shaped recipe.
     for direction in (1,-1):
-        grid = [[recipe['key'].get(c) for c in row[::direction]] for row in recipe['pattern']]
+        grid = recipe.get('ingredients') or [[recipe['key'].get(c) for c in row[::direction]] for row in recipe['pattern']]
         signature = json.dumps(grid, sort_keys=True)
         assert recipes.setdefault(signature, name) == name, (recipes[signature],name)
 print('Forge 1.12.2 has the same 27 instruments, 162 placement variants and distinct recipes.')
@@ -78,3 +79,5 @@ for key in dials:
         assert f'[{title}]({name}.md)' in index.read_text()
         chapter = index.with_name(name + '.md').read_text()
         assert f'  title: "{title}"' in chapter and f'\n# {title}\n' in chapter
+
+apply_modes()

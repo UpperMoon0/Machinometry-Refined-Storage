@@ -10,6 +10,8 @@ item_ids:
 
 # Estimated Time to Empty Fluid Disks
 
+Open **Readings** on the **Estimated Time to Full Fluid Disks** to select **Estimated Time to Empty Fluid Disks**.
+
 <ItemImage id="machinometry_refined_storage:fluid_disk_depletion" scale="2" />
 
 Mount on a free side of the Disk Drive. Leave the bays and cable clear.
@@ -22,4 +24,4 @@ Estimates seconds until the fluid disks empty from ten seconds of net fluid loss
 
 Right-click the dial to open settings. Set the alarm threshold and choose which faces send power. Turn the alarm off to keep only the comparator output.
 
-<Recipe id="machinometry_refined_storage:fluid_disk_depletion" />
+<Recipe id="machinometry_refined_storage:fluid_disk_exhaustion" />

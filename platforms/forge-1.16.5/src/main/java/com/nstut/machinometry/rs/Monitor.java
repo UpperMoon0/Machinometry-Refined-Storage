@@ -82,6 +82,12 @@ final class Monitor {
         static ProbeBlock create(Dial dial) {
             return new ProbeBlock(dial.instrument, (level, pos, face) ->
                     Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), dial)) {
+                @Override public com.nstut.machinometry.api.Reading sampleTracked(net.minecraft.world.server.ServerWorld level,
+                                             net.minecraft.util.math.BlockPos pos, net.minecraft.util.Direction face,
+                        com.nstut.machinometry.api.History history) {
+                    return Monitor.sample(level.getBlockEntity(pos), level.getGameTime(), dial, history);
+                }
+
                 public boolean acceptsTarget(net.minecraft.world.server.ServerWorld level,
                                              net.minecraft.util.math.BlockPos pos, net.minecraft.util.Direction face) {
                     return Monitor.accepts(level, level.getBlockEntity(pos), dial);
@@ -110,6 +116,10 @@ final class Monitor {
     }
 
     static Reading sample(TileEntity target, long tick, Dial dial) {
+        return sample(target, tick, dial, null);
+    }
+
+    static Reading sample(TileEntity target, long tick, Dial dial, com.nstut.machinometry.api.History history) {
         if (target == null || target.isRemoved() || !(target.getLevel() instanceof ServerWorld))
             return DiskForecast.reset(target);
         // The BE getters create replacement nodes on a cache miss. Read only existing entries.
@@ -120,6 +130,8 @@ final class Monitor {
         INetwork network = controller ? API.instance().getNetworkManager(level).getNetwork(target.getBlockPos())
                 : node == null ? null : node.getNetwork();
         if (network == null || !PUBLIC.read(network, tick)) return DiskForecast.reset(target);
+        if (history != null && "network".equals(com.nstut.machinometry.api.MeasurementProfile.forId(dial.instrument.id()).scope()))
+            history.trackNetwork(network);
         switch (dial) {
             case CRAFTING_BACKLOG: return BACKLOG.read(network, tick);
             case CRAFTING_ERRORS: return ERRORS.read(network, tick);
@@ -128,6 +140,8 @@ final class Monitor {
                 StorageMonitorNetworkNode monitor = (StorageMonitorNetworkNode) node;
                 if (monitor.getType() != IType.ITEMS || monitor.getItemFilters().getStackInSlot(0).isEmpty())
                     return Reading.unavailable();
+                if (history != null) history.track(monitor, java.util.Arrays.asList(
+                        monitor.getItemFilters().getStackInSlot(0).serializeNBT(), monitor.getCompare()));
                 if (monitor.getCompare() == IComparer.COMPARE_NBT) return Reading.of(monitor.getAmount());
                 net.minecraft.item.ItemStack filter = monitor.getItemFilters().getStackInSlot(0);
                 return SelectedStock.sum(network.getItemStorageCache().getList().getStacks(filter),

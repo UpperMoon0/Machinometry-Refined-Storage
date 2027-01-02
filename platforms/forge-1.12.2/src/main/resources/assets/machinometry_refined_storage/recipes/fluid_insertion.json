@@ -1,29 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IGI",
-    "PSP",
-    "IRI"
-  ],
-  "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:water_bucket"
-    },
-    "P": {
-      "item": "refinedstorage:processor",
-      "data": 4
-    },
-    "S": {
-      "item": "minecraft:hopper"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_refined_storage:fluid_insertion"
     }
-  },
+  ],
   "result": {
-    "item": "machinometry_refined_storage:fluid_insertion"
+    "item": "machinometry_refined_storage:item_insertion"
   }
 }
