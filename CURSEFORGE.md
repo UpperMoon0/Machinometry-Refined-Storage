@@ -7,6 +7,10 @@ occupied slots from disks that have actually filled up. Selectable input and
 output modes show how many items or how much fluid moved through the
 network in the last 20 game ticks. Two switchable time gauges estimate when item or fluid disks will fill or empty at the current net rate.
 
+[![Watch the Machinometry trailer on YouTube](https://i.ytimg.com/vi/eMo6mSLYGQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=eMo6mSLYGQw)
+
+[Watch the Machinometry trailer on YouTube](https://www.youtube.com/watch?v=eMo6mSLYGQw)
+
 ## Disk storage room
 
 The two drive gauges show how many slots hold disks. The center indicator checks that the controller is active. Use the open grids between the dials to access the network.
@@ -68,6 +72,10 @@ Requires [Machinometry](https://github.com/UpperMoon0/Machinometry) and
 Refined Storage on both client and server. Match the Minecraft version and
 loader across all three mods.
 
-[Instrument guide](https://github.com/UpperMoon0/Machinometry-Refined-Storage) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
+## Documentation and support
+
+- [Instrument guide](https://github.com/UpperMoon0/Machinometry-Refined-Storage)
+- [Join the Discord community](https://discord.gg/4vD9WuT2As)
+- [Report bugs on GitHub](https://github.com/UpperMoon0/Machinometry-Refined-Storage/issues)
 
 [GNU General Public License v3.0 only](https://github.com/UpperMoon0/Machinometry-Refined-Storage/blob/main/LICENSE)
