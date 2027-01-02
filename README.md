@@ -3,7 +3,7 @@
 # Machinometry: Refined Storage
 
 Check how many crafting jobs are running, see when a drive fills up, and watch
-your network’s energy reserve from the factory floor. Twenty-seven physical instruments
+your network’s energy reserve from the factory floor. Twenty-two instruments offer 27 readings and
 read existing Refined Storage machines without adding a cable or controller.
 
 [Build a storage panel](docs/tutorial.md) · [Machinometry](https://github.com/UpperMoon0/Machinometry) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [Changelog](CHANGELOG.md)
