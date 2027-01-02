@@ -1,6 +1,6 @@
-<img src="shared/src/main/resources/assets/machinometry_refined_storage/logo.png" alt="Machinometry Refined Storage gauge" width="96" align="right">
-
 # Machinometry: Refined Storage
+
+<img src="shared/src/main/resources/assets/machinometry_refined_storage/logo.png" alt="Machinometry Refined Storage gauge" width="96" align="right">
 
 Check how many crafting jobs are running, see when a drive fills up, and watch
 your network’s energy reserve from the factory floor. Twenty-two instruments offer 27 readings and
